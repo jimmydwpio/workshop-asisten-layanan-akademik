@@ -1,7 +1,7 @@
 # Asisten Layanan Akademik: AI Chatbot Workshop Kit (Dify + Groq)
 
 Verified locally on 2026-11-15 with Dify 1.19.0, Docker Compose 2.29.7, Groq openai/gpt-oss-120b.
-UI click path verified in a browser on a fresh install (2026-11-16, Dify 1.19.0).
+UI click path verified in a browser on two fresh installs (2026-11-16, Dify 1.19.0); second run: 35 PASS, 13 wording fixes applied, 0 blockers.
 
 Note: Dify app and Knowledge Base names were renamed after the POC. poc/results.md still uses the original test tags (B-...-k5, C-...-k5-r2, DL-800-100).
 
@@ -22,7 +22,8 @@ Note: Dify app and Knowledge Base names were renamed after the POC. poc/results.
 - Keyword search is case-sensitive.
 - Follow-up questions that drop the topic word often fail (rephrase with the topic).
 - "Summarize whole document" retrieves only some chunks, so summaries are partial.
-- Groq free/dev limit is 30 RPM, 1K RPD, 8K tokens/min per key, so each student needs own key. A 429 shows in Dify as HTTP 400 invalid_param.
+- Groq free/dev limit for gpt-oss-120b is 30 RPM, 1K RPD, 8K tokens/min and 200K tokens/day (TPD) per key. Each student needs own key. When a limit is hit, the chatbot web app shows an empty reply and the chatflow shows `PluginInvokeError ... 429`.
+- Fallback model: if gpt-oss-120b hits its daily cap, select gpt-oss-20b in the app (and in both chatflow LLM nodes). In the browser re-test the chatflow on gpt-oss-20b scored 3/5.
 
 ## Quick start: open the POC that is already installed
 
@@ -127,7 +128,7 @@ On 2026-11-15 the key listed gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b, allam-
 3. Index Method: **Economical**.
 4. Retrieval: **Inverted Index** (keyword search, the only option for Economical), Top K **5**.
 5. Click **Save & Process**.
-6. The Knowledge Base gets an automatic name. Open it, go to **Settings > Name & Icon**, set the name to Dokumen Akademik (800-100), and Save.
+6. The Knowledge Base gets an automatic name from one of the PDFs (for example SPP-Pendaftaran-Wi...). Open it, go to **Settings > Name & Icon**, set the name to Dokumen Akademik (800-100), and Save.
 
 Evidence: chunk 300/50 with Top K 8 dropped accuracy to 1/5. Chunk 800/100 with Top K 5 gave 3/5.
 
@@ -168,7 +169,7 @@ Ask each question in the chatbot and record PASS or FAIL. Wait at least 25 secon
 ## Step 6 (optional, Session 2). Import the tested Chatflow
 
 1. Go to **Studio > Create > Import App > From file**, choose `poc/digital-library-chatflow.yml`, and click **Create**. The imported app is named DL chatflow C-gpt-oss-120b-k5-r2.
-2. Click the left edge of the Knowledge Retrieval node (nodes overlap after import) and reselect your Knowledge Base. Use the Delimiter `\n\n` Knowledge Base from Step 3.
+2. Click the left edge of the Knowledge Retrieval node (nodes overlap after import). Its Knowledge Base list is empty after import: click + > Select reference Knowledge, tick your Knowledge Base (Dokumen Akademik (800-100)), Add. Use the Delimiter `\n\n` Knowledge Base from Step 3.
 3. Check that both LLM nodes use your Groq model.
 4. Publish.
 
@@ -176,7 +177,7 @@ What this chatflow adds:
 
 - A rewrite node turns the question into search keywords.
 - A template node adds [Sumber: file], so answers name the source PDF inline (about 3 of 5 in-scope answers in the browser re-test, 0 of 5 for the plain chatbot).
-- Accuracy is not better: about 2 to 3 of 5 in-scope (POC 3/5, browser re-test 2/5), versus 3/5 for the plain chatbot.
+- Accuracy is not better: about 2 to 3 of 5 in-scope (POC 3/5, browser re-tests 2/5 and 3/5), versus 3/5 for the plain chatbot.
 - Latency is about 2x (2.4 s vs 1.3 s).
 
 ## Troubleshooting
@@ -186,7 +187,7 @@ What this chatflow adds:
 | `dify-local_sandbox-1` keeps Restarting with `shellctl: auth token is required` | Set `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN` in `.env` (see Step 1), then run `docker compose up -d`. |
 | Plugin install fails with permission denied | This always happens on a fresh install until the Step 1 chown is run. Run `docker compose exec -u root plugin_daemon chown -R 1001:1001 /app/storage` and retry. |
 | Answer says "not found" but the document has the answer | Use the exact words from the document. Search is keyword-based and case-sensitive. Or edit KEYWORDS on the chunk (Knowledge > document > open chunk). |
-| HTTP 400 `invalid_param` in chat | Groq 8K tokens/min limit. Wait 1 minute and try again. |
+| HTTP 400 `invalid_param` (API) or empty reply (chatbot web app) or PluginInvokeError 429 (chatflow) | Groq limit reached. 8K tokens/min: wait 1 minute. 200K tokens/day per model: switch the model to openai/gpt-oss-20b (separate daily quota) or use another key. |
 | `<think>` text appears in a chatflow answer | Set reasoning format to "separated" on the LLM node. |
 | Port 80 is in use | Set `EXPOSE_NGINX_PORT` (and `EXPOSE_NGINX_SSL_PORT`) in `.env`, for example 18080, then run `docker compose up -d`. |
 | **Open web app** opens http://127.0.0.1:3000/... and fails | Set `APP_WEB_URL=http://localhost:18080` (your Dify URL) in dify/.env, then run docker compose up -d. |
