@@ -58,6 +58,7 @@ To rehearse the student flow from a blank install without touching this POC, use
 ```bash
 cd /home/jimmy/apps/poc-workshop/dify && docker compose stop   # run one stack at a time (RAM)
 cd /home/jimmy/apps/poc-workshop
+[ -d dify-src ] || git clone --depth 1 --branch 1.19.0 https://github.com/langgenius/dify.git dify-src
 cp -r dify-src/docker dify-fresh && cd dify-fresh
 cp .env.example .env
 sed -i "s/^DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN=.*/DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN=$(openssl rand -hex 32)/" .env
