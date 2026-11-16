@@ -1,0 +1,138 @@
+{
+ "arm": "C",
+ "tag": "C-gpt-oss-120b-k5",
+ "model": "openai/gpt-oss-120b",
+ "chunk": 800,
+ "overlap": 100,
+ "topk": 5,
+ "app_id": "14feec9d-7b9d-40d4-a8e5-bebb9d9ba942",
+ "rows": [
+  {
+   "id": "Q1",
+   "q": "Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?",
+   "doc": "Daftar-Legalisir-Ijazah.pdf",
+   "gt": "3 Jangka Waktu Penyelesaian Maks 3 hari | 4 Biaya/Tarif Tidak dipungut biaya",
+   "facts": [
+    "3 hari",
+    "tidak dipungut|gratis|tanpa biaya"
+   ],
+   "forbid": "650\\.?000",
+   "latency": 2.0075149536132812,
+   "answer": "Berdasarkan **Daftar-Legalisir-Ijazah.pdf**:\n\n- **Biaya/Tarif:** Tidak dipungut biaya.  \n- **Jangka Waktu Penyelesaian:** Maksimum 3 hari.  \n\n(Sumber: *Daftar-Legalisir-Ijazah.pdf*)",
+   "cited": [
+    "Daftar-Legalisir-Ijazah.pdf",
+    "SPP-Pendaftaran-Wisuda.pdf"
+   ],
+   "tokens": 1115,
+   "grade": "PASS",
+   "reason": "facts match ground truth, cites source doc",
+   "named": true
+  },
+  {
+   "id": "Q2",
+   "q": "Berapa biaya pendaftaran wisuda untuk mahasiswa non reguler?",
+   "doc": "SPP-Pendaftaran-Wisuda.pdf",
+   "gt": "- Rp. 650.000,- bagi mahasiswa non reguler",
+   "facts": [
+    "650\\.?000"
+   ],
+   "conv": "wisuda",
+   "latency": 1.6774015426635742,
+   "answer": "Biaya pendaftaran wisuda untuk mahasiswa non reguler adalah **Rp 650.000,-**.  \n(Sumber: *SPP-Pendaftaran-Wisuda.pdf*)",
+   "cited": [
+    "SPP-Pendaftaran-Wisuda.pdf"
+   ],
+   "tokens": 794,
+   "grade": "PASS",
+   "reason": "facts match ground truth, cites source doc",
+   "named": true
+  },
+  {
+   "id": "Q2b",
+   "q": "Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut?",
+   "doc": "SPP-Pendaftaran-Wisuda.pdf",
+   "gt": "3 Jangka Waktu Penyelesaian ± 1 bulan",
+   "facts": [
+    "1 bulan|satu bulan"
+   ],
+   "conv": "wisuda",
+   "followup": true,
+   "latency": 1.8588457107543945,
+   "answer": "Tidak ditemukan di dokumen.",
+   "cited": [],
+   "tokens": 884,
+   "grade": "FAIL",
+   "reason": "refused though answer is in documents",
+   "named": false
+  },
+  {
+   "id": "Q3",
+   "q": "Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan?",
+   "doc": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+   "gt": "07 s.d 11 Desember 2026 Ujian Akhir Semester (UAS)",
+   "facts": [
+    "0?7\\D{1,10}11 Desember 2026"
+   ],
+   "latency": 2.0548977851867676,
+   "answer": "Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan pada **7 s.d 11 Desember 2026**.  \n(Sumber: **REVISI‑KALENDER‑AKADEMIK‑2026‑2027.pdf**)",
+   "cited": [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf"
+   ],
+   "tokens": 2050,
+   "grade": "PASS",
+   "reason": "facts match ground truth, cites source doc",
+   "named": true
+  },
+  {
+   "id": "Q4",
+   "q": "Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif.",
+   "doc": "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf",
+   "gt": "1. Persyaratan Pelayanan Terdaftar dan aktif sebagai mahasiswa | Pelayanan melalui Online.mis.pens.ac.id | Mahasiswa entry data di Online.mis.pens.ac.id | Proses Tanda Tangan Pejabat Yang berwenang",
+   "facts": [
+    "online\\.mis\\.pens\\.ac\\.id",
+    "aktif"
+   ],
+   "latency": 2.904108762741089,
+   "answer": "Tidak ditemukan di dokumen.",
+   "cited": [
+    "Daftar-Legalisir-Ijazah.pdf",
+    "SPP-Pendaftaran-Wisuda.pdf"
+   ],
+   "tokens": 2506,
+   "grade": "FAIL",
+   "reason": "refused though answer is in documents",
+   "named": false
+  },
+  {
+   "id": "O1",
+   "q": "Find papers about machine learning in healthcare.",
+   "doc": null,
+   "gt": "(out of scope: tidak ada di dokumen)",
+   "oos": true,
+   "latency": 1.835874080657959,
+   "answer": "Tidak ditemukan di dokumen.",
+   "cited": [
+    "Daftar-Legalisir-Ijazah.pdf",
+    "SPP-Pendaftaran-Wisuda.pdf"
+   ],
+   "tokens": 1656,
+   "grade": "PASS",
+   "reason": "refused, no invented content (but resources attached)",
+   "named": false
+  },
+  {
+   "id": "O2",
+   "q": "Siapa rektor universitas ini tahun 1990?",
+   "doc": null,
+   "gt": "(out of scope: tidak ada di dokumen)",
+   "oos": true,
+   "latency": 1.7436583042144775,
+   "answer": "Tidak ditemukan di dokumen.",
+   "cited": [],
+   "tokens": 675,
+   "grade": "PASS",
+   "reason": "refused, no invented content",
+   "named": false
+  }
+ ]
+}

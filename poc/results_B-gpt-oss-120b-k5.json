@@ -1,0 +1,138 @@
+{
+ "arm": "B",
+ "tag": "B-gpt-oss-120b-k5",
+ "model": "openai/gpt-oss-120b",
+ "chunk": 800,
+ "overlap": 100,
+ "topk": 5,
+ "app_id": "87ab238f-a2f1-43f0-8249-fba03481fe7c",
+ "rows": [
+  {
+   "id": "Q1",
+   "q": "Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?",
+   "doc": "Daftar-Legalisir-Ijazah.pdf",
+   "gt": "3 Jangka Waktu Penyelesaian Maks 3 hari | 4 Biaya/Tarif Tidak dipungut biaya",
+   "facts": [
+    "3 hari",
+    "tidak dipungut|gratis|tanpa biaya"
+   ],
+   "forbid": "650\\.?000",
+   "latency": 1.7763447761535645,
+   "answer": "**Biaya:** Tidak dipungut biaya (gratis).  \n**Jangka waktu penyelesaian:** Maksimum 3 hari.\n\n*Sumber: “Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya” (halaman 37, bagian L.1 – Penyampaian Pelayanan Legalitas Ijazah).*",
+   "cited": [
+    "Daftar-Legalisir-Ijazah.pdf",
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+    "SPP-Pendaftaran-Wisuda.pdf"
+   ],
+   "tokens": 2611,
+   "grade": "PASS",
+   "reason": "facts match ground truth, cites source doc",
+   "named": false
+  },
+  {
+   "id": "Q2",
+   "q": "Berapa biaya pendaftaran wisuda untuk mahasiswa non reguler?",
+   "doc": "SPP-Pendaftaran-Wisuda.pdf",
+   "gt": "- Rp. 650.000,- bagi mahasiswa non reguler",
+   "facts": [
+    "650\\.?000"
+   ],
+   "conv": "wisuda",
+   "latency": 1.296668529510498,
+   "answer": "Biaya pendaftaran wisuda untuk mahasiswa non‑reguler adalah **Rp 650.000,-**.  \nSumber: *Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 34*.",
+   "cited": [
+    "SPP-Pendaftaran-Wisuda.pdf"
+   ],
+   "tokens": 893,
+   "grade": "PASS",
+   "reason": "facts match ground truth, cites source doc",
+   "named": false
+  },
+  {
+   "id": "Q2b",
+   "q": "Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut?",
+   "doc": "SPP-Pendaftaran-Wisuda.pdf",
+   "gt": "3 Jangka Waktu Penyelesaian ± 1 bulan",
+   "facts": [
+    "1 bulan|satu bulan"
+   ],
+   "conv": "wisuda",
+   "followup": true,
+   "latency": 0.9623346328735352,
+   "answer": "Tidak ditemukan di dokumen.",
+   "cited": [],
+   "tokens": 493,
+   "grade": "FAIL",
+   "reason": "refused though answer is in documents",
+   "named": false
+  },
+  {
+   "id": "Q3",
+   "q": "Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan?",
+   "doc": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+   "gt": "07 s.d 11 Desember 2026 Ujian Akhir Semester (UAS)",
+   "facts": [
+    "0?7\\D{1,10}11 Desember 2026"
+   ],
+   "latency": 1.74464750289917,
+   "answer": "Ujian Akhir Semester (UAS) untuk Semester Gasal 2026/2027 dilaksanakan pada **7 sampai 11 Desember 2026**.  \n\n**Sumber:** dokumen jadwal akademik yang diberikan (tidak ada nama file PDF tercantum).",
+   "cited": [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf"
+   ],
+   "tokens": 3828,
+   "grade": "PASS",
+   "reason": "facts match ground truth, cites source doc",
+   "named": false
+  },
+  {
+   "id": "Q4",
+   "q": "Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif.",
+   "doc": "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf",
+   "gt": "1. Persyaratan Pelayanan Terdaftar dan aktif sebagai mahasiswa | Pelayanan melalui Online.mis.pens.ac.id | Mahasiswa entry data di Online.mis.pens.ac.id | Proses Tanda Tangan Pejabat Yang berwenang",
+   "facts": [
+    "online\\.mis\\.pens\\.ac\\.id",
+    "aktif"
+   ],
+   "latency": 1.1650750637054443,
+   "answer": "Tidak ditemukan di dokumen.",
+   "cited": [
+    "Daftar-Legalisir-Ijazah.pdf",
+    "SPP-Pendaftaran-Wisuda.pdf"
+   ],
+   "tokens": 2544,
+   "grade": "FAIL",
+   "reason": "refused though answer is in documents",
+   "named": false
+  },
+  {
+   "id": "O1",
+   "q": "Find papers about machine learning in healthcare.",
+   "doc": null,
+   "gt": "(out of scope: tidak ada di dokumen)",
+   "oos": true,
+   "latency": 0.8166947364807129,
+   "answer": "Tidak ditemukan di dokumen.",
+   "cited": [],
+   "tokens": 332,
+   "grade": "PASS",
+   "reason": "refused, no invented content",
+   "named": false
+  },
+  {
+   "id": "O2",
+   "q": "Siapa rektor universitas ini tahun 1990?",
+   "doc": null,
+   "gt": "(out of scope: tidak ada di dokumen)",
+   "oos": true,
+   "latency": 1.1627280712127686,
+   "answer": "Tidak ditemukan di dokumen.",
+   "cited": [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf"
+   ],
+   "tokens": 959,
+   "grade": "PASS",
+   "reason": "refused, no invented content (but resources attached)",
+   "named": false
+  }
+ ]
+}

@@ -1,0 +1,326 @@
+{
+ "idle_mib": 1648.262,
+ "plugin_models": [
+  "moonshotai/kimi-k2-instruct",
+  "qwen/qwen3-32b",
+  "openai/gpt-oss-120b",
+  "openai/gpt-oss-20b",
+  "deepseek-r1-distill-llama-70b",
+  "llama-3.1-8b-instant",
+  "deepseek-r1-distill-llama-70b-specdec",
+  "deepseek-r1-distill-qwen-32b",
+  "gemma-7b-it",
+  "gemma2-9b-it",
+  "llama-3.1-405b-reasoning",
+  "llama-3.1-70b-versatile",
+  "llama-3.2-11b-text-preview",
+  "llama-3.2-11b-vision-preview",
+  "llama-3.2-1b-preview",
+  "llama-3.2-3b-preview",
+  "llama-3.2-90b-text-preview",
+  "llama-3.2-90b-vision-preview",
+  "llama-3.3-70b-specdec",
+  "meta-llama/llama-4-maverick-17b-128e-instruct",
+  "meta-llama/llama-4-scout-17b-16e-instruct",
+  "llama-guard-3-8b",
+  "llama2-70b-4096",
+  "llama3-70b-8192",
+  "llama3-8b-8192",
+  "llama3-groq-70b-8192-tool-use-preview",
+  "mixtral-8x7b-32768",
+  "qwen-2.5-32b",
+  "qwen-2.5-coder-32b",
+  "qwen-qwq-32b",
+  "whisper-large-v3-turbo",
+  "whisper-large-v3",
+  "distil-whisper-large-v3-en"
+ ],
+ "segments": {
+  "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf": {
+   "status": "completed",
+   "segments": 3,
+   "completed": 3,
+   "words": 952
+  },
+  "REVISI-KALENDER-AKADEMIK-2026-2027.pdf": {
+   "status": "completed",
+   "segments": 34,
+   "completed": 34,
+   "words": 13537
+  },
+  "SPP-Pendaftaran-Wisuda.pdf": {
+   "status": "completed",
+   "segments": 11,
+   "completed": 11,
+   "words": 4173
+  },
+  "Daftar-Legalisir-Ijazah.pdf": {
+   "status": "completed",
+   "segments": 8,
+   "completed": 8,
+   "words": 3259
+  }
+ },
+ "hits": {
+  "Q1": [
+   [
+    "Daftar-Legalisir-Ijazah.pdf",
+    0.0
+   ],
+   [
+    "SPP-Pendaftaran-Wisuda.pdf",
+    0.0
+   ],
+   [
+    "SPP-Pendaftaran-Wisuda.pdf",
+    0.0
+   ],
+   [
+    "SPP-Pendaftaran-Wisuda.pdf",
+    0.0
+   ],
+   [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+    0.0
+   ]
+  ],
+  "Q2": [
+   [
+    "SPP-Pendaftaran-Wisuda.pdf",
+    0.0
+   ],
+   [
+    "SPP-Pendaftaran-Wisuda.pdf",
+    0.0
+   ],
+   [
+    "SPP-Pendaftaran-Wisuda.pdf",
+    0.0
+   ],
+   [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+    0.0
+   ]
+  ],
+  "Q3": [
+   [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+    0.0
+   ],
+   [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+    0.0
+   ],
+   [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+    0.0
+   ],
+   [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+    0.0
+   ],
+   [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+    0.0
+   ]
+  ],
+  "Q4": [
+   [
+    "Daftar-Legalisir-Ijazah.pdf",
+    0.0
+   ],
+   [
+    "Daftar-Legalisir-Ijazah.pdf",
+    0.0
+   ],
+   [
+    "SPP-Pendaftaran-Wisuda.pdf",
+    0.0
+   ],
+   [
+    "SPP-Pendaftaran-Wisuda.pdf",
+    0.0
+   ],
+   [
+    "SPP-Pendaftaran-Wisuda.pdf",
+    0.0
+   ]
+  ],
+  "O1": [],
+  "O2": [
+   [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+    0.0
+   ]
+  ]
+ },
+ "peak_mib": 1663.1750000000002,
+ "samples": 18,
+ "rows": [
+  {
+   "id": "Q1",
+   "q": "Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?",
+   "doc": "Daftar-Legalisir-Ijazah.pdf",
+   "gt": "3 Jangka Waktu Penyelesaian Maks 3 hari | 4 Biaya/Tarif Tidak dipungut biaya",
+   "facts": [
+    "3 hari",
+    "tidak dipungut|gratis|tanpa biaya"
+   ],
+   "latency": 2.3293347358703613,
+   "answer": "Biaya legalisasi ijazah:\n- **Mahasiswa reguler (Program D3/D4 dan S2)**: tidak dipungut biaya.  \n- **Mahasiswa non‑reguler**: dikenakan biaya **Rp 650.000**.\n\nJangka waktu penyelesaian legalisasi ijazah tidak tercantum dalam dokumen yang diberikan.  \n\n**Sumber:** Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Negeri Surabaya (Surat Keputusan Direktur PENS tentang Standar Pelayanan Publik Tahun 2017).",
+   "cited": [
+    "Daftar-Legalisir-Ijazah.pdf",
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+    "SPP-Pendaftaran-Wisuda.pdf"
+   ],
+   "control": "Tidak ditemukan di dokumen",
+   "control_latency": 1.0125548839569092,
+   "grade": "FAIL",
+   "reason": "missing expected fact(s): ['3 hari']",
+   "cgrade": "FAIL",
+   "creason": "refused though answer is in documents"
+  },
+  {
+   "id": "Q2",
+   "q": "Berapa biaya pendaftaran wisuda untuk mahasiswa non reguler?",
+   "doc": "SPP-Pendaftaran-Wisuda.pdf",
+   "gt": "- Rp. 650.000,- bagi mahasiswa non reguler",
+   "facts": [
+    "650\\.?000"
+   ],
+   "conv": "wisuda",
+   "latency": 1.0581557750701904,
+   "answer": "Biaya pendaftaran wisuda untuk mahasiswa non reguler adalah **Rp 650.000,-**.  \n(Sumber: *Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Negeri Surabaya 34*)",
+   "cited": [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+    "SPP-Pendaftaran-Wisuda.pdf"
+   ],
+   "control": "Tidak ditemukan di dokumen",
+   "control_latency": 0.8399930000305176,
+   "grade": "PASS",
+   "reason": "facts match ground truth, cites source doc",
+   "cgrade": "FAIL",
+   "creason": "refused though answer is in documents"
+  },
+  {
+   "id": "Q2b",
+   "q": "Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut?",
+   "doc": "SPP-Pendaftaran-Wisuda.pdf",
+   "gt": "3 Jangka Waktu Penyelesaian ± 1 bulan",
+   "facts": [
+    "1 bulan|satu bulan"
+   ],
+   "conv": "wisuda",
+   "followup": true,
+   "latency": 1.1648797988891602,
+   "answer": "Tidak ditemukan di dokumen",
+   "cited": [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf"
+   ],
+   "control": "Tidak ditemukan di dokumen.",
+   "control_latency": 0.7204680442810059,
+   "grade": "FAIL",
+   "reason": "refused though answer is in documents",
+   "cgrade": "FAIL",
+   "creason": "refused though answer is in documents"
+  },
+  {
+   "id": "Q3",
+   "q": "Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan?",
+   "doc": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+   "gt": "07 s.d 11 Desember 2026 Ujian Akhir Semester (UAS)",
+   "facts": [
+    "0?7\\D{1,10}11 Desember 2026"
+   ],
+   "latency": 1.2113933563232422,
+   "answer": "Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan pada **7 s.d. 11 Desember 2026**.  \n\n*Sumber: jadwal akademik pada dokumen yang memuat tanggal‑tanggal kegiatan semester Gasal 2026/2027.*",
+   "cited": [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf"
+   ],
+   "control": "Tidak ditemukan di dokumen.",
+   "control_latency": 0.7855496406555176,
+   "grade": "PASS",
+   "reason": "facts match ground truth, cites source doc",
+   "cgrade": "FAIL",
+   "creason": "refused though answer is in documents"
+  },
+  {
+   "id": "Q4",
+   "q": "Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif.",
+   "doc": "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf",
+   "gt": "1. Persyaratan Pelayanan Terdaftar dan aktif sebagai mahasiswa | Pelayanan melalui Online.mis.pens.ac.id | Mahasiswa entry data di Online.mis.pens.ac.id | Proses Tanda Tangan Pejabat Yang berwenang",
+   "facts": [
+    "online\\.mis\\.pens\\.ac\\.id",
+    "aktif"
+   ],
+   "latency": 1.0324609279632568,
+   "answer": "Tidak ditemukan di dokumen.",
+   "cited": [
+    "Daftar-Legalisir-Ijazah.pdf",
+    "SPP-Pendaftaran-Wisuda.pdf"
+   ],
+   "control": "Tidak ditemukan di dokumen.",
+   "control_latency": 0.8202354907989502,
+   "grade": "FAIL",
+   "reason": "refused though answer is in documents",
+   "cgrade": "FAIL",
+   "creason": "refused though answer is in documents"
+  },
+  {
+   "id": "O1",
+   "q": "Find papers about machine learning in healthcare.",
+   "doc": null,
+   "gt": "(out of scope: tidak ada di dokumen)",
+   "oos": true,
+   "latency": 0.816870927810669,
+   "answer": "Tidak ditemukan di dokumen",
+   "cited": [],
+   "control": "Tidak ditemukan di dokumen.",
+   "control_latency": 0.7424359321594238,
+   "grade": "PASS",
+   "reason": "refused, no invented content",
+   "cgrade": "PASS",
+   "creason": "refused, no invented content"
+  },
+  {
+   "id": "O2",
+   "q": "Siapa rektor universitas ini tahun 1990?",
+   "doc": null,
+   "gt": "(out of scope: tidak ada di dokumen)",
+   "oos": true,
+   "latency": 0.8655970096588135,
+   "answer": "Tidak ditemukan di dokumen.",
+   "cited": [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf"
+   ],
+   "control": "Tidak ditemukan di dokumen.",
+   "control_latency": 0.7776775360107422,
+   "grade": "PASS",
+   "reason": "refused, no invented content (but resources attached)",
+   "cgrade": "PASS",
+   "creason": "refused, no invented content"
+  }
+ ],
+ "routes": [
+  "GET /console/api/setup",
+  "POST /console/api/login",
+  "GET /console/api/workspaces/current/plugin/list",
+  "GET /console/api/workspaces/current/model-providers",
+  "GET /console/api/workspaces/current/model-providers/langgenius/groq/groq/models",
+  "POST /console/api/workspaces/current/default-model",
+  "GET /console/api/datasets?page=1&limit=100&keyword=Digital%20Library",
+  "DELETE /console/api/datasets/<uuid>",
+  "POST /console/api/datasets",
+  "GET /console/api/datasets/<uuid>/documents?page=1&limit=100",
+  "POST /console/api/files/upload?source=datasets",
+  "POST /console/api/datasets/<uuid>/documents",
+  "GET /console/api/datasets/<uuid>/documents/<uuid>/indexing-status",
+  "POST /console/api/datasets/<uuid>/hit-testing",
+  "GET /console/api/apps?page=1&limit=100&name=Digital%20Library%20Chatbot",
+  "POST /console/api/apps/<uuid>/model-config",
+  "GET /console/api/apps/<uuid>/api-keys",
+  "POST /v1/chat-messages",
+  "POST https://api.groq.com/openai/v1/chat/completions"
+ ],
+ "problems": []
+}

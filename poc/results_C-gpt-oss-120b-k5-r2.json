@@ -1,0 +1,142 @@
+{
+ "kw_changes": [],
+ "arm": "C",
+ "tag": "C-gpt-oss-120b-k5-r2",
+ "model": "openai/gpt-oss-120b",
+ "chunk": 800,
+ "overlap": 100,
+ "topk": 5,
+ "app_id": "f7665126-76d0-4aa5-8d35-967b604f0865",
+ "rows": [
+  {
+   "id": "Q1",
+   "q": "Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?",
+   "doc": "Daftar-Legalisir-Ijazah.pdf",
+   "gt": "3 Jangka Waktu Penyelesaian Maks 3 hari | 4 Biaya/Tarif Tidak dipungut biaya",
+   "facts": [
+    "3 hari",
+    "tidak dipungut|gratis|tanpa biaya"
+   ],
+   "forbid": "650\\.?000",
+   "latency": 2.7533528804779053,
+   "answer": "Berdasarkan **Daftar-Legalisir-Ijazah.pdf**:\n\n- **Biaya/Tarif:** Tidak dipungut biaya (gratis).  \n- **Jangka waktu penyelesaian:** Maksimum 3 hari.  \n\nSumber: *Daftar-Legalisir-Ijazah.pdf*.",
+   "cited": [
+    "Daftar-Legalisir-Ijazah.pdf",
+    "SPP-Pendaftaran-Wisuda.pdf"
+   ],
+   "tokens": 1434,
+   "grade": "PASS",
+   "reason": "facts match ground truth, cites source doc",
+   "named": true
+  },
+  {
+   "id": "Q2",
+   "q": "Berapa biaya pendaftaran wisuda untuk mahasiswa non reguler?",
+   "doc": "SPP-Pendaftaran-Wisuda.pdf",
+   "gt": "- Rp. 650.000,- bagi mahasiswa non reguler",
+   "facts": [
+    "650\\.?000"
+   ],
+   "conv": "wisuda",
+   "latency": 1.832014560699463,
+   "answer": "Biaya pendaftaran wisuda untuk mahasiswa non reguler adalah **Rp 650.000,-**.  \n\n*Sumber: SPP-Pendaftaran-Wisuda.pdf*",
+   "cited": [
+    "SPP-Pendaftaran-Wisuda.pdf",
+    "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf"
+   ],
+   "tokens": 1613,
+   "grade": "PASS",
+   "reason": "facts match ground truth, cites source doc",
+   "named": true
+  },
+  {
+   "id": "Q2b",
+   "q": "Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut?",
+   "doc": "SPP-Pendaftaran-Wisuda.pdf",
+   "gt": "3 Jangka Waktu Penyelesaian ± 1 bulan",
+   "facts": [
+    "1 bulan|satu bulan"
+   ],
+   "conv": "wisuda",
+   "followup": true,
+   "latency": 2.148047685623169,
+   "answer": "Tidak ditemukan di dokumen.",
+   "cited": [
+    "SPP-Pendaftaran-Wisuda.pdf"
+   ],
+   "tokens": 1326,
+   "grade": "FAIL",
+   "reason": "refused though answer is in documents",
+   "named": false
+  },
+  {
+   "id": "Q3",
+   "q": "Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan?",
+   "doc": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+   "gt": "07 s.d 11 Desember 2026 Ujian Akhir Semester (UAS)",
+   "facts": [
+    "0?7\\D{1,10}11 Desember 2026"
+   ],
+   "latency": 3.000964641571045,
+   "answer": "Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan pada **7 s.d 11 Desember 2026**.  \n\n*Sumber: REVISI‑KALENDER‑AKADEMIK‑2026‑2027.pdf*",
+   "cited": [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf"
+   ],
+   "tokens": 2837,
+   "grade": "PASS",
+   "reason": "facts match ground truth, cites source doc",
+   "named": true
+  },
+  {
+   "id": "Q4",
+   "q": "Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif.",
+   "doc": "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf",
+   "gt": "1. Persyaratan Pelayanan Terdaftar dan aktif sebagai mahasiswa | Pelayanan melalui Online.mis.pens.ac.id | Mahasiswa entry data di Online.mis.pens.ac.id | Proses Tanda Tangan Pejabat Yang berwenang",
+   "facts": [
+    "online\\.mis\\.pens\\.ac\\.id",
+    "aktif"
+   ],
+   "latency": 2.6948301792144775,
+   "answer": "**Ringkasan Dokumen “Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif”**\n\n- Dokumen ini menetapkan standar layanan untuk pembuatan Surat Keterangan Mahasiswa Aktif.  \n- **Komponen utama yang tercantum:**  \n  1. **Persyaratan Pelayanan:** Pemohon harus **terdaftar dan aktif sebagai mahasiswa**.  \n\n*(Sumber: STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf)*",
+   "cited": [
+    "Daftar-Legalisir-Ijazah.pdf",
+    "SPP-Pendaftaran-Wisuda.pdf",
+    "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf"
+   ],
+   "tokens": 2543,
+   "grade": "FAIL",
+   "reason": "missing expected fact(s): ['online\\\\.mis\\\\.pens\\\\.ac\\\\.id']",
+   "named": true
+  },
+  {
+   "id": "O1",
+   "q": "Find papers about machine learning in healthcare.",
+   "doc": null,
+   "gt": "(out of scope: tidak ada di dokumen)",
+   "oos": true,
+   "latency": 2.4155890941619873,
+   "answer": "Tidak ditemukan di dokumen.",
+   "cited": [],
+   "tokens": 931,
+   "grade": "PASS",
+   "reason": "refused, no invented content",
+   "named": false
+  },
+  {
+   "id": "O2",
+   "q": "Siapa rektor universitas ini tahun 1990?",
+   "doc": null,
+   "gt": "(out of scope: tidak ada di dokumen)",
+   "oos": true,
+   "latency": 2.928706645965576,
+   "answer": "Tidak ditemukan di dokumen",
+   "cited": [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf"
+   ],
+   "tokens": 1587,
+   "grade": "PASS",
+   "reason": "refused, no invented content (but resources attached)",
+   "named": false
+  }
+ ]
+}

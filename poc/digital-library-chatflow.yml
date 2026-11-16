@@ -1,0 +1,264 @@
+app:
+  description: PoC round 2
+  icon: null
+  icon_background: null
+  icon_type: emoji
+  mode: advanced-chat
+  name: DL chatflow C-gpt-oss-120b-k5-r2
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/groq:0.0.20@ecc58cf59b06533eaf63a9ddb8231de99994a70246b650e1b8917ffd0098bd55
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: en-US
+  description: null
+  icon: null
+  icon_background: null
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: DL chatflow C-gpt-oss-120b-k5-r2
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload: {}
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        sourceType: start
+        targetType: llm
+      id: start-rewrite
+      source: start
+      sourceHandle: source
+      target: rewrite
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: llm
+        targetType: knowledge-retrieval
+      id: rewrite-retrieval
+      source: rewrite
+      sourceHandle: source
+      target: retrieval
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: knowledge-retrieval
+        targetType: template-transform
+      id: retrieval-tpl
+      source: retrieval
+      sourceHandle: source
+      target: tpl
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: template-transform
+        targetType: llm
+      id: tpl-answer_llm
+      source: tpl
+      sourceHandle: source
+      target: answer_llm
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: llm
+        targetType: answer
+      id: answer_llm-answer
+      source: answer_llm
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+    nodes:
+    - data:
+        desc: ''
+        title: Start
+        type: start
+        variables: []
+      id: start
+      position:
+        x: 80
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 6
+        model:
+          completion_params:
+            max_tokens: 1500
+            temperature: 0
+          mode: chat
+          name: openai/gpt-oss-120b
+          provider: langgenius/groq/groq
+        prompt_template:
+        - role: system
+          text: 'Ubah pertanyaan pengguna menjadi kata kunci pencarian bahasa Indonesia
+            (4-8 kata). Gunakan riwayat percakapan bila pertanyaan merujuk hal sebelumnya
+            (mis. ''tersebut'', ''itu''). Selalu sertakan jenis dokumen/layanan yang
+            dimaksud, contoh: ''legalisir ijazah'', ''pendaftaran wisuda'', ''kalender
+            akademik'', ''surat keterangan mahasiswa aktif''. Untuk perintah ''ringkas'',
+            tambahkan kata: persyaratan, prosedur, jangka waktu, biaya. PENTING: mesin
+            pencari membedakan huruf besar/kecil, jadi tulis setiap kata kunci penting
+            dalam tiga bentuk: huruf kecil, Huruf Awal Kapital, dan HURUF BESAR (contoh:
+            legalisir Legalisir LEGALISIR). Keluarkan HANYA kata kunci, tanpa penjelasan.'
+        reasoning_format: separated
+        title: Rewrite query
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      id: rewrite
+      position:
+        x: 380
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+    - data:
+        dataset_ids:
+        - 1ZyTvK4trFx6WzKm94HKJz1w/M7oYK7wILgWMKK79Tg5bQ5MOtJObK1mbnNszlYO
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: false
+          score_threshold: null
+          top_k: 5
+        query_variable_selector:
+        - rewrite
+        - text
+        retrieval_mode: multiple
+        title: Knowledge Retrieval
+        type: knowledge-retrieval
+      id: retrieval
+      position:
+        x: 680
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+    - data:
+        desc: ''
+        template: '{% for item in chunks %}[Sumber: {{ item.metadata.document_name
+          }}]
+
+          {{ item.content }}
+
+
+          {% endfor %}'
+        title: Add source names
+        type: template-transform
+        variables:
+        - value_selector:
+          - retrieval
+          - result
+          variable: chunks
+      id: tpl
+      position:
+        x: 830
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - retrieval
+          - result
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 6
+        model:
+          completion_params:
+            max_tokens: 1500
+            temperature: 0
+          mode: chat
+          name: openai/gpt-oss-120b
+          provider: langgenius/groq/groq
+        prompt_template:
+        - role: system
+          text: 'Kamu adalah asisten perpustakaan digital kampus. Jawab HANYA berdasarkan
+            konteks dokumen yang diberikan. Jawab per dokumen; jangan mencampur fakta
+            dari dokumen berbeda. Sebutkan nama file sumber (mis. nama PDF) dalam
+            jawaban. Jika konteks tidak memuat jawabannya, jawab persis: "Tidak ditemukan
+            di dokumen" (Not found in the documents) dan jangan mengarang. Jawab dalam
+            bahasa pengguna.
+
+
+            Konteks:
+
+            {{#tpl.output#}}'
+        reasoning_format: separated
+        title: Answer
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      id: answer_llm
+      position:
+        x: 980
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+    - data:
+        answer: '{{#answer_llm.text#}}'
+        desc: ''
+        title: Answer
+        type: answer
+        variables: []
+      id: answer
+      position:
+        x: 1280
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+    viewport:
+      x: 0
+      y: 0
+      zoom: 1
+  rag_pipeline_variables: []

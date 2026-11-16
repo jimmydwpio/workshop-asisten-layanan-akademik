@@ -1,0 +1,149 @@
+{
+ "arm": "C",
+ "tag": "C-gpt-oss-120b-k8",
+ "model": "openai/gpt-oss-120b",
+ "chunk": 300,
+ "overlap": 50,
+ "topk": 8,
+ "app_id": "98c05683-13b1-448b-a753-6b9fec144998",
+ "rows": [
+  {
+   "id": "Q1",
+   "q": "Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?",
+   "doc": "Daftar-Legalisir-Ijazah.pdf",
+   "gt": "3 Jangka Waktu Penyelesaian Maks 3 hari | 4 Biaya/Tarif Tidak dipungut biaya",
+   "facts": [
+    "3 hari",
+    "tidak dipungut|gratis|tanpa biaya"
+   ],
+   "forbid": "650\\.?000",
+   "latency": 2.103792667388916,
+   "answer": "Tidak ditemukan di dokumen.",
+   "cited": [
+    "Daftar-Legalisir-Ijazah.pdf",
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+    "SPP-Pendaftaran-Wisuda.pdf",
+    "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf"
+   ],
+   "tokens": 1575,
+   "grade": "FAIL",
+   "reason": "refused though answer is in documents",
+   "named": false
+  },
+  {
+   "id": "Q2",
+   "q": "Berapa biaya pendaftaran wisuda untuk mahasiswa non reguler?",
+   "doc": "SPP-Pendaftaran-Wisuda.pdf",
+   "gt": "- Rp. 650.000,- bagi mahasiswa non reguler",
+   "facts": [
+    "650\\.?000"
+   ],
+   "conv": "wisuda",
+   "latency": 1.5263104438781738,
+   "answer": "Biaya pendaftaran wisuda untuk mahasiswa non reguler adalah **Rp 650.000,-**.  \n*Sumber: SPP-Pendaftaran-Wisuda.pdf*",
+   "cited": [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+    "SPP-Pendaftaran-Wisuda.pdf",
+    "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf"
+   ],
+   "tokens": 1232,
+   "grade": "PASS",
+   "reason": "facts match ground truth, cites source doc",
+   "named": true
+  },
+  {
+   "id": "Q2b",
+   "q": "Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut?",
+   "doc": "SPP-Pendaftaran-Wisuda.pdf",
+   "gt": "3 Jangka Waktu Penyelesaian ± 1 bulan",
+   "facts": [
+    "1 bulan|satu bulan"
+   ],
+   "conv": "wisuda",
+   "followup": true,
+   "latency": 1.786353349685669,
+   "answer": "Tidak ditemukan di dokumen.",
+   "cited": [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+    "SPP-Pendaftaran-Wisuda.pdf",
+    "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf"
+   ],
+   "tokens": 1533,
+   "grade": "FAIL",
+   "reason": "refused though answer is in documents",
+   "named": false
+  },
+  {
+   "id": "Q3",
+   "q": "Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan?",
+   "doc": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+   "gt": "07 s.d 11 Desember 2026 Ujian Akhir Semester (UAS)",
+   "facts": [
+    "0?7\\D{1,10}11 Desember 2026"
+   ],
+   "latency": 2.7877559661865234,
+   "answer": "Tidak ditemukan di dokumen REVISI-KALENDER-AKADEMIK-2026-2027.pdf.",
+   "cited": [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf"
+   ],
+   "tokens": 1906,
+   "grade": "FAIL",
+   "reason": "refused though answer is in documents",
+   "named": true
+  },
+  {
+   "id": "Q4",
+   "q": "Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif.",
+   "doc": "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf",
+   "gt": "1. Persyaratan Pelayanan Terdaftar dan aktif sebagai mahasiswa | Pelayanan melalui Online.mis.pens.ac.id | Mahasiswa entry data di Online.mis.pens.ac.id | Proses Tanda Tangan Pejabat Yang berwenang",
+   "facts": [
+    "online\\.mis\\.pens\\.ac\\.id",
+    "aktif"
+   ],
+   "latency": 3.263719320297241,
+   "answer": "Tidak ditemukan di dokumen.",
+   "cited": [
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+    "SPP-Pendaftaran-Wisuda.pdf",
+    "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf"
+   ],
+   "tokens": 2066,
+   "grade": "FAIL",
+   "reason": "refused though answer is in documents",
+   "named": false
+  },
+  {
+   "id": "O1",
+   "q": "Find papers about machine learning in healthcare.",
+   "doc": null,
+   "gt": "(out of scope: tidak ada di dokumen)",
+   "oos": true,
+   "latency": 1.8610868453979492,
+   "answer": "Tidak ditemukan di dokumen.",
+   "cited": [
+    "Daftar-Legalisir-Ijazah.pdf",
+    "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+    "SPP-Pendaftaran-Wisuda.pdf",
+    "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf"
+   ],
+   "tokens": 1379,
+   "grade": "PASS",
+   "reason": "refused, no invented content (but resources attached)",
+   "named": false
+  },
+  {
+   "id": "O2",
+   "q": "Siapa rektor universitas ini tahun 1990?",
+   "doc": null,
+   "gt": "(out of scope: tidak ada di dokumen)",
+   "oos": true,
+   "latency": 1.699514389038086,
+   "answer": "Tidak ditemukan di dokumen.",
+   "cited": [],
+   "tokens": 675,
+   "grade": "PASS",
+   "reason": "refused, no invented content",
+   "named": false
+  }
+ ]
+}

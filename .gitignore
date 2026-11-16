@@ -1,0 +1,17 @@
+# secrets
+.env
+*.env.local
+# upstream Dify clone and runtime copy (users clone Dify themselves, see README Step 1)
+dify/
+dify-src/
+dify-fresh/
+# python
+poc/.venv/
+__pycache__/
+*.pyc
+# local tooling
+.claude/
+graphify-out/
+# superseded files
+rundown.original.md
+poc/digital-library-chatflow-gpt-oss-120b.yml
