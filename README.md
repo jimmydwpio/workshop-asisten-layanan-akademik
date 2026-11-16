@@ -3,6 +3,8 @@
 Verified locally on 2026-11-15 with Dify 1.19.0, Docker Compose 2.29.7, Groq openai/gpt-oss-120b.
 UI click path verified in a browser on three installs (2026-11-16, Dify 1.19.0); the third run built the reference instance: 36 PASS, 0 blockers.
 
+**Student-friendly guide:** open [userguide.html](userguide.html) in a browser (step-by-step with screenshots, verified on a fresh install 2026-11-16).
+
 ## What was proven
 
 - Groq LLM works in Dify via plugin `langgenius/groq` 0.0.20.
@@ -178,14 +180,14 @@ Ask each question in the chatbot and record PASS or FAIL. Wait at least 25 secon
 ## Step 6 (optional, Session 2). Import the tested Chatflow
 
 1. Go to **Studio > Create > Import App > From file**, choose `poc/digital-library-chatflow.yml`, and click **Create**. The imported app is named DL chatflow C-gpt-oss-120b-k5-r2.
-2. Click the left edge of the Knowledge Retrieval node (nodes overlap after import). Its Knowledge Base list is empty after import: click + > Select reference Knowledge, tick your Knowledge Base (Dokumen Akademik (800-100)), Add. Use the Delimiter `\n\n` Knowledge Base from Step 3.
+2. Click the title of the Knowledge Retrieval node (nodes overlap after import; a click on its left edge only selects it). Its Knowledge Base list is empty after import: click + > Select reference Knowledge, tick your Knowledge Base (Dokumen Akademik (800-100)), Add. Use the Delimiter `\n\n` Knowledge Base from Step 3.
 3. Check that both LLM nodes use your Groq model.
 4. Publish.
 
 What this chatflow adds:
 
 - A rewrite node turns the question into search keywords.
-- A template node adds [Sumber: file], so answers name the source PDF inline (about 3 of 5 in-scope answers in the browser re-test, 0 of 5 for the plain chatbot).
+- A template node adds [Sumber: file], so answers name the source PDF inline (5 of 5 in-scope answers in the reference run, 0 of 5 for the plain chatbot).
 - Accuracy: about 2 to 4 of 5 in-scope (POC 3/5; browser runs 2/5, 3/5 on gpt-oss-20b, 4/5), similar to or better than the plain chatbot (3/5).
 - Latency is about 2x (2.4 s vs 1.3 s).
 

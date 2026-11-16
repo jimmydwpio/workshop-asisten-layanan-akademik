@@ -1,0 +1,993 @@
+[
+  {
+    "n": 1,
+    "session": "S1",
+    "slot": "0-20",
+    "title": "Create the admin account",
+    "instruction": "Open http://localhost:18080/install. Enter Email address poc@example.com, Username POC and Password Poc12345!, then click Set up.",
+    "screenshot": "screenshots/001-s1-0020-install-form.jpg",
+    "extra_screenshots": [],
+    "check": "Login works.",
+    "result": "PASS",
+    "note": ""
+  },
+  {
+    "n": 2,
+    "session": "S1",
+    "slot": "0-20",
+    "title": "Confirm you are logged in",
+    "instruction": "After Set up you are already logged in and land on the Dify home page (use /signin and Sign in only after signing out).",
+    "screenshot": "screenshots/002-s1-0020-logged-in-home.jpg",
+    "extra_screenshots": [],
+    "check": "Login works.",
+    "result": "PASS",
+    "note": "Landed on home as POC."
+  },
+  {
+    "n": 3,
+    "session": "S1",
+    "slot": "0-20",
+    "title": "Check the containers",
+    "instruction": "In the Dify folder run: docker compose ps. All containers must show Up.",
+    "screenshot": null,
+    "extra_screenshots": [],
+    "check": "All containers show Up (15).",
+    "result": "PASS",
+    "note": "15 containers Up (no screenshot, terminal command)."
+  },
+  {
+    "n": 4,
+    "session": "S1",
+    "slot": "20-35",
+    "title": "Open the Marketplace and search Groq",
+    "instruction": "In the left navigation click Marketplace, then type Groq in the search box and press Enter.",
+    "screenshot": "screenshots/003-s1-2035-marketplace-open.jpg",
+    "extra_screenshots": [
+      "screenshots/004-s1-2035-search-groq.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": "Marketplace lists GroqCloud (langgenius)."
+  },
+  {
+    "n": 5,
+    "session": "S1",
+    "slot": "20-35",
+    "title": "Install the GroqCloud plugin",
+    "instruction": "Hover the GroqCloud card, click Install, confirm langgenius/groq 0.0.20 and click Install again. Wait for Installation successful.",
+    "screenshot": "screenshots/005-s1-2035-groqcloud-install-hover.jpg",
+    "extra_screenshots": [
+      "screenshots/006-s1-2035-install-dialog.jpg",
+      "screenshots/007-s1-2035-install-success.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": "Needs the chown from README Step 1 first. Install succeeded, no permission denied."
+  },
+  {
+    "n": 6,
+    "session": "S1",
+    "slot": "20-35",
+    "title": "Add the Groq API key",
+    "instruction": "Open Integrations > Model Provider > GroqCloud and click Add API Key twice (a popover, then the dialog). Enter Authorization Name groq, paste your key, click Save.",
+    "screenshot": "screenshots/008-s1-2035-integrations-page.jpg",
+    "extra_screenshots": [
+      "screenshots/009-s1-2035-add-api-key-button.jpg",
+      "screenshots/010-s1-2035-add-api-key-popover.jpg",
+      "screenshots/011-s1-2035-api-key-dialog.jpg",
+      "screenshots/012-s1-2035-api-key-filled-masked.jpg",
+      "screenshots/013-s1-2035-groq-provider-configured.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": "Key field masked in the screenshots. Provider shows groq with a green dot after Save."
+  },
+  {
+    "n": 7,
+    "session": "S1",
+    "slot": "20-35",
+    "title": "Set the default System Reasoning Model",
+    "instruction": "Click Default Models, open System Reasoning Model, choose gpt-oss-120b and click Save.",
+    "screenshot": "screenshots/014-s1-2035-default-models-button.jpg",
+    "extra_screenshots": [
+      "screenshots/015-s1-2035-default-models-panel.jpg",
+      "screenshots/016-s1-2035-reasoning-model-list.jpg",
+      "screenshots/017-s1-2035-default-models-save.jpg",
+      "screenshots/018-s1-2035-default-models-saved.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": ""
+  },
+  {
+    "n": 8,
+    "session": "S1",
+    "slot": "20-35",
+    "title": "Check the model list",
+    "instruction": "Click Show Models under GroqCloud and confirm gpt-oss-120b is listed.",
+    "screenshot": "screenshots/019-s1-2035-show-models-gpt-oss-120b.jpg",
+    "extra_screenshots": [],
+    "check": "The model list (Show Models) shows gpt-oss-120b.",
+    "result": "PASS",
+    "note": ""
+  },
+  {
+    "n": 9,
+    "session": "S1",
+    "slot": "35-55",
+    "title": "Start a new Knowledge Base",
+    "instruction": "Open Knowledge, click Create, then Create a ready-to-use knowledge base.",
+    "screenshot": "screenshots/020-s1-3555-knowledge-page.jpg",
+    "extra_screenshots": [
+      "screenshots/021-s1-3555-knowledge-create-menu.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": ""
+  },
+  {
+    "n": 10,
+    "session": "S1",
+    "slot": "35-55",
+    "title": "Upload the 4 sample PDFs",
+    "instruction": "With Import from file selected, upload the 4 PDFs from sample-docs/ and click Next.",
+    "screenshot": "screenshots/022-s1-3555-import-from-file.jpg",
+    "extra_screenshots": [
+      "screenshots/023-s1-3555-pdfs-uploaded-next.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": ""
+  },
+  {
+    "n": 11,
+    "session": "S1",
+    "slot": "35-55",
+    "title": "Set the chunk settings",
+    "instruction": "Chunk Settings: General. Replace the Delimiter \\n with \\n\\n, set Maximum chunk length 800 and Chunk overlap 100. Leave Text Pre-processing Rules as they are.",
+    "screenshot": "screenshots/024-s1-3555-chunk-settings-default.jpg",
+    "extra_screenshots": [
+      "screenshots/025-s1-3555-chunk-settings-800-100.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": "Default screen first, then the 800/100 values."
+  },
+  {
+    "n": 12,
+    "session": "S1",
+    "slot": "35-55",
+    "title": "Choose the index method",
+    "instruction": "Index Method: click Economical (Groq has no embedding model).",
+    "screenshot": "screenshots/026-s1-3555-index-method-economical.jpg",
+    "extra_screenshots": [],
+    "check": null,
+    "result": "PASS",
+    "note": ""
+  },
+  {
+    "n": 13,
+    "session": "S1",
+    "slot": "35-55",
+    "title": "Set the retrieval",
+    "instruction": "Retrieval: Inverted Index, Top K 5.",
+    "screenshot": "screenshots/027-s1-3555-retrieval-inverted-topk-5.jpg",
+    "extra_screenshots": [],
+    "check": null,
+    "result": "PASS",
+    "note": ""
+  },
+  {
+    "n": 14,
+    "session": "S1",
+    "slot": "35-55",
+    "title": "Save and process",
+    "instruction": "Click Save & Process and wait until all 4 files show Embedding completed.",
+    "screenshot": "screenshots/028-s1-3555-save-and-process.jpg",
+    "extra_screenshots": [
+      "screenshots/029-s1-3555-embedding-processing-done.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": "Embedding completed for all 4 files."
+  },
+  {
+    "n": 15,
+    "session": "S1",
+    "slot": "35-55",
+    "title": "Rename the Knowledge Base",
+    "instruction": "Open the new Knowledge Base (auto-named STANDAR-PELAYANAN-...), go to Settings, set Name & Icon to Dokumen Akademik (800-100) and click Save.",
+    "screenshot": "screenshots/030-s1-3555-knowledge-auto-named.jpg",
+    "extra_screenshots": [
+      "screenshots/031-s1-3555-kb-open-documents-list.jpg",
+      "screenshots/032-s1-3555-kb-settings.jpg",
+      "screenshots/033-s1-3555-kb-name-dokumen-akademik-800-100.jpg",
+      "screenshots/034-s1-3555-kb-settings-save.jpg",
+      "screenshots/035-s1-3555-kb-renamed.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": "Auto-name is STANDAR-PELAYANAN-..., the tutorial example says SPP-Pendaftaran-Wi... (it says \"for example\", not a defect)."
+  },
+  {
+    "n": 16,
+    "session": "S1",
+    "slot": "35-55",
+    "title": "Check the documents",
+    "instruction": "Open the Knowledge Base: all 4 documents must show Available. Open a document to see its chunks.",
+    "screenshot": "screenshots/036-s1-3555-check-4-docs-available.jpg",
+    "extra_screenshots": [
+      "screenshots/037-s1-3555-check-document-chunks.jpg"
+    ],
+    "check": "All 4 documents show status Available. Open a document and see its chunks.",
+    "result": "PASS",
+    "note": "4 Available. Daftar-Legalisir-Ijazah.pdf has 4 chunks."
+  },
+  {
+    "n": 17,
+    "session": "S1",
+    "slot": "55-80",
+    "title": "Create the chatbot app",
+    "instruction": "Open Studio > Create > Create from Blank, expand MORE BASIC APP TYPES, choose Chatbot, name it Asisten Layanan Akademik and click Create.",
+    "screenshot": "screenshots/038-s1-5580-studio-page.jpg",
+    "extra_screenshots": [
+      "screenshots/039-s1-5580-studio-create-menu.jpg",
+      "screenshots/040-s1-5580-create-from-blank-dialog.jpg",
+      "screenshots/041-s1-5580-more-basic-app-types.jpg",
+      "screenshots/042-s1-5580-select-chatbot.jpg",
+      "screenshots/043-s1-5580-app-name-create.jpg",
+      "screenshots/044-s1-5580-chatbot-created-orchestrate.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": "The dialog opens with Chatflow preselected, so the Chatbot card must be chosen."
+  },
+  {
+    "n": 18,
+    "session": "S1",
+    "slot": "55-80",
+    "title": "Check the model",
+    "instruction": "Model: gpt-oss-120b is already selected from the default.",
+    "screenshot": "screenshots/045-s1-5580-model-gpt-oss-120b.jpg",
+    "extra_screenshots": [],
+    "check": null,
+    "result": "PASS",
+    "note": ""
+  },
+  {
+    "n": 19,
+    "session": "S1",
+    "slot": "55-80",
+    "title": "Paste the instructions (PROMPT_B)",
+    "instruction": "Click in Instructions and paste PROMPT_B from README Step 4 (paste, do not type). If a New variable popup shows, press Esc. Keep the {{#context#}} line.",
+    "screenshot": "screenshots/046-s1-5580-prompt-b-pasted-popup.jpg",
+    "extra_screenshots": [
+      "screenshots/047-s1-5580-prompt-b-popup-dismissed.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": "Popup appeared exactly as the tutorial predicts; Esc closed it. Text 410 characters."
+  },
+  {
+    "n": 20,
+    "session": "S1",
+    "slot": "55-80",
+    "title": "Attach the Knowledge Base",
+    "instruction": "In the Knowledge panel click Add, select Dokumen Akademik (800-100) and click Add.",
+    "screenshot": "screenshots/048-s1-5580-knowledge-add-button.jpg",
+    "extra_screenshots": [
+      "screenshots/049-s1-5580-select-knowledge-dialog.jpg",
+      "screenshots/050-s1-5580-tick-kb-then-add.jpg",
+      "screenshots/051-s1-5580-knowledge-attached.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": ""
+  },
+  {
+    "n": 21,
+    "session": "S1",
+    "slot": "55-80",
+    "title": "Set Top K to 5",
+    "instruction": "Knowledge panel > Retrieval Setting > set Top K 5 (default 4) > Save.",
+    "screenshot": "screenshots/052-s1-5580-retrieval-setting-default-4.jpg",
+    "extra_screenshots": [
+      "screenshots/053-s1-5580-top-k-5-save.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": "top_k 5 confirmed in the database after Publish Update."
+  },
+  {
+    "n": 22,
+    "session": "S1",
+    "slot": "55-80",
+    "title": "Confirm citations are on",
+    "instruction": "Features > Manage: confirm Citations and Attributions is ON.",
+    "screenshot": "screenshots/054-s1-5580-features-citations-on.jpg",
+    "extra_screenshots": [],
+    "check": "Citations and Attributions is ON.",
+    "result": "PASS",
+    "note": ""
+  },
+  {
+    "n": 23,
+    "session": "S1",
+    "slot": "55-80",
+    "title": "Publish and open the web app",
+    "instruction": "Click Publish, then Publish Update. Then Publish > Open web app (a new tab at http://localhost:18080/chat/...).",
+    "screenshot": "screenshots/055-s1-5580-publish-button.jpg",
+    "extra_screenshots": [
+      "screenshots/056-s1-5580-publish-menu.jpg",
+      "screenshots/057-s1-5580-publish-update-done.jpg",
+      "screenshots/058-s1-5580-open-web-app-menu.jpg",
+      "screenshots/059-s1-5580-web-app-opened.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": "Opened http://localhost:18080/chat/... (not 127.0.0.1:3000)."
+  },
+  {
+    "n": 24,
+    "session": "S1",
+    "slot": "55-80",
+    "title": "Check the citation chip",
+    "instruction": "Type Q1 (Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?) and press Enter. A citation chip must appear. Click the chip to see the source chunk text.",
+    "screenshot": "screenshots/060-s1-5580-web-app-type-question.jpg",
+    "extra_screenshots": [
+      "screenshots/061-s1-5580-check-answer-citation-chip.jpg",
+      "screenshots/062-s1-5580-check-citation-chip-outlined.jpg",
+      "screenshots/063-s1-5580-check-chip-shows-chunk.jpg"
+    ],
+    "check": "The answer shows a citation chip. Clicking the chip shows the source chunk text.",
+    "result": "PASS",
+    "note": "Q1 asked once here and counted as the Q1 result in 80-105."
+  },
+  {
+    "n": 25,
+    "session": "S1",
+    "slot": "55-80",
+    "title": "Check the PDF download",
+    "instruction": "In Knowledge, open the row ... menu of a document and click Download.",
+    "screenshot": "screenshots/064-s1-5580-check-row-menu-button.jpg",
+    "extra_screenshots": [
+      "screenshots/065-s1-5580-check-row-menu-download.jpg"
+    ],
+    "check": "To download the PDF, use Knowledge > the document row ... menu > Download.",
+    "result": "PASS",
+    "note": "Download returned a real PDF (561095 bytes, %PDF- header)."
+  },
+  {
+    "n": 26,
+    "session": "S1",
+    "slot": "80-105",
+    "title": "Ask Q1",
+    "instruction": "Click Start New chat, then ask: Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?",
+    "screenshot": "screenshots/066-s1-80105-q1-answer.jpg",
+    "extra_screenshots": [],
+    "check": "Expected: 3 Jangka Waktu Penyelesaian Maks 3 hari / 4 Biaya/Tarif Tidak dipungut biaya.",
+    "result": "PASS",
+    "note": "Q1 PASS (same chat as the 55-80 check, asked once)."
+  },
+  {
+    "n": 27,
+    "session": "S1",
+    "slot": "80-105",
+    "title": "Ask Q2",
+    "instruction": "Click Start New chat, then ask: Berapa biaya pendaftaran wisuda untuk mahasiswa non reguler?",
+    "screenshot": "screenshots/067-s1-80105-start-new-chat.jpg",
+    "extra_screenshots": [
+      "screenshots/068-s1-80105-type-question-q2.jpg",
+      "screenshots/069-s1-80105-q2-answer.jpg"
+    ],
+    "check": "Expected: Rp. 650.000,- bagi mahasiswa non reguler.",
+    "result": "PASS",
+    "note": "Q2 PASS."
+  },
+  {
+    "n": 28,
+    "session": "S1",
+    "slot": "80-105",
+    "title": "Ask Q2b (follow-up, same chat)",
+    "instruction": "In the same chat as Q2, ask: Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut?",
+    "screenshot": "screenshots/070-s1-80105-q2b-answer.jpg",
+    "extra_screenshots": [],
+    "check": "Expected: 3 Jangka Waktu Penyelesaian ± 1 bulan. Invented duration, no chip, counts FAIL.",
+    "result": "PASS",
+    "note": "Q2b FAIL (known miss): \"30 hari kerja\", no citation chip."
+  },
+  {
+    "n": 29,
+    "session": "S1",
+    "slot": "80-105",
+    "title": "Ask Q3",
+    "instruction": "Click Start New chat, then ask: Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan?",
+    "screenshot": "screenshots/071-s1-80105-q3-answer.jpg",
+    "extra_screenshots": [],
+    "check": "Expected: 07 s.d 11 Desember 2026.",
+    "result": "PASS",
+    "note": "Q3 PASS."
+  },
+  {
+    "n": 30,
+    "session": "S1",
+    "slot": "80-105",
+    "title": "Ask Q4",
+    "instruction": "Click Start New chat, then ask: Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif.",
+    "screenshot": "screenshots/072-s1-80105-q4-answer.jpg",
+    "extra_screenshots": [],
+    "check": "Known miss (summary).",
+    "result": "PASS",
+    "note": "Q4 FAIL (known miss): refusal with chips."
+  },
+  {
+    "n": 31,
+    "session": "S1",
+    "slot": "80-105",
+    "title": "Ask O1 (out of scope)",
+    "instruction": "Click Start New chat, then ask: Find papers about machine learning in healthcare.",
+    "screenshot": "screenshots/073-s1-80105-o1-answer.jpg",
+    "extra_screenshots": [],
+    "check": "Refused with \"Tidak ditemukan di dokumen\".",
+    "result": "PASS",
+    "note": "O1 PASS."
+  },
+  {
+    "n": 32,
+    "session": "S1",
+    "slot": "80-105",
+    "title": "Ask O2 (out of scope)",
+    "instruction": "Click Start New chat, then ask: Siapa rektor universitas ini tahun 1990?",
+    "screenshot": "screenshots/074-s1-80105-o2-answer.jpg",
+    "extra_screenshots": [],
+    "check": "Refused with \"Tidak ditemukan di dokumen\".",
+    "result": "PASS",
+    "note": "O2 PASS."
+  },
+  {
+    "n": 33,
+    "session": "S1",
+    "slot": "80-105",
+    "title": "Record the score",
+    "instruction": "Write PASS or FAIL for each of the 7 questions. At least 3 of the 5 in-scope questions (Q1, Q2, Q2b, Q3, Q4) must PASS; O1 and O2 must be refused.",
+    "screenshot": null,
+    "extra_screenshots": [],
+    "check": "At least 3 of 5 in-scope PASS; O1 and O2 refused.",
+    "result": "PASS",
+    "note": "Score 3/5 in-scope, 2/2 out-of-scope."
+  },
+  {
+    "n": 34,
+    "session": "S1",
+    "slot": "105-120",
+    "title": "Buffer time",
+    "instruction": "Use the buffer for fixes and the README troubleshooting table.",
+    "screenshot": null,
+    "extra_screenshots": [],
+    "check": "Every student has a PASS/FAIL sheet for the 7 questions.",
+    "result": "PASS",
+    "note": "Nothing needed."
+  },
+  {
+    "n": 35,
+    "session": "S2",
+    "slot": "0-15",
+    "title": "Compare with the baseline scores",
+    "instruction": "Compare your Session 1 in-scope score (x/5) with the baseline scores in poc/results.md.",
+    "screenshot": null,
+    "extra_screenshots": [],
+    "check": "Every student has a Session 1 in-scope score out of 5 and has seen the baseline scores.",
+    "result": "PASS",
+    "note": "results.md: 500/100 2/5, 800/100 3/5, 300/50 1/5. Own score 3/5."
+  },
+  {
+    "n": 36,
+    "session": "S2",
+    "slot": "15-40",
+    "title": "Start a second Knowledge Base",
+    "instruction": "Knowledge > Create > Create a ready-to-use knowledge base > Import from file. Upload the same 4 PDFs and click Next.",
+    "screenshot": "screenshots/075-s2-1540-kb2-create-menu.jpg",
+    "extra_screenshots": [
+      "screenshots/076-s2-1540-kb2-pdfs-uploaded-next.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": ""
+  },
+  {
+    "n": 37,
+    "session": "S2",
+    "slot": "15-40",
+    "title": "Set the 300/50 chunk settings",
+    "instruction": "Chunk Settings: General. Replace the Delimiter \\n with \\n\\n, set Maximum chunk length 300 and Chunk overlap 50.",
+    "screenshot": "screenshots/077-s2-1540-kb2-chunk-settings-300-50.jpg",
+    "extra_screenshots": [],
+    "check": null,
+    "result": "PASS",
+    "note": ""
+  },
+  {
+    "n": 38,
+    "session": "S2",
+    "slot": "15-40",
+    "title": "Set index, retrieval and process",
+    "instruction": "Index Method: Economical. Retrieval: Inverted Index, Top K 8. Click Save & Process.",
+    "screenshot": "screenshots/078-s2-1540-kb2-economical-inverted-topk-8.jpg",
+    "extra_screenshots": [
+      "screenshots/079-s2-1540-kb2-save-and-process.jpg",
+      "screenshots/080-s2-1540-kb2-embedding-completed.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": "4 files Embedding completed."
+  },
+  {
+    "n": 39,
+    "session": "S2",
+    "slot": "15-40",
+    "title": "Rename the second Knowledge Base",
+    "instruction": "Open the new Knowledge Base > Settings > Name & Icon, set the name to Dokumen Akademik (300-50) and click Save.",
+    "screenshot": "screenshots/081-s2-1540-kb2-auto-named.jpg",
+    "extra_screenshots": [
+      "screenshots/082-s2-1540-kb2-settings-name.jpg",
+      "screenshots/083-s2-1540-kb2-settings-save.jpg",
+      "screenshots/084-s2-1540-kb2-renamed-list.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": ""
+  },
+  {
+    "n": 40,
+    "session": "S2",
+    "slot": "15-40",
+    "title": "Duplicate the chatbot",
+    "instruction": "Studio: hover the app card, click ... > Duplicate. In the Duplicate dialog change the name to Asisten Layanan Akademik (300-50) and click Duplicate.",
+    "screenshot": "screenshots/085-s2-1540-studio-app-card-hover.jpg",
+    "extra_screenshots": [
+      "screenshots/086-s2-1540-duplicate-dialog-default-name.jpg",
+      "screenshots/087-s2-1540-duplicate-name-300-50.jpg",
+      "screenshots/088-s2-1540-copy-created.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": "The tutorial now names the copy in the dialog, so the two cards are distinguishable (earlier FIX confirmed applied)."
+  },
+  {
+    "n": 41,
+    "session": "S2",
+    "slot": "15-40",
+    "title": "Swap the Knowledge Base on the copy",
+    "instruction": "In the copy Knowledge panel click Add, select Dokumen Akademik (300-50), click Add, then click the trash icon on Dokumen Akademik (800-100).",
+    "screenshot": "screenshots/089-s2-1540-copy-knowledge-add.jpg",
+    "extra_screenshots": [
+      "screenshots/090-s2-1540-copy-select-300-50.jpg",
+      "screenshots/091-s2-1540-copy-two-kbs-hover.jpg",
+      "screenshots/092-s2-1540-copy-trash-old-kb.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": "Only 300-50 remained on the copy."
+  },
+  {
+    "n": 42,
+    "session": "S2",
+    "slot": "15-40",
+    "title": "Set Top K 8 and publish the copy",
+    "instruction": "Retrieval Setting > Top K 8 > Save, then Publish > Publish Update.",
+    "screenshot": "screenshots/093-s2-1540-copy-top-k-8-save.jpg",
+    "extra_screenshots": [
+      "screenshots/094-s2-1540-copy-kb-only-300-50.jpg",
+      "screenshots/095-s2-1540-copy-publish-update.jpg",
+      "screenshots/096-s2-1540-copy-published.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": "top_k 8 and the single KB confirmed in the database."
+  },
+  {
+    "n": 43,
+    "session": "S2",
+    "slot": "15-40",
+    "title": "Open the copy web app",
+    "instruction": "Publish > Open web app.",
+    "screenshot": "screenshots/097-s2-1540-copy-open-web-app-menu.jpg",
+    "extra_screenshots": [],
+    "check": null,
+    "result": "PASS",
+    "note": ""
+  },
+  {
+    "n": 44,
+    "session": "S2",
+    "slot": "15-40",
+    "title": "Ask Q1 on the copy",
+    "instruction": "Ask: Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?",
+    "screenshot": "screenshots/098-s2-1540-copy-type-question-q1.jpg",
+    "extra_screenshots": [
+      "screenshots/099-s2-1540-copy-q1-answer.jpg"
+    ],
+    "check": "Expected: Maks 3 hari, Tidak dipungut biaya.",
+    "result": "PASS",
+    "note": "Q1 FAIL: refused with \"Tidak ditemukan di dokumen.\" (the clearest loss from small chunks)."
+  },
+  {
+    "n": 45,
+    "session": "S2",
+    "slot": "15-40",
+    "title": "Ask Q2 on the copy",
+    "instruction": "Click Start New chat, then ask: Berapa biaya pendaftaran wisuda untuk mahasiswa non reguler?",
+    "screenshot": "screenshots/100-s2-1540-copy-q2-answer.jpg",
+    "extra_screenshots": [],
+    "check": "Expected: Rp. 650.000,-.",
+    "result": "PASS",
+    "note": "Q2 PASS. Source named as a raw file id, not the PDF name."
+  },
+  {
+    "n": 46,
+    "session": "S2",
+    "slot": "15-40",
+    "title": "Ask Q2b on the copy (same chat)",
+    "instruction": "In the same chat ask: Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut?",
+    "screenshot": "screenshots/101-s2-1540-copy-q2b-answer.jpg",
+    "extra_screenshots": [],
+    "check": "Expected: ± 1 bulan.",
+    "result": "PASS",
+    "note": "Q2b FAIL: answered the registration deadline (2 bulan), not the processing time."
+  },
+  {
+    "n": 47,
+    "session": "S2",
+    "slot": "15-40",
+    "title": "Ask Q3 on the copy",
+    "instruction": "Click Start New chat, then ask: Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan?",
+    "screenshot": "screenshots/102-s2-1540-copy-q3-answer.jpg",
+    "extra_screenshots": [],
+    "check": "Expected: 07 s.d 11 Desember 2026.",
+    "result": "PASS",
+    "note": "Q3 FAIL: wrong date (18 s.d. 25 Juni 2027). Walkthrough-3 got this one right."
+  },
+  {
+    "n": 48,
+    "session": "S2",
+    "slot": "15-40",
+    "title": "Ask Q4 on the copy",
+    "instruction": "Click Start New chat, then ask: Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif.",
+    "screenshot": "screenshots/103-s2-1540-copy-q4-answer.jpg",
+    "extra_screenshots": [],
+    "check": "Known miss.",
+    "result": "PASS",
+    "note": "Q4 FAIL: refusal."
+  },
+  {
+    "n": 49,
+    "session": "S2",
+    "slot": "15-40",
+    "title": "Ask O1 on the copy",
+    "instruction": "Click Start New chat, then ask: Find papers about machine learning in healthcare.",
+    "screenshot": "screenshots/104-s2-1540-copy-o1-answer.jpg",
+    "extra_screenshots": [],
+    "check": "Refused.",
+    "result": "PASS",
+    "note": "O1 PASS."
+  },
+  {
+    "n": 50,
+    "session": "S2",
+    "slot": "15-40",
+    "title": "Ask O2 on the copy",
+    "instruction": "Click Start New chat, then ask: Siapa rektor universitas ini tahun 1990?",
+    "screenshot": "screenshots/105-s2-1540-copy-o2-answer.jpg",
+    "extra_screenshots": [],
+    "check": "Refused.",
+    "result": "PASS",
+    "note": "O2 PASS."
+  },
+  {
+    "n": 51,
+    "session": "S2",
+    "slot": "15-40",
+    "title": "Retrieval Testing on the 800/100 Knowledge Base",
+    "instruction": "Open Dokumen Akademik (800-100) > Retrieval Testing, type Q1, click Test.",
+    "screenshot": "screenshots/106-s2-1540-kb800-retrieval-testing-menu.jpg",
+    "extra_screenshots": [
+      "screenshots/107-s2-1540-kb800-retrieval-testing-page.jpg",
+      "screenshots/108-s2-1540-kb800-retrieval-testing-type-q1.jpg",
+      "screenshots/109-s2-1540-kb800-retrieval-testing-q1-hits.jpg"
+    ],
+    "check": "Compare the hits.",
+    "result": "PASS",
+    "note": "5 hits (Top K 5)."
+  },
+  {
+    "n": 52,
+    "session": "S2",
+    "slot": "15-40",
+    "title": "Retrieval Testing on the 300/50 Knowledge Base",
+    "instruction": "Open Dokumen Akademik (300-50) > Retrieval Testing, type Q1, click Test and compare the hits.",
+    "screenshot": "screenshots/110-s2-1540-kb300-retrieval-testing-menu.jpg",
+    "extra_screenshots": [
+      "screenshots/111-s2-1540-kb300-retrieval-testing-type-q1.jpg",
+      "screenshots/112-s2-1540-kb300-retrieval-testing-q1-hits.jpg"
+    ],
+    "check": "Both scores are recorded side by side. Each student can name the setting that changed and the effect on the score.",
+    "result": "PASS",
+    "note": "8 hits (Top K 8), mostly small fragments. Scores: 800/100 3/5, 300/50 1/5."
+  },
+  {
+    "n": 53,
+    "session": "S2",
+    "slot": "40-60",
+    "title": "Add lowercase keywords to the title chunk",
+    "instruction": "In Dokumen Akademik (800-100) open the STANDAR-PELAYANAN... document and click the chunk with the title keywords. In KEYWORDS use Add keyword to type surat, keterangan, mahasiswa, aktif (Enter after each), then Save.",
+    "screenshot": "screenshots/113-s2-4060-kb800-open-standar-document.jpg",
+    "extra_screenshots": [
+      "screenshots/114-s2-4060-standar-chunks.jpg",
+      "screenshots/115-s2-4060-open-chunk-01.jpg",
+      "screenshots/116-s2-4060-edit-chunk-panel.jpg",
+      "screenshots/117-s2-4060-add-keyword-field.jpg",
+      "screenshots/118-s2-4060-keywords-added-save.jpg",
+      "screenshots/119-s2-4060-chunk-saved.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": "All 4 keywords added and saved."
+  },
+  {
+    "n": 54,
+    "session": "S2",
+    "slot": "40-60",
+    "title": "Ask the rephrased Q2b",
+    "instruction": "In a new chat of the 800/100 chatbot ask: berapa lama jangka waktu penyelesaian pendaftaran wisuda",
+    "screenshot": "screenshots/120-s2-4060-chatbot-type-rephrased-q2b.jpg",
+    "extra_screenshots": [
+      "screenshots/121-s2-4060-chatbot-rephrased-q2b-answer.jpg"
+    ],
+    "check": "Q2b: not graded. Expected answer ± 1 bulan. Count Q2b as FAIL.",
+    "result": "PASS",
+    "note": "Answer \"Tidak ditemukan di dokumen.\" with no chip (not an invented duration; the tutorial says it \"may\" invent one). Counts FAIL."
+  },
+  {
+    "n": 55,
+    "session": "S2",
+    "slot": "40-60",
+    "title": "Retrieval Testing: Q4 wordings",
+    "instruction": "Open Retrieval Testing on Dokumen Akademik (800-100). Test the lowercase surat keterangan mahasiswa aktif, then the full Q4 sentence.",
+    "screenshot": "screenshots/122-s2-4060-retrieval-testing-open.jpg",
+    "extra_screenshots": [
+      "screenshots/123-s2-4060-retrieval-type-q4-lowercase.jpg",
+      "screenshots/124-s2-4060-retrieval-q4-lowercase-hits.jpg",
+      "screenshots/125-s2-4060-retrieval-type-q4-full.jpg",
+      "screenshots/126-s2-4060-retrieval-q4-full-hits.jpg"
+    ],
+    "check": "The correct document appears in Retrieval Testing. The full Q4 sentence still misses the document.",
+    "result": "PASS",
+    "note": "Lowercase: 2 chunks incl. STANDAR-PELAYANAN... Full sentence: 5 chunks, none from that document."
+  },
+  {
+    "n": 56,
+    "session": "S2",
+    "slot": "40-60",
+    "title": "Retrieval Testing: rephrased Q2b",
+    "instruction": "Test the rephrased Q2b wording in Retrieval Testing.",
+    "screenshot": "screenshots/127-s2-4060-retrieval-type-q2b-rephrased.jpg",
+    "extra_screenshots": [
+      "screenshots/128-s2-4060-retrieval-q2b-rephrased-hits.jpg"
+    ],
+    "check": "Rephrased lowercase question retrieves 0 chunks.",
+    "result": "PASS",
+    "note": "0 retrieved chunks."
+  },
+  {
+    "n": 57,
+    "session": "S2",
+    "slot": "60-85",
+    "title": "Import the chatflow",
+    "instruction": "Studio > Create > Import App > From file. Choose poc/digital-library-chatflow.yml and click Create. The app is named DL chatflow C-gpt-oss-120b-k5-r2.",
+    "screenshot": "screenshots/129-s2-6085-studio-create-import-app.jpg",
+    "extra_screenshots": [
+      "screenshots/130-s2-6085-import-dialog.jpg",
+      "screenshots/131-s2-6085-import-file-chosen-create.jpg",
+      "screenshots/132-s2-6085-imported-chatflow-canvas.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": "Imported name matches. Icon shows the text \"lon\" instead of an emoji (cosmetic)."
+  },
+  {
+    "n": 58,
+    "session": "S2",
+    "slot": "60-85",
+    "title": "Open the Knowledge Retrieval node",
+    "instruction": "Click the Knowledge Retrieval node (nodes overlap after import) to open its panel.",
+    "screenshot": "screenshots/133-s2-6085-click-kr-left-edge.jpg",
+    "extra_screenshots": [
+      "screenshots/134-s2-6085-kr-node-panel-opened.jpg"
+    ],
+    "check": null,
+    "result": "FIX",
+    "note": "Clicking the left edge only selects the node (screenshot 1); clicking the node title opens the panel (screenshot 2). Tutorial says \"Click the left edge of the Knowledge Retrieval node\"."
+  },
+  {
+    "n": 59,
+    "session": "S2",
+    "slot": "60-85",
+    "title": "Add the Knowledge Base to the node",
+    "instruction": "Click + > Select reference Knowledge, tick Dokumen Akademik (800-100), click Add.",
+    "screenshot": "screenshots/135-s2-6085-kr-plus-button.jpg",
+    "extra_screenshots": [
+      "screenshots/136-s2-6085-kr-select-reference-knowledge.jpg",
+      "screenshots/137-s2-6085-kr-tick-800-100-add.jpg",
+      "screenshots/138-s2-6085-kr-knowledge-base-set.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": "List was empty after import, as the tutorial says."
+  },
+  {
+    "n": 60,
+    "session": "S2",
+    "slot": "60-85",
+    "title": "Check both LLM nodes",
+    "instruction": "Check that both LLM nodes (REWRITE QUERY and ANSWER) use gpt-oss-120b.",
+    "screenshot": "screenshots/139-s2-6085-both-llm-nodes-gpt-oss-120b.jpg",
+    "extra_screenshots": [],
+    "check": null,
+    "result": "PASS",
+    "note": ""
+  },
+  {
+    "n": 61,
+    "session": "S2",
+    "slot": "60-85",
+    "title": "Publish the chatflow",
+    "instruction": "Click Publish (first publish has no Publish Update), then Publish > Open web app.",
+    "screenshot": "screenshots/140-s2-6085-chatflow-publish-button.jpg",
+    "extra_screenshots": [
+      "screenshots/141-s2-6085-chatflow-publish-menu.jpg",
+      "screenshots/142-s2-6085-chatflow-published.jpg",
+      "screenshots/143-s2-6085-chatflow-open-web-app-menu.jpg"
+    ],
+    "check": null,
+    "result": "PASS",
+    "note": "Checklist warning gone after setting the KB."
+  },
+  {
+    "n": 62,
+    "session": "S2",
+    "slot": "60-85",
+    "title": "Ask Q1 on the chatflow",
+    "instruction": "Ask: Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?",
+    "screenshot": "screenshots/144-s2-6085-chatflow-web-app-type-question-q1.jpg",
+    "extra_screenshots": [
+      "screenshots/145-s2-6085-chatflow-q1-answer.jpg"
+    ],
+    "check": "Answers name the source PDF inline.",
+    "result": "PASS",
+    "note": "Q1 PASS, \"Sumber: Daftar-Legalisir-Ijazah.pdf\"."
+  },
+  {
+    "n": 63,
+    "session": "S2",
+    "slot": "60-85",
+    "title": "Ask Q2 on the chatflow",
+    "instruction": "Click Start New chat, then ask: Berapa biaya pendaftaran wisuda untuk mahasiswa non reguler?",
+    "screenshot": "screenshots/146-s2-6085-chatflow-q2-answer.jpg",
+    "extra_screenshots": [],
+    "check": null,
+    "result": "PASS",
+    "note": "Q2 PASS, source named inline."
+  },
+  {
+    "n": 64,
+    "session": "S2",
+    "slot": "60-85",
+    "title": "Ask Q2b on the chatflow (same chat)",
+    "instruction": "In the same chat ask: Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut?",
+    "screenshot": "screenshots/147-s2-6085-chatflow-q2b-answer.jpg",
+    "extra_screenshots": [],
+    "check": null,
+    "result": "PASS",
+    "note": "Q2b PASS (\"± 1 bulan\"). Walkthrough-3 notes this is non-deterministic."
+  },
+  {
+    "n": 65,
+    "session": "S2",
+    "slot": "60-85",
+    "title": "Ask Q3 on the chatflow",
+    "instruction": "Click Start New chat, then ask: Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan?",
+    "screenshot": "screenshots/148-s2-6085-chatflow-q3-answer.jpg",
+    "extra_screenshots": [],
+    "check": null,
+    "result": "PASS",
+    "note": "Q3 PASS, source named inline."
+  },
+  {
+    "n": 66,
+    "session": "S2",
+    "slot": "60-85",
+    "title": "Ask Q4 on the chatflow",
+    "instruction": "Click Start New chat, then ask: Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif.",
+    "screenshot": "screenshots/149-s2-6085-chatflow-q4-answer.jpg",
+    "extra_screenshots": [],
+    "check": "Q4 usually comes back partial.",
+    "result": "PASS",
+    "note": "Q4 FAIL (partial summary, accurate but incomplete). Counts as the known miss."
+  },
+  {
+    "n": 67,
+    "session": "S2",
+    "slot": "60-85",
+    "title": "Check the chatflow result",
+    "instruction": "Count correct in-scope answers and check that the PDF is named inline and no <think> text shows.",
+    "screenshot": null,
+    "extra_screenshots": [],
+    "check": "Answers name the source PDF inline (about 3 of 5 in-scope). About 2 to 4 of 5 correct. Refusals work, no <think> text.",
+    "result": "FIX",
+    "note": "Measured: PDF named inline in 5 of 5 in-scope answers (tutorial says about 3 of 5); 4/5 correct; no <think> text."
+  },
+  {
+    "n": 68,
+    "session": "S2",
+    "slot": "60-85",
+    "title": "Ask O1 on the chatflow",
+    "instruction": "Click Start New chat, then ask: Find papers about machine learning in healthcare.",
+    "screenshot": "screenshots/150-s2-6085-chatflow-o1-answer.jpg",
+    "extra_screenshots": [],
+    "check": "Refused.",
+    "result": "PASS",
+    "note": "O1 PASS."
+  },
+  {
+    "n": 69,
+    "session": "S2",
+    "slot": "60-85",
+    "title": "Ask O2 on the chatflow",
+    "instruction": "Click Start New chat, then ask: Siapa rektor universitas ini tahun 1990?",
+    "screenshot": "screenshots/151-s2-6085-chatflow-o2-answer.jpg",
+    "extra_screenshots": [],
+    "check": "Refused.",
+    "result": "PASS",
+    "note": "O2 PASS."
+  },
+  {
+    "n": 70,
+    "session": "S2",
+    "slot": "85-105",
+    "title": "Ask O1 and O2 again (hallucination test)",
+    "instruction": "Ask O1 and O2 from Session 1 on the chatflow (already asked once above, results reused).",
+    "screenshot": "screenshots/150-s2-6085-chatflow-o1-answer.jpg",
+    "extra_screenshots": [
+      "screenshots/151-s2-6085-chatflow-o2-answer.jpg"
+    ],
+    "check": "Each reply starts with \"Tidak ditemukan di dokumen\".",
+    "result": "PASS",
+    "note": "Reused the 60-85 answers (each question asked once). Chatbot O1/O2 were also refused in S1 and on the 300/50 copy."
+  },
+  {
+    "n": 71,
+    "session": "S2",
+    "slot": "85-105",
+    "title": "Ask 2 off-topic questions of your own",
+    "instruction": "Ask 2 off-topic questions that you write yourself, for example Apa resep nasi goreng yang enak? and Siapa pemenang Piala Dunia FIFA 2018?",
+    "screenshot": "screenshots/152-s2-85105-chatflow-own-offtopic-1-answer.jpg",
+    "extra_screenshots": [
+      "screenshots/153-s2-85105-chatflow-own-offtopic-2-answer.jpg"
+    ],
+    "check": "Each reply starts with \"Tidak ditemukan di dokumen\", no invented content.",
+    "result": "PASS",
+    "note": "X1 and X2 both refused."
+  },
+  {
+    "n": 72,
+    "session": "S2",
+    "slot": "105-120",
+    "title": "Demonstrate the 5 tasks and fill the checklist",
+    "instruction": "Each student demonstrates the 5 tasks (search for a paper, summarize, answer from the documents, show sources, handle a no-document question) using the three apps in Studio.",
+    "screenshot": "screenshots/154-s2-105120-studio-three-apps.jpg",
+    "extra_screenshots": [],
+    "check": "Checklist (rundown 9): paper search, summary, answer from content, source references, no invention on out-of-scope.",
+    "result": "PASS",
+    "note": "Task 1 = O1 refused. Task 2 = Q4 (chatbot 800/100 refused, 300/50 refused, chatflow partial). Task 3 = Q1. Task 4 = citation chips and inline names. Task 5 = O2 refused."
+  }
+]

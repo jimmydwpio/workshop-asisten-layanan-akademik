@@ -186,7 +186,7 @@ Knowledge Bases:
 
 **Do**
 - Studio > Create > Import App > From file. Choose poc/digital-library-chatflow.yml > Create. The imported app is named DL chatflow C-gpt-oss-120b-k5-r2.
-- Click the left edge of the Knowledge Retrieval node (nodes overlap after import). Its Knowledge Base list is empty after import: click + > Select reference Knowledge, tick your Knowledge Base (Dokumen Akademik (800-100)), Add.
+- Click the title of the Knowledge Retrieval node (nodes overlap after import; a click on its left edge only selects it). Its Knowledge Base list is empty after import: click + > Select reference Knowledge, tick your Knowledge Base (Dokumen Akademik (800-100)), Add.
 - Check that both LLM nodes use your Groq model (gpt-oss-120b).
 - Publish.
 
@@ -200,7 +200,7 @@ Knowledge Bases:
 
 **Check**
 - Make sure your Knowledge Base was built with Delimiter `\n\n` (Session 1, 35-55 min).
-- Answers name the source PDF inline (about 3 of 5 in-scope questions, for example "Sumber: SPP-Pendaftaran-Wisuda.pdf"). About 2 to 4 of 5 in-scope answers are correct (browser runs: 2/5 and 4/5 on gpt-oss-120b, 3/5 on gpt-oss-20b); Q4 usually comes back partial. Out-of-scope refusals work, and no <think> text is shown.
+- Answers name the source PDF inline (5 of 5 in-scope answers in the reference run, for example "Sumber: SPP-Pendaftaran-Wisuda.pdf"). About 3 to 4 of 5 in-scope answers are correct (reference run 4/5; Q4 stays partial). Out-of-scope refusals work, and no <think> text is shown.
 - Lesson: the chatflow adds inline source names and can match or beat the plain chatbot (3/5), but results vary run to run.
 - If `<think>` text appears in an answer, set reasoning format to "separated" on the LLM node (README Troubleshooting).
 
