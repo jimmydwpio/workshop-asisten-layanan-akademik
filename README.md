@@ -239,3 +239,5 @@ set -a; . ../.env; set +a; .venv/bin/python e2e.py --arm B --chunk 800 --overlap
 The root `.env` must define `AI_API_KEY` and `AI_MODEL`. Copy `.env.example` to `.env` and fill in your key.
 
 To tag a run with a run id, use the `--rid=-r1` form, with the equals sign. Without it, argparse reads `-r1` as an option.
+
+Browser walkthrough logs of TUTORIAL.md are in poc/verify/ (walkthrough-1 before fixes, walkthrough-2 after fixes).
