@@ -5,7 +5,7 @@
 **Duration:** 2 sessions × 2 hours\
 **Method:** 100% hands-on, guided implementation\
 **Target:** University students, beginners welcome\
-**Status:** POC verified locally on 2026-11-15. See README.md for step-by-step setup and poc/results.md for evidence.
+**Status:** Verified: POC on 2026-11-15, then TUTORIAL.md followed in a browser three times (2026-11-16); the last run built the reference instance with 0 blockers. See README.md and poc/verify/.
 
 ## **1. Workshop goals**
 

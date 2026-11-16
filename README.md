@@ -1,9 +1,7 @@
 # Asisten Layanan Akademik: AI Chatbot Workshop Kit (Dify + Groq)
 
 Verified locally on 2026-11-15 with Dify 1.19.0, Docker Compose 2.29.7, Groq openai/gpt-oss-120b.
-UI click path verified in a browser on two fresh installs (2026-11-16, Dify 1.19.0); second run: 35 PASS, wording fixes applied, 0 blockers.
-
-Note: Dify app and Knowledge Base names were renamed after the POC. poc/results.md still uses the original test tags (B-...-k5, C-...-k5-r2, DL-800-100).
+UI click path verified in a browser on three installs (2026-11-16, Dify 1.19.0); the third run built the reference instance: 36 PASS, 0 blockers.
 
 ## What was proven
 
@@ -12,6 +10,7 @@ Note: Dify app and Knowledge Base names were renamed after the POC. poc/results.
 - RAG answers with citations.
 - In-scope accuracy 3/5 with tuned settings vs 0/5 no-RAG control.
 - Out-of-scope questions refused 2/2, with no invented content.
+- Reference instance built by following TUTORIAL.md in a browser (walkthrough-3): chatbot 3/5, 300/50 copy 2/5, chatflow 4/5 in-scope; out-of-scope refused 2/2.
 - Stack RAM ~1.65 GB settled, ~2.8 GB right after start.
 - Dify images 8.13 GB on disk (12 images).
 - First image pull took ~40 min on a slow link.
@@ -25,12 +24,21 @@ Note: Dify app and Knowledge Base names were renamed after the POC. poc/results.
 - Groq free/dev limit for gpt-oss-120b is 30 RPM, 1K RPD, 8K tokens/min and 200K tokens/day (TPD) per Groq account (organization), shared by all API keys in that account. Each student needs their own Groq account; a second key in the same account does not add quota. When a limit is hit, the chatbot web app shows an empty reply and the chatflow shows `PluginInvokeError ... 429`.
 - Fallback model: if gpt-oss-120b hits its daily cap, select gpt-oss-20b in the app (and in both chatflow LLM nodes). In the browser re-test the chatflow on gpt-oss-20b scored 3/5.
 
-## Quick start: open the POC that is already installed
+## Quick start: open the reference instance
 
-The POC stack lives in `dify/` and listens on port 18080.
+The reference instance was built by following TUTORIAL.md in a browser (poc/verify/walkthrough-3.md). Its stack lives in `/home/jimmy/apps/asisten-layanan-akademik/dify` and listens on port 18080.
+
+Apps:
+- **Asisten Layanan Akademik** (Chatbot, Dokumen Akademik (800-100)): 3/5 in-scope.
+- **Asisten Layanan Akademik (300-50)** (Chatbot, Dokumen Akademik (300-50)): 2/5 in-scope.
+- **DL chatflow C-gpt-oss-120b-k5-r2** (Chatflow, Dokumen Akademik (800-100)): 4/5 in-scope.
+
+Out-of-scope refusals are 2/2 on all three. Knowledge Bases: Dokumen Akademik (800-100) and Dokumen Akademik (300-50).
+
+The earlier API-built POC stack is archived at /home/jimmy/apps/poc-dify-archive-2026-11-16.tgz (restore: extract into poc-workshop/ and run docker compose up -d in dify/).
 
 ```bash
-cd /home/jimmy/apps/poc-workshop/dify
+cd /home/jimmy/apps/asisten-layanan-akademik/dify
 docker compose up -d      # start, UI ready after ~1 min
 docker compose ps         # all 15 containers should be Up
 docker compose stop       # stop, keeps data
@@ -40,8 +48,8 @@ docker compose down       # remove containers, keeps data in ./volumes
 Data (accounts, Knowledge Base, apps) is stored in `dify/volumes/`. `docker compose down -v` or deleting `volumes/` wipes it.
 
 1. Open http://localhost:18080/signin
-2. Log in with the account the POC script created: email `poc@example.com`, password `Poc12345!`. Change the password before sharing the machine.
-3. Studio: open **Asisten Layanan Akademik** (best plain chatbot, 3/5) or **Asisten Layanan Akademik (Chatflow)** (chatflow with inline source names). **Demo Baseline 500-100** is the round-1 baseline (2/5). Use the debug chat on the right, or Publish menu > Open web app.
+2. Log in with the reference account: email `poc@example.com`, password `Poc12345!`. Change the password before sharing the machine.
+3. Studio: open **Asisten Layanan Akademik** (plain chatbot, 3/5), **DL chatflow C-gpt-oss-120b-k5-r2** (chatflow with inline source names, 4/5) or **Asisten Layanan Akademik (300-50)** (small-chunk demo, 2/5). Use the debug chat on the right, or Publish menu > Open web app.
 4. Knowledge > **Dokumen Akademik (800-100)**: see the indexed PDFs and chunks, edit chunk KEYWORDS (open a chunk), and use Retrieval Testing to see raw search hits.
 5. Groq is already connected in Integrations > Model Provider.
 
@@ -53,11 +61,11 @@ Try these:
 | Kapan UAS Semester Gasal 2026/2027 dilaksanakan? | 7 to 11 Desember 2026 |
 | Find papers about machine learning in healthcare. | Tidak ditemukan di dokumen |
 
-To rehearse the student flow from a blank install without touching this POC, use a second copy:
+To rehearse the student flow from a blank install without touching this instance, use a second copy:
 
 ```bash
-cd /home/jimmy/apps/poc-workshop/dify && docker compose stop   # run one stack at a time (RAM)
-cd /home/jimmy/apps/poc-workshop
+cd /home/jimmy/apps/asisten-layanan-akademik/dify && docker compose stop   # run one stack at a time (RAM)
+cd /home/jimmy/apps/asisten-layanan-akademik
 [ -d dify-src ] || git clone --depth 1 --branch 1.19.0 https://github.com/langgenius/dify.git dify-src
 cp -r dify-src/docker dify-fresh && cd dify-fresh
 cp .env.example .env
@@ -178,7 +186,7 @@ What this chatflow adds:
 
 - A rewrite node turns the question into search keywords.
 - A template node adds [Sumber: file], so answers name the source PDF inline (about 3 of 5 in-scope answers in the browser re-test, 0 of 5 for the plain chatbot).
-- Accuracy is not better: about 2 to 3 of 5 in-scope (POC 3/5, browser re-tests 2/5 and 3/5), versus 3/5 for the plain chatbot.
+- Accuracy: about 2 to 4 of 5 in-scope (POC 3/5; browser runs 2/5, 3/5 on gpt-oss-20b, 4/5), similar to or better than the plain chatbot (3/5).
 - Latency is about 2x (2.4 s vs 1.3 s).
 
 ## Troubleshooting
@@ -241,4 +249,4 @@ The root `.env` must define `AI_API_KEY` and `AI_MODEL`. Copy `.env.example` to 
 
 To tag a run with a run id, use the `--rid=-r1` form, with the equals sign. Without it, argparse reads `-r1` as an option.
 
-Browser walkthrough logs of TUTORIAL.md are in poc/verify/ (walkthrough-1 before fixes, walkthrough-2 after fixes).
+Browser walkthrough logs of TUTORIAL.md are in poc/verify/ (walkthrough-1 before fixes, walkthrough-2 after fixes, walkthrough-3 reference build). The reference instance contents are in poc/verify/reference-inventory.md.
