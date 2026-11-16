@@ -1,7 +1,7 @@
 # Asisten Layanan Akademik: AI Chatbot Workshop Kit (Dify + Groq)
 
 Verified locally on 2026-11-15 with Dify 1.19.0, Docker Compose 2.29.7, Groq openai/gpt-oss-120b.
-UI labels checked against the Dify 1.19.0 web source. The full click path has not yet been walked in a browser.
+UI click path verified in a browser on a fresh install (2026-11-16, Dify 1.19.0).
 
 Note: Dify app and Knowledge Base names were renamed after the POC. poc/results.md still uses the original test tags (B-...-k5, C-...-k5-r2, DL-800-100).
 
@@ -40,7 +40,7 @@ Data (accounts, Knowledge Base, apps) is stored in `dify/volumes/`. `docker comp
 
 1. Open http://localhost:18080/signin
 2. Log in with the account the POC script created: email `poc@example.com`, password `Poc12345!`. Change the password before sharing the machine.
-3. Studio: open **Asisten Layanan Akademik** (best plain chatbot, 3/5) or **Asisten Layanan Akademik (Chatflow)** (chatflow with inline source names). **Demo Baseline 500-100** is the round-1 baseline (2/5). Use the debug chat on the right, or Publish > Launch.
+3. Studio: open **Asisten Layanan Akademik** (best plain chatbot, 3/5) or **Asisten Layanan Akademik (Chatflow)** (chatflow with inline source names). **Demo Baseline 500-100** is the round-1 baseline (2/5). Use the debug chat on the right, or Publish menu > Open web app.
 4. Knowledge > **Dokumen Akademik (800-100)**: see the indexed PDFs and chunks, edit chunk KEYWORDS (open a chunk), and use Retrieval Testing to see raw search hits.
 5. Groq is already connected in Integrations > Model Provider.
 
@@ -63,6 +63,7 @@ sed -i "s/^DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN=.*/DIFY_AGENT_LOCAL_SANDBOX_AUTH_
 echo "EXPOSE_NGINX_PORT=28080" >> .env
 echo "EXPOSE_NGINX_SSL_PORT=28443" >> .env
 echo "FILES_URL=http://localhost:28080" >> .env
+echo "APP_WEB_URL=http://localhost:28080" >> .env
 echo "COMPOSE_PROJECT_NAME=difyfresh" >> .env
 docker compose up -d
 ```
@@ -91,19 +92,25 @@ echo "EXPOSE_NGINX_PORT=18080" >> .env
 echo "EXPOSE_NGINX_SSL_PORT=18443" >> .env
 # citation/file links must use the public URL, not api:5001
 echo "FILES_URL=http://localhost:18080" >> .env   # use http://localhost if port 80
+# "Open web app" must use the public URL, otherwise it opens 127.0.0.1:3000
+echo "APP_WEB_URL=http://localhost:18080" >> .env   # use http://localhost if port 80
 docker compose pull      # do this BEFORE the workshop
 docker compose up -d
+# required: the first plugin install fails without this
+docker compose exec -u root plugin_daemon chown -R 1001:1001 /app/storage
 docker compose ps
 ```
+
+On the install page (/install) the form asks Email address, Username, Password, then click **Set up**. The login button is **Sign in**.
 
 Then open http://localhost:18080/install (or http://localhost/install on port 80) and create the admin account.
 
 ## Step 2. Connect Groq
 
-1. Open **Marketplace** (left navigation), search Groq, and install it.
-2. If install fails with `mkdir /app/storage/assets: permission denied`, run `docker compose exec -u root plugin_daemon chown -R 1001:1001 /app/storage` and retry the install.
-3. Go to **Integrations > Model Provider > Groq** and paste your API key.
-4. Open **Default Models** on the Model Provider page and set the default LLM to `openai/gpt-oss-120b`.
+1. Open **Marketplace** (left navigation), search Groq, and install the plugin named **GroqCloud** (the Install button shows on hover).
+2. If install fails with `mkdir /app/storage/assets: permission denied`, you skipped the chown in Step 1. Run `docker compose exec -u root plugin_daemon chown -R 1001:1001 /app/storage` and retry the install.
+3. Go to **Integrations > Model Provider > GroqCloud > Add API Key** (click it twice: a popover, then the dialog). Enter any Authorization Name, paste your API key, click **Save**.
+4. Open **Default Models** on the Model Provider page, set **System Reasoning Model** to `gpt-oss-120b`, and click **Save**.
 
 Tip: check which models your key has:
 
@@ -115,22 +122,23 @@ On 2026-11-15 the key listed gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b, allam-
 
 ## Step 3. Create the Knowledge Base
 
-1. Go to **Knowledge**, click the create button, and upload the PDFs from `sample-docs/` (4 Indonesian university admin PDFs).
-2. Chunk Settings: **General**, Maximum chunk length **800** characters, Chunk overlap **100** characters.
+1. Go to **Knowledge > Create > Create a ready-to-use knowledge base > Import from file**, upload the PDFs from `sample-docs/` (4 Indonesian university admin PDFs), and click **Next**.
+2. Chunk Settings: **General**, Delimiter **`\n\n`** (replace the default `\n`), Maximum chunk length **800** characters, Chunk overlap **100** characters. With the default `\n` delimiter every line is its own tiny chunk and in-scope accuracy drops to 2/5.
 3. Index Method: **Economical**.
 4. Retrieval: **Inverted Index** (keyword search, the only option for Economical), Top K **5**.
 5. Click **Save & Process**.
+6. The Knowledge Base gets an automatic name. Open it, go to **Settings > Name & Icon**, set the name to Dokumen Akademik (800-100), and Save.
 
 Evidence: chunk 300/50 with Top K 8 dropped accuracy to 1/5. Chunk 800/100 with Top K 5 gave 3/5.
 
 ## Step 4. Build the chatbot
 
-1. Go to **Studio > Create from Blank > Chatbot**.
-2. Model: `openai/gpt-oss-120b`.
-3. Instructions: paste the text below.
-4. In the **Knowledge** panel, click **+** and select your Knowledge Base.
-5. Features: turn on Citations and Attributions.
-6. **Publish**, then **Launch** to open the chat page.
+1. Go to **Studio > Create > Create from Blank**, expand **MORE BASIC APP TYPES**, choose **Chatbot**, name it, and click **Create**.
+2. Model: `gpt-oss-120b` (already selected from the default).
+3. Instructions: paste the text below (paste it, do not type it, because typing `{` opens a variable popup).
+4. In the **Knowledge** panel, click **Add** and select your Knowledge Base. Open **Retrieval Setting**, set Top K **5** (default 4), and Save.
+5. Features > Manage: confirm Citations and Attributions is ON (it is on by default once a Knowledge Base is attached).
+6. **Publish**, then Publish menu > **Open web app** to open the chat page. If it opens 127.0.0.1:3000, set `APP_WEB_URL` (Step 1).
 
 Chatbot instructions (PROMPT_B):
 
@@ -145,7 +153,7 @@ Note: the POC used this exact text, including the `{{#context#}}` line. Keep it 
 
 ## Step 5. Test
 
-Ask each question in the chatbot and record PASS or FAIL. Ask Q2 first, then Q2b in the same chat, because Q2b is a follow-up. The last column shows the result of the tuned chatbot in the POC (from `poc/results.md`).
+Ask each question in the chatbot and record PASS or FAIL. Wait at least 25 seconds between questions. Chips in the CITATIONS block also appear on refusals, so judge the answer text. Clicking a chip shows the chunk text; to download the PDF use Knowledge > document row ... menu > Download (needs `FILES_URL`). Ask Q2 first, then Q2b in the same chat, because Q2b is a follow-up. The last column shows the result of the tuned chatbot in the POC (from `poc/results.md`).
 
 | Question | Expected answer | Source doc | POC result (tuned chat) |
 |---|---|---|---|
@@ -159,16 +167,16 @@ Ask each question in the chatbot and record PASS or FAIL. Ask Q2 first, then Q2b
 
 ## Step 6 (optional, Session 2). Import the tested Chatflow
 
-1. Go to **Studio > Import from DSL > From DSL file** and choose `poc/digital-library-chatflow.yml`.
-2. Open the Knowledge Retrieval node and reselect your Knowledge Base.
+1. Go to **Studio > Create > Import App > From file**, choose `poc/digital-library-chatflow.yml`, and click **Create**. The imported app is named DL chatflow C-gpt-oss-120b-k5-r2.
+2. Click the left edge of the Knowledge Retrieval node (nodes overlap after import) and reselect your Knowledge Base. Use the Delimiter `\n\n` Knowledge Base from Step 3.
 3. Check that both LLM nodes use your Groq model.
 4. Publish.
 
 What this chatflow adds:
 
 - A rewrite node turns the question into search keywords.
-- A template node adds `[Sumber: file]`, so the answer names the source file inline. In the 800/100 runs, 3 to 5 of 5 in-scope answers named the file, vs 0 of 5 for the plain chatbot.
-- Accuracy is the same, 3/5.
+- A template node adds [Sumber: file], so answers name the source PDF inline (about 3 of 5 in-scope answers in the browser re-test, 0 of 5 for the plain chatbot).
+- Accuracy is not better: about 2 to 3 of 5 in-scope (POC 3/5, browser re-test 2/5), versus 3/5 for the plain chatbot.
 - Latency is about 2x (2.4 s vs 1.3 s).
 
 ## Troubleshooting
@@ -176,11 +184,12 @@ What this chatflow adds:
 | Symptom | Fix |
 |---|---|
 | `dify-local_sandbox-1` keeps Restarting with `shellctl: auth token is required` | Set `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN` in `.env` (see Step 1), then run `docker compose up -d`. |
-| Plugin install fails with permission denied | Run `docker compose exec -u root plugin_daemon chown -R 1001:1001 /app/storage` and retry. |
+| Plugin install fails with permission denied | This always happens on a fresh install until the Step 1 chown is run. Run `docker compose exec -u root plugin_daemon chown -R 1001:1001 /app/storage` and retry. |
 | Answer says "not found" but the document has the answer | Use the exact words from the document. Search is keyword-based and case-sensitive. Or edit KEYWORDS on the chunk (Knowledge > document > open chunk). |
 | HTTP 400 `invalid_param` in chat | Groq 8K tokens/min limit. Wait 1 minute and try again. |
 | `<think>` text appears in a chatflow answer | Set reasoning format to "separated" on the LLM node. |
 | Port 80 is in use | Set `EXPOSE_NGINX_PORT` (and `EXPOSE_NGINX_SSL_PORT`) in `.env`, for example 18080, then run `docker compose up -d`. |
+| **Open web app** opens http://127.0.0.1:3000/... and fails | Set `APP_WEB_URL=http://localhost:18080` (your Dify URL) in dify/.env, then run docker compose up -d. |
 | Citation or file link opens http://127.0.0.1:5001/... and fails | Set FILES_URL=http://localhost:18080 (your Dify URL) in dify/.env, run docker compose up -d, then click the citation again (links are signed and expire after ~5 min). |
 
 ## Recommended rundown (simplified, 2 sessions x 2 hours)
@@ -191,7 +200,7 @@ What this chatflow adds:
 |---|---|
 | 0-20 | Check pre-pulled Dify is running, log in |
 | 20-35 | Install Groq plugin, add key, pick model |
-| 35-55 | Create Knowledge Base, upload sample PDFs (Economical, 800/100, Top K 5) |
+| 35-55 | Create Knowledge Base, upload sample PDFs (Economical, Delimiter \n\n, 800/100, Top K 5) |
 | 55-80 | Create Chatbot, add instructions, attach KB, enable citations |
 | 80-105 | Test with the 7 test questions, record PASS/FAIL |
 | 105-120 | Buffer and troubleshooting |

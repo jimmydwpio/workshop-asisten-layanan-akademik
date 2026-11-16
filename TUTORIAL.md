@@ -4,6 +4,8 @@ This tutorial follows the time slots in rundown.md (two sessions, 120 minutes ea
 Each step lists **Do** (UI actions, with labels as written in README.md), **Reference in POC** (a finished app or Knowledge Base at http://localhost:18080 to compare against), and **Check** (what success looks like).
 Login for the POC stack: poc@example.com / Poc12345! (POC only; change the password before sharing the machine).
 
+**Reference in POC** lines and the "Which POC items to keep" section apply only to the instructor's POC stack. On a fresh install, skip them and use the score table in poc/results.md.
+
 ## POC inventory (what exists in Dify now)
 
 | Name | Type | Knowledge Base | Score (in-scope /5) | Used in tutorial step |
@@ -23,22 +25,23 @@ Knowledge Bases:
 
 ## Before the workshop
 
-- Install Docker Engine and Docker Compose, then verify the Docker daemon works.
-- Download the workshop starter files.
+- Install Docker Engine and Docker Compose, then verify the Docker daemon works: `docker version && docker compose version`.
+- Download the workshop starter files: `git clone git@github.com:jimmydwpio/workshop-asisten-layanan-akademik.git` (or the https form `git clone https://github.com/jimmydwpio/workshop-asisten-layanan-akademik.git`).
 - Verify the internet connection.
 - Obtain your own Groq API key from https://console.groq.com/keys. Each participant needs their own key, because the limit is 8K tokens/min per key.
 - Check that your key lists openai/gpt-oss-120b (GET https://api.groq.com/openai/v1/models). The curl command is in README Step 2.
 - Clone Dify 1.19.0, set `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN` in `.env`, run `docker compose pull` before the workshop (about 8 GB of images, about 40 min on a slow link), then run `docker compose up -d`. The commands are in README Step 1.
-- Set `FILES_URL` in `.env` to your Dify URL, so citation links work. The README Step 1 comment and README Troubleshooting explain why.
-- Open the Dify web interface. On a fresh install, use /install and create the admin account.
+- Set `FILES_URL` and `APP_WEB_URL` in `.env` to your Dify URL. `FILES_URL` makes PDF download links work, and `APP_WEB_URL` makes **Open web app** work. The README Step 1 comments and README Troubleshooting explain why.
+- Run `docker compose exec -u root plugin_daemon chown -R 1001:1001 /app/storage` right after `docker compose up -d` (README Step 1). Without it, the first plugin install fails.
+- Open the Dify web interface. On a fresh install, use /install. The form asks Email address, Username, Password, then click **Set up**.
 
 ## Session 1: Build (120 min)
 
 ### 0-20 min
 
 **Do**
-- Open http://localhost:18080/signin (or http://localhost/signin if your install uses port 80). On a fresh install, open /install and create the admin account.
-- Log in.
+- Open http://localhost:18080/signin (or http://localhost/signin if your install uses port 80). On a fresh install, open /install and create the admin account (Email address, Username, Password, then Set up).
+- Log in (the button is **Sign in**).
 
 **Reference in POC**
 - http://localhost:18080/signin (the POC stack).
@@ -50,24 +53,25 @@ Knowledge Bases:
 ### 20-35 min
 
 **Do**
-- Marketplace (left navigation): search Groq, then install it. The POC used plugin langgenius/groq 0.0.20. If install fails with permission denied, run the fix in README Step 2 and retry.
-- Integrations > Model Provider > Groq: paste your API key.
-- Default Models (on the Model Provider page): set the default LLM to openai/gpt-oss-120b.
+- Marketplace (left navigation): search Groq, then install the plugin named GroqCloud (langgenius/groq 0.0.20). The Install button shows on hover. Before the first install, run `docker compose exec -u root plugin_daemon chown -R 1001:1001 /app/storage` (README Step 1). Without it the install fails with permission denied.
+- Integrations > Model Provider > GroqCloud > Add API Key (click it twice: a popover, then the dialog). Enter any Authorization Name (for example groq), paste your key, click Save.
+- Default Models (on the Model Provider page) > System Reasoning Model > gpt-oss-120b > Save.
 
 **Reference in POC**
-- Integrations > Model Provider shows Groq configured.
+- Integrations > Model Provider shows GroqCloud configured.
 
 **Check**
-- The model list shows openai/gpt-oss-120b.
+- The model list (Show Models) shows gpt-oss-120b.
 
 ### 35-55 min
 
 **Do**
-- Knowledge, then the create button. Upload the 4 sample PDFs from `sample-docs/`.
-- Chunk Settings: General. Maximum chunk length 800 characters. Chunk overlap 100 characters.
+- Knowledge > Create > Create a ready-to-use knowledge base > Import from file: upload the 4 sample PDFs from `sample-docs/` > Next.
+- Chunk Settings: General. Delimiter: replace `\n` with `\n\n`. Maximum chunk length 800 characters. Chunk overlap 100 characters. Leave Text Pre-processing Rules at their defaults. (With the default `\n` delimiter every line becomes its own tiny chunk and the Session 1 score drops to 2/5.)
 - Index Method: Economical. Groq has no embedding model, so keyword search is the only option.
 - Retrieval: Inverted Index. Top K 5.
 - Click **Save & Process**.
+- The Knowledge Base gets an automatic name from the last file. Open it, go to Settings (left menu) > Name & Icon, set the name to Dokumen Akademik (800-100), Save.
 
 **Reference in POC**
 - Knowledge > Dokumen Akademik (800-100).
@@ -79,24 +83,26 @@ Knowledge Bases:
 ### 55-80 min
 
 **Do**
-- Studio > Create from Blank > Chatbot.
-- Model: openai/gpt-oss-120b.
-- Instructions: paste PROMPT_B from README Step 4. Keep the `{{#context#}}` line.
-- Knowledge panel: click +, then select your Knowledge Base (Dokumen Akademik (800-100) in the POC).
-- Features: turn on Citations and Attributions.
-- Publish, then Launch.
+- Studio > Create > Create from Blank > expand MORE BASIC APP TYPES > Chatbot > name it > Create.
+- Model: gpt-oss-120b (it is already selected from the default).
+- Instructions: paste PROMPT_B from README Step 4 (paste it, do not type it by hand, because typing `{` opens a variable popup). Keep the `{{#context#}}` line.
+- Knowledge panel: click Add, then select your Knowledge Base (Dokumen Akademik (800-100) in the POC).
+- Knowledge panel > Retrieval Setting > Top K 5 > Save (the default is 4).
+- Features > Manage: confirm Citations and Attributions is ON (it is on by default once a Knowledge Base is attached).
+- Publish (Publish Update), then Publish menu > Open web app. If it opens 127.0.0.1:3000, set `APP_WEB_URL` as in README Step 1.
 
 **Reference in POC**
 - Asisten Layanan Akademik. Open it and compare its instructions and settings with yours.
 
 **Check**
-- The answer shows a citation chip.
-- Clicking the chip downloads the PDF. This needs `FILES_URL` (README Troubleshooting).
+- The answer shows a citation chip. Chips also appear on refusals, so judge the answer text, not the chip.
+- Clicking the chip shows the source chunk text. To download the PDF, use Knowledge > the document row ... menu > Download (this needs `FILES_URL`, README Troubleshooting).
 
 ### 80-105 min
 
 **Do**
 - Ask the 7 questions below. Ask Q2 first, then Q2b in the same chat, because Q2b is a follow-up.
+- Wait at least 25 seconds between questions (Groq 8K tokens/min limit).
 - Record PASS or FAIL for each question.
 
 | Question | Expected answer | POC result (tuned chat) |
@@ -120,7 +126,7 @@ Knowledge Bases:
 ### 105-120 min
 
 **Do**
-- Buffer time. Use it for fixes and for the troubleshooting table in README.
+- Buffer time. Use it for fixes and for the troubleshooting table in README (for example: Open web app opens 127.0.0.1:3000, so set `APP_WEB_URL`).
 
 **Reference in POC**
 - README Troubleshooting.
@@ -144,18 +150,19 @@ Knowledge Bases:
 ### 15-40 min
 
 **Do**
-- Knowledge: create a second Knowledge Base named Dokumen Akademik (300-50). Upload the same 4 sample PDFs.
-- Chunk Settings: General. Maximum chunk length 300 characters. Chunk overlap 50 characters.
-- Index Method: Economical. Retrieval: Inverted Index. Top K 8.
-- Duplicate your chatbot (app card menu > Duplicate). In the copy's Knowledge panel, replace the Knowledge Base with Dokumen Akademik (300-50) and set Top K 8.
+- Knowledge > Create > Create a ready-to-use knowledge base > Import from file: upload the same 4 sample PDFs > Next.
+- Chunk Settings: General. Delimiter: replace `\n` with `\n\n`. Maximum chunk length 300 characters. Chunk overlap 50 characters.
+- Index Method: Economical. Retrieval: Inverted Index. Top K 8. Save & Process.
+- Open the new Knowledge Base > Settings > Name & Icon, set the name to Dokumen Akademik (300-50), Save.
+- Duplicate your chatbot (app card menu > Duplicate). In the copy's Knowledge panel, click Add and select Dokumen Akademik (300-50) first, then click the trash icon on the old Knowledge Base. Retrieval Setting > Top K 8 > Save > Publish Update. (Removing the old one first can bring it back.)
 - Ask the 7 questions again, in the same order as Session 1.
-- Open **Retrieval Testing** (left menu inside the Knowledge Base) on Dokumen Akademik (800-100) and on Dokumen Akademik (300-50), ask Q1 in each, and compare the hits.
+- Open **Retrieval Testing** (left menu inside the Knowledge Base) on Dokumen Akademik (800-100) and on Dokumen Akademik (300-50), type Q1 in each, click Test, and compare the hits.
 
 **Reference in POC**
 - Dokumen Akademik (300-50) and Demo Chunk Kecil 300-50 (1/5).
 
 **Lesson**
-- Smaller chunks cut table rows apart from their headers, so in-scope accuracy dropped from 3/5 to 1/5 (poc/results.md).
+- Smaller chunks cut table rows apart from their headers, so in-scope accuracy drops. Expected: 800/100 scores about 3/5; 300/50 scores 1/5 to 2/5 (Q1 is the clearest loss). See poc/results.md.
 
 **Check**
 - Both scores are recorded side by side.
@@ -164,9 +171,9 @@ Knowledge Bases:
 ### 40-60 min
 
 **Do**
-- Fix Q4 (keyword search is case-sensitive, and the chunk keywords of the Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif document were uppercase only). In Dokumen Akademik (800-100), open the chunk with the title keywords (PEMBUATAN, STANDAR, KETERANGAN, AKTIF). Edit KEYWORDS and add lowercase forms: surat, keterangan, mahasiswa, aktif. Save.
+- Fix Q4 (keyword search is case-sensitive, and the chunk keywords of the Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif document were uppercase only). In Dokumen Akademik (800-100), open the chunk with the title keywords (PEMBUATAN, STANDAR, KETERANGAN, AKTIF). In the Edit Chunk panel find KEYWORDS, type each lowercase word in Add keyword (surat, keterangan, mahasiswa, aktif), press Enter after each, then Save.
 - Fix Q2b (the follow-up drops the topic word). Ask this rephrased question instead of the follow-up: `berapa lama jangka waktu penyelesaian pendaftaran wisuda`
-- Open Retrieval Testing on Dokumen Akademik (800-100) and run the Q4 and Q2b wordings.
+- Open Retrieval Testing on Dokumen Akademik (800-100) and run the Q4 and Q2b wordings. For Q4, use the lowercase `surat keterangan mahasiswa aktif`. The full Q4 sentence still misses the document (known limit).
 
 **Reference in POC**
 - Dokumen Akademik (800-100), with the edited chunk.
@@ -179,9 +186,9 @@ Knowledge Bases:
 ### 60-85 min
 
 **Do**
-- Studio > Import from DSL > From DSL file. Choose poc/digital-library-chatflow.yml.
-- Open the Knowledge Retrieval node and reselect your Knowledge Base (Dokumen Akademik (800-100)).
-- Check that both LLM nodes use your Groq model (openai/gpt-oss-120b).
+- Studio > Create > Import App > From file. Choose poc/digital-library-chatflow.yml > Create. The imported app is named DL chatflow C-gpt-oss-120b-k5-r2.
+- Click the left edge of the Knowledge Retrieval node (nodes overlap after import) and reselect your Knowledge Base (Dokumen Akademik (800-100)): + > Select reference Knowledge > Add.
+- Check that both LLM nodes use your Groq model (gpt-oss-120b).
 - Publish.
 
 **Explain the nodes**
@@ -193,7 +200,9 @@ Knowledge Bases:
 - Asisten Layanan Akademik (Chatflow).
 
 **Check**
-- Answers name the PDF inline. In the POC, 3 to 5 of 5 in-scope answers named the file, vs 0 of 5 for the plain chatbot. Accuracy was the same, 3/5.
+- Make sure your Knowledge Base was built with Delimiter `\n\n` (Session 1, 35-55 min).
+- Answers name the source PDF inline (about 3 of 5 in-scope questions, for example "Sumber: SPP-Pendaftaran-Wisuda.pdf"). Only about 2 of 5 in-scope answers are correct (Q1, Q2b and Q4 can come back as "Tidak ditemukan di dokumen" or a partial summary). Out-of-scope refusals work, and no <think> text is shown.
+- Lesson: the chatflow adds inline source names, not accuracy. The plain chatbot on the same Knowledge Base scored 3/5 (browser re-test 2026-11-16).
 - If `<think>` text appears in an answer, set reasoning format to "separated" on the LLM node (README Troubleshooting).
 
 ### 85-105 min
@@ -201,6 +210,7 @@ Knowledge Bases:
 **Do**
 - Ask O1 and O2 from Session 1.
 - Ask 2 off-topic questions that you write yourself.
+- Q4-style summary requests can still produce invented text. Check the answer against the PDF.
 
 **Reference in POC**
 - O1 and O2 were refused 2/2 in the POC, with no invented content.
@@ -213,6 +223,7 @@ Knowledge Bases:
 **Do**
 - Each student demonstrates the 5 tasks below, then fills in the checklist.
 - Summaries may be partial (README Known limits).
+- Task 1 (search for a paper): these 4 admin PDFs contain no papers, so the correct result is "Tidak ditemukan di dokumen". Task 2 (summarize): summaries are partial, so judge them against the PDF.
 
 **Reference in POC**
 - Asisten Layanan Akademik and Asisten Layanan Akademik (Chatflow), for comparison.
@@ -224,7 +235,7 @@ Knowledge Bases:
 - Show source references.
 - Handle a question with no relevant document without inventing an answer.
 
-## Which POC items to keep
+## Which POC items to keep (instructor only, POC stack)
 
 | Decision | Items |
 |---|---|
