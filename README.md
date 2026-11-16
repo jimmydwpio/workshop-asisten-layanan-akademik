@@ -1,7 +1,7 @@
 # Asisten Layanan Akademik: AI Chatbot Workshop Kit (Dify + Groq)
 
 Verified locally on 2026-11-15 with Dify 1.19.0, Docker Compose 2.29.7, Groq openai/gpt-oss-120b.
-UI click path verified in a browser on two fresh installs (2026-11-16, Dify 1.19.0); second run: 35 PASS, 13 wording fixes applied, 0 blockers.
+UI click path verified in a browser on two fresh installs (2026-11-16, Dify 1.19.0); second run: 35 PASS, wording fixes applied, 0 blockers.
 
 Note: Dify app and Knowledge Base names were renamed after the POC. poc/results.md still uses the original test tags (B-...-k5, C-...-k5-r2, DL-800-100).
 
@@ -139,7 +139,7 @@ Evidence: chunk 300/50 with Top K 8 dropped accuracy to 1/5. Chunk 800/100 with 
 3. Instructions: paste the text below (paste it, do not type it, because typing `{` opens a variable popup).
 4. In the **Knowledge** panel, click **Add** and select your Knowledge Base. Open **Retrieval Setting**, set Top K **5** (default 4), and Save.
 5. Features > Manage: confirm Citations and Attributions is ON (it is on by default once a Knowledge Base is attached).
-6. **Publish**, then Publish menu > **Open web app** to open the chat page. If it opens 127.0.0.1:3000, set `APP_WEB_URL` (Step 1).
+6. Click **Publish**, then **Publish Update** (changes are saved only on Publish Update, so do it before reloading). Then Publish menu > **Open web app** to open the chat page. If it opens 127.0.0.1:3000, set `APP_WEB_URL` (Step 1).
 
 Chatbot instructions (PROMPT_B):
 
