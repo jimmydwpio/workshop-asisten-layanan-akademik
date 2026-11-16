@@ -163,7 +163,7 @@ Use one pre-tested Dify Compose configuration. Avoid building Docker images duri
 - Install Docker Engine and Docker Compose.
 - Verify Docker daemon works.
 - Download workshop starter files.
-- Obtain Groq API key and check it lists openai/gpt-oss-120b (GET https://api.groq.com/openai/v1/models). Each participant needs their own key (limit 8K tokens/min per key).
+- Create your own Groq account and API key, and check it lists openai/gpt-oss-120b (GET https://api.groq.com/openai/v1/models). Each participant needs their own Groq account: limits (8K tokens/min, 200K tokens/day for gpt-oss-120b) are per account, shared by all its keys.
 - Verify internet connection.
 - Clone Dify 1.19.0, set DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN in .env, run docker compose pull and docker compose up -d (see README.md Step 1).
 - Open Dify web interface.
@@ -208,4 +208,4 @@ Every participant has working local chatbot, indexed academic documents, and can
 
 **Confidence:** 0.8 (POC passed: RAG 3/5 vs no-RAG 0/5, out-of-scope refused 2/2, citations present. Open: browser click path not tested, academic corpus not tested).
 
-**Key caveats:** Keyword-only retrieval is weak on follow-up and whole-document summary questions. Groq free-tier rate limit 8K tokens/min per key. Groq models verified on 2026-11-15: openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b, no llama models, no embedding models.
+**Key caveats:** Keyword-only retrieval is weak on follow-up and whole-document summary questions. Groq free-tier limits are per account (8K tokens/min, 200K tokens/day for gpt-oss-120b), not per key. Groq models verified on 2026-11-15: openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b, no llama models, no embedding models.

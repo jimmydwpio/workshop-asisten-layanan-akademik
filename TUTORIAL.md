@@ -28,7 +28,7 @@ Knowledge Bases:
 - Install Docker Engine and Docker Compose, then verify the Docker daemon works: `docker version && docker compose version`.
 - Download the workshop starter files: `git clone git@github.com:jimmydwpio/workshop-asisten-layanan-akademik.git` (or the https form `git clone https://github.com/jimmydwpio/workshop-asisten-layanan-akademik.git`).
 - Verify the internet connection.
-- Obtain your own Groq API key from https://console.groq.com/keys. Each participant needs their own key: the free tier allows 8K tokens per minute and 200K tokens per day for gpt-oss-120b. A full workshop run uses a large part of the daily budget, so do not rehearse on the same key the same day.
+- Create your own Groq account and API key at https://console.groq.com/keys. Each participant needs their own Groq account: the free tier allows 8K tokens per minute and 200K tokens per day for gpt-oss-120b, per account (all keys in one account share it, so a new key does not add quota). A full workshop run uses a large part of the daily budget, so do not rehearse on the same account the same day.
 - Fallback model: if gpt-oss-120b hits its daily cap, select gpt-oss-20b in the app (and in both chatflow LLM nodes). In the browser re-test the chatflow on gpt-oss-20b scored 3/5.
 - Check that your key lists openai/gpt-oss-120b (GET https://api.groq.com/openai/v1/models). The curl command is in README Step 2.
 - Clone Dify 1.19.0, set `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN` in `.env`, run `docker compose pull` before the workshop (about 8 GB of images, about 40 min on a slow link), then run `docker compose up -d`. The commands are in README Step 1.
