@@ -33,7 +33,9 @@ The reference instance was built by following TUTORIAL.md in a browser (poc/veri
 Apps:
 - **Asisten Layanan Akademik** (Chatbot, Dokumen Akademik (800-100)): 3/5 in-scope.
 - **Asisten Layanan Akademik (300-50)** (Chatbot, Dokumen Akademik (300-50)): 2/5 in-scope.
-- **DL chatflow C-gpt-oss-120b-k5-r2** (Chatflow, Dokumen Akademik (800-100)): 4/5 in-scope.
+- **Asisten Layanan Akademik (Chatflow)** (Chatflow, Dokumen Akademik (800-100)): 4/5 in-scope.
+
+New to the terms (chunk, 800/100, Top K, Chatflow)? See Key terms in TUTORIAL.md.
 
 Out-of-scope refusals are 2/2 on all three. Knowledge Bases: Dokumen Akademik (800-100) and Dokumen Akademik (300-50).
 
@@ -51,7 +53,7 @@ Data (accounts, Knowledge Base, apps) is stored in `dify/volumes/`. `docker comp
 
 1. Open http://localhost:18080/signin
 2. Log in with the reference account: email `poc@example.com`, password `Poc12345!`. Change the password before sharing the machine.
-3. Studio: open **Asisten Layanan Akademik** (plain chatbot, 3/5), **DL chatflow C-gpt-oss-120b-k5-r2** (chatflow with inline source names, 4/5) or **Asisten Layanan Akademik (300-50)** (small-chunk demo, 2/5). Use the debug chat on the right, or Publish menu > Open web app.
+3. Studio: open **Asisten Layanan Akademik** (plain chatbot, 3/5), **Asisten Layanan Akademik (Chatflow)** (chatflow with inline source names, 4/5) or **Asisten Layanan Akademik (300-50)** (small-chunk demo, 2/5). Use the debug chat on the right, or Publish menu > Open web app.
 4. Knowledge > **Dokumen Akademik (800-100)**: see the indexed PDFs and chunks, edit chunk KEYWORDS (open a chunk), and use Retrieval Testing to see raw search hits.
 5. Groq is already connected in Integrations > Model Provider.
 
@@ -179,7 +181,7 @@ Ask each question in the chatbot and record PASS or FAIL. Wait at least 25 secon
 
 ## Step 6 (optional, Session 2). Import the tested Chatflow
 
-1. Go to **Studio > Create > Import App > From file**, choose `poc/digital-library-chatflow.yml`, and click **Create**. The imported app is named DL chatflow C-gpt-oss-120b-k5-r2.
+1. Go to **Studio > Create > Import App > From file**, choose `poc/digital-library-chatflow.yml`, and click **Create**. The app is imported as DL chatflow C-gpt-oss-120b-k5-r2 (a test name: DL = the old Digital Library project, C = test variant C, k5 = Top K 5, r2 = run 2). Rename it: **Studio > app card menu > Edit Info**, name it Asisten Layanan Akademik (Chatflow), Save.
 2. Click the title of the Knowledge Retrieval node (nodes overlap after import; a click on its left edge only selects it). Its Knowledge Base list is empty after import: click + > Select reference Knowledge, tick your Knowledge Base (Dokumen Akademik (800-100)), Add. Use the Delimiter `\n\n` Knowledge Base from Step 3.
 3. Check that both LLM nodes use your Groq model.
 4. Publish.

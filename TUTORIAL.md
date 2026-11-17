@@ -6,13 +6,31 @@ Login for the reference instance: poc@example.com / Poc12345! (change the passwo
 
 **Reference instance** lines point to the instructor's instance built by following this tutorial (poc/verify/reference-inventory.md). On a student machine, your own apps are the reference.
 
+## Key terms
+
+- **RAG (retrieval-augmented generation)**: the chatbot first searches your documents for relevant pieces, then the LLM writes an answer using only those pieces.
+- **LLM**: the language model that writes the answer. Here: gpt-oss-120b on Groq.
+- **Knowledge Base**: Dify's store of your uploaded PDFs, split into chunks and indexed so they can be searched.
+- **Chunk**: a small piece of a document. Search returns chunks, not whole files.
+- **Delimiter**: where Dify is allowed to cut text into chunks. `\n\n` means "at a blank line" (paragraph boundary). The default `\n` cuts at every line and makes tiny, useless chunks.
+- **Maximum chunk length**: the upper size of one chunk, in characters.
+- **Chunk overlap**: how many characters at the end of one chunk are repeated at the start of the next, so a sentence on the boundary is not lost.
+- **800/100 and 300/50**: shorthand for "maximum chunk length / chunk overlap" in characters. 800/100 = chunks up to 800 characters, overlapping by 100. 300/50 = smaller chunks, overlapping by 50.
+- **Index Method: Economical (Inverted Index)**: keyword search. Dify stores about 10 keywords per chunk and matches the exact words in the question, so it is case-sensitive. It needs no embedding model, which is why we use it (Groq has none). The other method, High Quality, does meaning-based search but needs an embedding provider.
+- **Top K**: how many chunks are sent to the LLM for each question (5 in Session 1, 8 in the 300/50 experiment).
+- **Chatbot (app type)**: a simple app configured on one screen: instructions, model, and Knowledge Base.
+- **Chatflow (app type)**: a visual pipeline of connected steps (nodes) that you can extend. Ours: Rewrite query > Knowledge Retrieval > Add source names > Answer.
+- **Citation**: the chip under an answer that shows which document chunk was used. Chips can also appear under refusals, so judge the answer text.
+- **In-scope / out-of-scope question**: in-scope means the answer is in the PDFs; out-of-scope means it is not, and the chatbot must reply "Tidak ditemukan di dokumen".
+- **Score 3/5**: correct answers out of the 5 in-scope test questions (Q1, Q2, Q2b, Q3, Q4).
+
 ## Reference instance inventory
 
 | App | Mode | Knowledge Base | Tutorial slot | In-scope score |
 |---|---|---|---|---|
 | Asisten Layanan Akademik | Chatbot | Dokumen Akademik (800-100) | S1 55-105, S2 85-105 | 3/5 |
 | Asisten Layanan Akademik (300-50) | Chatbot | Dokumen Akademik (300-50) | S2 15-40 | 2/5 |
-| DL chatflow C-gpt-oss-120b-k5-r2 | Chatflow | Dokumen Akademik (800-100) | S2 60-105 | 4/5 |
+| Asisten Layanan Akademik (Chatflow) | Chatflow | Dokumen Akademik (800-100) | S2 60-105 | 4/5 |
 
 Out-of-scope refusals: 2/2 on all three.
 
@@ -65,7 +83,7 @@ Knowledge Bases:
 
 **Do**
 - Knowledge > Create > Create a ready-to-use knowledge base > Import from file: upload the 4 sample PDFs from `sample-docs/` > Next.
-- Chunk Settings: General. Delimiter: replace `\n` with `\n\n`. Maximum chunk length 800 characters. Chunk overlap 100 characters. Leave Text Pre-processing Rules at their defaults. (With the default `\n` delimiter every line becomes its own tiny chunk and the Session 1 score drops to 2/5.)
+- Chunk Settings: General. Delimiter: replace `\n` with `\n\n`. Maximum chunk length 800 characters. Chunk overlap 100 characters. Leave Text Pre-processing Rules at their defaults. (With the default `\n` delimiter every line becomes its own tiny chunk and the Session 1 score drops to 2/5.) (see Key terms: Delimiter, 800/100)
 - Index Method: Economical. Groq has no embedding model, so keyword search is the only option.
 - Retrieval: Inverted Index. Top K 5.
 - Click **Save & Process**.
@@ -81,7 +99,7 @@ Knowledge Bases:
 ### 55-80 min
 
 **Do**
-- Studio > Create > Create from Blank > expand MORE BASIC APP TYPES > Chatbot > name it > Create.
+- Studio > Create > Create from Blank > expand MORE BASIC APP TYPES > Chatbot > name it > Create. (Chatbot: see Key terms)
 - Model: gpt-oss-120b (it is already selected from the default).
 - Instructions: paste PROMPT_B from README Step 4 (paste it, do not type it by hand, because typing `{` opens a variable popup). If a New variable popup still shows after the paste, press Esc. Keep the `{{#context#}}` line.
 - Knowledge panel: click Add, then select your Knowledge Base (Dokumen Akademik (800-100) in the reference instance).
@@ -150,7 +168,7 @@ Knowledge Bases:
 
 **Do**
 - Knowledge > Create > Create a ready-to-use knowledge base > Import from file: upload the same 4 sample PDFs > Next.
-- Chunk Settings: General. Delimiter: replace `\n` with `\n\n`. Maximum chunk length 300 characters. Chunk overlap 50 characters.
+- Chunk Settings: General. Delimiter: replace `\n` with `\n\n`. Maximum chunk length 300 characters. Chunk overlap 50 characters. (see Key terms: 800/100 and 300/50)
 - Index Method: Economical. Retrieval: Inverted Index. Top K 8. Save & Process.
 - Open the new Knowledge Base > Settings > Name & Icon, set the name to Dokumen Akademik (300-50), Save.
 - Duplicate your chatbot (app card menu > Duplicate; name the copy Asisten Layanan Akademik (300-50) in the Duplicate dialog). In the copy's Knowledge panel, click Add and select Dokumen Akademik (300-50) first, then click the trash icon on the old Knowledge Base. Retrieval Setting > Top K 8 > Save > Publish Update. (Removing the old one first can bring it back.)
@@ -185,7 +203,7 @@ Knowledge Bases:
 ### 60-85 min
 
 **Do**
-- Studio > Create > Import App > From file. Choose poc/digital-library-chatflow.yml > Create. The imported app is named DL chatflow C-gpt-oss-120b-k5-r2.
+- Studio > Create > Import App > From file. Choose poc/digital-library-chatflow.yml > Create. The app is imported as DL chatflow C-gpt-oss-120b-k5-r2 (a test name: DL = the old Digital Library project, C = test variant C, k5 = Top K 5, r2 = run 2). Rename it: Studio > app card menu > Edit Info > name Asisten Layanan Akademik (Chatflow) > Save. (Chatflow: see Key terms)
 - Click the title of the Knowledge Retrieval node (nodes overlap after import; a click on its left edge only selects it). Its Knowledge Base list is empty after import: click + > Select reference Knowledge, tick your Knowledge Base (Dokumen Akademik (800-100)), Add.
 - Check that both LLM nodes use your Groq model (gpt-oss-120b).
 - Publish.
@@ -196,7 +214,7 @@ Knowledge Bases:
 - The template node adds `[Sumber: file]`, so the answer names the source file.
 
 **Reference instance**
-- DL chatflow C-gpt-oss-120b-k5-r2.
+- Asisten Layanan Akademik (Chatflow).
 
 **Check**
 - Make sure your Knowledge Base was built with Delimiter `\n\n` (Session 1, 35-55 min).
@@ -225,7 +243,7 @@ Knowledge Bases:
 - Task 1 (search for a paper): these 4 admin PDFs contain no papers, so the correct result is "Tidak ditemukan di dokumen". Task 2 (summarize): with the Q4 wording the 800/100 chatbot and the chatflow usually refuse, and the 300/50 chatbot can invent a summary. Treat a refusal as FAIL and any summary as unverified until you check it against the PDF.
 
 **Reference instance**
-- Asisten Layanan Akademik and DL chatflow C-gpt-oss-120b-k5-r2, for comparison.
+- Asisten Layanan Akademik and Asisten Layanan Akademik (Chatflow), for comparison.
 
 **Check** (checklist, from rundown §9)
 - Search for a paper or thesis on a given research topic.

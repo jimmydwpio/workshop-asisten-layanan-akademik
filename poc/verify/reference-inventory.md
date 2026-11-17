@@ -4,11 +4,13 @@ Source queries: apps joined to datasets, and `select name, indexing_technique fr
 
 ## Apps
 
+Renamed on 2026-11-17 from DL chatflow C-gpt-oss-120b-k5-r2 to Asisten Layanan Akademik (Chatflow).
+
 | App | Mode | Knowledge Base | Tutorial slot | In-scope score |
 |---|---|---|---|---|
 | Asisten Layanan Akademik | chat | Dokumen Akademik (800-100) | S1 55-80, 80-105, S2 85-105 | 3/5 |
 | Asisten Layanan Akademik (300-50) | chat | Dokumen Akademik (300-50) | S2 15-40 (bad-settings demo; renamed from the duplicate default name, FIX row 24) | 2/5 |
-| DL chatflow C-gpt-oss-120b-k5-r2 | advanced-chat | Dokumen Akademik (800-100) | S2 60-85, 85-105 | 4/5 |
+| Asisten Layanan Akademik (Chatflow) | advanced-chat | Dokumen Akademik (800-100) | S2 60-85, 85-105 | 4/5 |
 
 ## Knowledge Bases
 
