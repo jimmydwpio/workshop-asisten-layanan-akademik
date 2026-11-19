@@ -12,6 +12,7 @@ __pycache__/
 # local tooling
 .claude/
 graphify-out/
+.mcp.json
 # superseded files
 rundown.original.md
 poc/digital-library-chatflow-gpt-oss-120b.yml
