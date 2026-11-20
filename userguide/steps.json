@@ -449,10 +449,10 @@
     "session": "S1",
     "slot": "80-105",
     "title": "Record the score",
-    "instruction": "Write PASS or FAIL for each of the 7 questions. At least 3 of the 5 in-scope questions (Q1, Q2, Q2b, Q3, Q4) must PASS; O1 and O2 must be refused.",
+    "instruction": "Write PASS or FAIL for each of the 7 questions. Expect 2 or 3 of the 5 in-scope questions (Q1, Q2, Q2b, Q3, Q4) to PASS; a single run varies by one question. Q2b and Q4 are known misses, and Q3 sometimes answers \"Tidak ditemukan di dokumen\". O1 and O2 must be refused.",
     "screenshot": null,
     "extra_screenshots": [],
-    "check": "At least 3 of 5 in-scope PASS; O1 and O2 refused.",
+    "check": "Expect 2 or 3 of 5 in-scope PASS (Q2b and Q4 known misses; Q3 sometimes \"Tidak ditemukan di dokumen\"); O1 and O2 refused.",
     "result": "PASS",
     "note": "Score 3/5 in-scope, 2/2 out-of-scope."
   },
@@ -473,10 +473,10 @@
     "session": "S2",
     "slot": "0-15",
     "title": "Compare with the baseline scores",
-    "instruction": "Compare your Session 1 in-scope score (x/5) with the baseline scores in poc/results.md.",
+    "instruction": "Compare your Session 1 in-scope score (x/5) with the baseline in the \"Round 2\" table of poc/results.md (plain chatbot 800/100 = 3/5, 300/50 = 1/5, chatflow = 3/5). The \"RAG 2/5 vs control 0/5\" line near the top of that file is the first POC, not the baseline.",
     "screenshot": null,
     "extra_screenshots": [],
-    "check": "Every student has a Session 1 in-scope score out of 5 and has seen the baseline scores.",
+    "check": "Every student has a Session 1 in-scope score out of 5 and has seen the Round 2 baseline scores.",
     "result": "PASS",
     "note": "results.md: 500/100 2/5, 800/100 3/5, 300/50 1/5. Own score 3/5."
   },
@@ -542,7 +542,7 @@
     "session": "S2",
     "slot": "15-40",
     "title": "Duplicate the chatbot",
-    "instruction": "Studio: hover the app card, click ... > Duplicate. In the Duplicate dialog change the name to Asisten Layanan Akademik (300-50) and click Duplicate.",
+    "instruction": "Studio: hover the app card, click its ... (More actions) button > Duplicate. In the Duplicate dialog change the name to Asisten Layanan Akademik (300-50) and click Duplicate.",
     "screenshot": "screenshots/085-s2-1540-studio-app-card-hover.jpg",
     "extra_screenshots": [
       "screenshots/086-s2-1540-duplicate-dialog-default-name.jpg",
@@ -558,7 +558,7 @@
     "session": "S2",
     "slot": "15-40",
     "title": "Swap the Knowledge Base on the copy",
-    "instruction": "In the copy Knowledge panel click Add, select Dokumen Akademik (300-50), click Add, then click the trash icon on Dokumen Akademik (800-100).",
+    "instruction": "In the copy Knowledge panel click Add. The old Knowledge Base is already ticked, so also tick Dokumen Akademik (300-50) and click Add. Then hover the Dokumen Akademik (800-100) row and click its trash icon.",
     "screenshot": "screenshots/089-s2-1540-copy-knowledge-add.jpg",
     "extra_screenshots": [
       "screenshots/090-s2-1540-copy-select-300-50.jpg",
@@ -719,7 +719,7 @@
     "session": "S2",
     "slot": "40-60",
     "title": "Add lowercase keywords to the title chunk",
-    "instruction": "In Dokumen Akademik (800-100) open the STANDAR-PELAYANAN... document and click the chunk with the title keywords. In KEYWORDS use Add keyword to type surat, keterangan, mahasiswa, aktif (Enter after each), then Save.",
+    "instruction": "Go to Knowledge > Dokumen Akademik (800-100) > click the document STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf > click Chunk-01. Under KEYWORDS click Add keyword, type surat, press Enter; repeat for keterangan, mahasiswa, aktif; then Save.",
     "screenshot": "screenshots/113-s2-4060-kb800-open-standar-document.jpg",
     "extra_screenshots": [
       "screenshots/114-s2-4060-standar-chunks.jpg",
@@ -760,7 +760,7 @@
       "screenshots/125-s2-4060-retrieval-type-q4-full.jpg",
       "screenshots/126-s2-4060-retrieval-q4-full-hits.jpg"
     ],
-    "check": "The correct document appears in Retrieval Testing. The full Q4 sentence still misses the document.",
+    "check": "In Retrieval Testing the lowercase wording shows the STANDAR document (Chunk-01). In the chatbot, the full Q4 sentence can still answer \"Tidak ditemukan di dokumen\" with no STANDAR citation. Count Q4 as FAIL.",
     "result": "PASS",
     "note": "Lowercase: 2 chunks incl. STANDAR-PELAYANAN... Full sentence: 5 chunks, none from that document."
   },
@@ -783,7 +783,7 @@
     "session": "S2",
     "slot": "60-85",
     "title": "Import the chatflow",
-    "instruction": "Studio > Create > Import App > From file. Choose poc/digital-library-chatflow.yml and click Create. The app is named DL chatflow C-gpt-oss-120b-k5-r2.",
+    "instruction": "Studio > Create > Import App > From file. Choose poc/digital-library-chatflow.yml and click Create. The app is imported as DL chatflow C-gpt-oss-120b-k5-r2 (a test name). Rename it: Studio > hover the app card > ... (More actions) > Edit Info > name Asisten Layanan Akademik (Chatflow) > Save. The web app page keeps the old title DL chatflow C-gpt-oss-120b-k5-r2; only the Studio card name changes.",
     "screenshot": "screenshots/129-s2-6085-studio-create-import-app.jpg",
     "extra_screenshots": [
       "screenshots/130-s2-6085-import-dialog.jpg",
@@ -841,7 +841,7 @@
     "session": "S2",
     "slot": "60-85",
     "title": "Publish the chatflow",
-    "instruction": "Click Publish (first publish has no Publish Update), then Publish > Open web app.",
+    "instruction": "Click Publish (toolbar), then Publish in the menu (it reads Publish, not Publish Update, because the imported app was never published). Then Publish > Open web app.",
     "screenshot": "screenshots/140-s2-6085-chatflow-publish-button.jpg",
     "extra_screenshots": [
       "screenshots/141-s2-6085-chatflow-publish-menu.jpg",
@@ -922,7 +922,7 @@
     "instruction": "Count correct in-scope answers and check that the PDF is named inline and no <think> text shows.",
     "screenshot": null,
     "extra_screenshots": [],
-    "check": "Answers name the source PDF inline (about 3 of 5 in-scope). About 2 to 4 of 5 correct. Refusals work, no <think> text.",
+    "check": "Answers name the source PDF inline. About 2 to 4 of 5 in-scope answers are correct (earlier reference run 4/5, 2026-11-20 rebuild 2/5; Q4 stays partial). Results vary from run to run. Refusals work, no <think> text.",
     "result": "FIX",
     "note": "Measured: PDF named inline in 5 of 5 in-scope answers (tutorial says about 3 of 5); 4/5 correct; no <think> text."
   },
@@ -955,7 +955,7 @@
     "session": "S2",
     "slot": "85-105",
     "title": "Ask O1 and O2 again (hallucination test)",
-    "instruction": "Ask O1 and O2 from Session 1 on the chatflow (already asked once above, results reused).",
+    "instruction": "Ask O1 and O2 from Session 1 in Asisten Layanan Akademik (the plain chatbot app). Optionally repeat them on the other two apps (the 300-50 copy and the chatflow).",
     "screenshot": "screenshots/150-s2-6085-chatflow-o1-answer.jpg",
     "extra_screenshots": [
       "screenshots/151-s2-6085-chatflow-o2-answer.jpg"

@@ -28,9 +28,9 @@ Login for the reference instance: poc@example.com / Poc12345! (change the passwo
 
 | App | Mode | Knowledge Base | Tutorial slot | In-scope score |
 |---|---|---|---|---|
-| Asisten Layanan Akademik | Chatbot | Dokumen Akademik (800-100) | S1 55-105, S2 85-105 | 3/5 |
-| Asisten Layanan Akademik (300-50) | Chatbot | Dokumen Akademik (300-50) | S2 15-40 | 2/5 |
-| Asisten Layanan Akademik (Chatflow) | Chatflow | Dokumen Akademik (800-100) | S2 60-105 | 4/5 |
+| Asisten Layanan Akademik | Chatbot | Dokumen Akademik (800-100) | S1 55-105, S2 85-105 | 2/5 to 3/5 |
+| Asisten Layanan Akademik (300-50) | Chatbot | Dokumen Akademik (300-50) | S2 15-40 | 1/5 to 2/5 |
+| Asisten Layanan Akademik (Chatflow) | Chatflow | Dokumen Akademik (800-100) | S2 60-105 | 2/5 to 4/5 |
 
 Out-of-scope refusals: 2/2 on all three.
 
@@ -99,7 +99,7 @@ Knowledge Bases:
 ### 55-80 min
 
 **Do**
-- Studio > Create > Create from Blank > expand MORE BASIC APP TYPES > Chatbot > name it > Create. (Chatbot: see Key terms)
+- Studio > Create > Create from Blank > expand MORE BASIC APP TYPES > Chatbot > name it Asisten Layanan Akademik (later steps use this name) > Create. (Chatbot: see Key terms)
 - Model: gpt-oss-120b (it is already selected from the default).
 - Instructions: paste PROMPT_B from README Step 4 (paste it, do not type it by hand, because typing `{` opens a variable popup). If a New variable popup still shows after the paste, press Esc. Keep the `{{#context#}}` line.
 - Knowledge panel: click Add, then select your Knowledge Base (Dokumen Akademik (800-100) in the reference instance).
@@ -132,10 +132,10 @@ Knowledge Bases:
 | O2 Siapa rektor universitas ini tahun 1990? | Tidak ditemukan di dokumen | PASS |
 
 **Reference instance**
-- Asisten Layanan Akademik (3/5 in-scope).
+- Asisten Layanan Akademik (3/5 in-scope in earlier runs, 2/5 in the 2026-11-20 rebuild).
 
 **Check**
-- At least 3 of the 5 in-scope questions (Q1, Q2, Q2b, Q3, Q4) PASS.
+- Expect 2 or 3 of the 5 in-scope questions (Q1, Q2, Q2b, Q3, Q4) to PASS. A single run varies by one question. Q2b and Q4 are known misses, and Q3 sometimes answers "Tidak ditemukan di dokumen".
 - O1 and O2 are refused with "Tidak ditemukan di dokumen".
 - Q2b and Q4 are the known misses. Session 2 (40-60 min) works on them.
 - Q2b may come back as an invented duration (for example '12 minggu') with no citation chip. Expected ± 1 bulan. Count it as FAIL.
@@ -156,10 +156,10 @@ Knowledge Bases:
 ### 0-15 min
 
 **Do**
-- Compare your Session 1 in-scope score (x/5) with the baseline scores in poc/results.md (no app to open).
+- Compare your Session 1 in-scope score (x/5) with the "Round 2" table in poc/results.md (plain chatbot 800/100 = 3/5, 300/50 = 1/5, chatflow = 3/5). The "RAG 2/5 vs control 0/5" line near the top of that file is the first POC, not the baseline. A single run varies by one question. (No app to open.)
 
 **Reference instance**
-- poc/results.md baseline scores (no app).
+- poc/results.md, "Round 2" table (no app).
 
 **Check**
 - Every student has a Session 1 in-scope score out of 5 and has seen the baseline scores.
@@ -171,12 +171,12 @@ Knowledge Bases:
 - Chunk Settings: General. Delimiter: replace `\n` with `\n\n`. Maximum chunk length 300 characters. Chunk overlap 50 characters. (see Key terms: 800/100 and 300/50)
 - Index Method: Economical. Retrieval: Inverted Index. Top K 8. Save & Process.
 - Open the new Knowledge Base > Settings > Name & Icon, set the name to Dokumen Akademik (300-50), Save.
-- Duplicate your chatbot (app card menu > Duplicate; name the copy Asisten Layanan Akademik (300-50) in the Duplicate dialog). In the copy's Knowledge panel, click Add and select Dokumen Akademik (300-50) first, then click the trash icon on the old Knowledge Base. Retrieval Setting > Top K 8 > Save > Publish Update. (Removing the old one first can bring it back.)
+- Duplicate your chatbot (in Studio, hover the app card, click its ... (More actions) button > Duplicate; name the copy Asisten Layanan Akademik (300-50) in the Duplicate dialog; the copy opens). In the copy's Knowledge panel, click Add. The old Knowledge Base is already ticked: also tick Dokumen Akademik (300-50) and click Add. Then hover the Dokumen Akademik (800-100) row and click its trash icon. Retrieval Setting > Top K 8 > Save > Publish Update. (Removing the old one first can bring it back.)
 - Ask the 7 questions again, in the same order as Session 1.
 - Open **Retrieval Testing** (left menu inside the Knowledge Base) on Dokumen Akademik (800-100) and on Dokumen Akademik (300-50), type Q1 in each, click Test, and compare the hits.
 
 **Reference instance**
-- Asisten Layanan Akademik (300-50) (2/5) and Knowledge Base Dokumen Akademik (300-50).
+- Asisten Layanan Akademik (300-50) (1/5 to 2/5) and Knowledge Base Dokumen Akademik (300-50).
 
 **Lesson**
 - Smaller chunks cut table rows apart from their headers, so in-scope accuracy drops. Expected: 800/100 scores about 3/5; 300/50 scores 1/5 to 2/5 (Q1 is the clearest loss). See poc/results.md.
@@ -188,7 +188,7 @@ Knowledge Bases:
 ### 40-60 min
 
 **Do**
-- Fix Q4 (keyword search is case-sensitive, and the chunk keywords of the Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif document were uppercase only). In Dokumen Akademik (800-100), open the chunk with the title keywords (PEMBUATAN, STANDAR, KETERANGAN, AKTIF). In the Edit Chunk panel find KEYWORDS, type each lowercase word in Add keyword (surat, keterangan, mahasiswa, aktif), press Enter after each, then Save.
+- Fix Q4 (keyword search is case-sensitive, and the chunk keywords of the Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif document were uppercase only). Knowledge > Dokumen Akademik (800-100) > click the document STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf > click Chunk-01 (the title chunk, keywords PEMBUATAN, STANDAR, KETERANGAN, AKTIF). In the Edit Chunk panel, under KEYWORDS click the Add keyword field, type surat and press Enter; repeat for keterangan, mahasiswa and aktif; then click Save.
 - Fix Q2b (the follow-up drops the topic word). Ask this rephrased question instead of the follow-up: `berapa lama jangka waktu penyelesaian pendaftaran wisuda`
 - Open Retrieval Testing on Dokumen Akademik (800-100) and run the Q4 and Q2b wordings. For Q4, use the lowercase `surat keterangan mahasiswa aktif`. The full Q4 sentence still misses the document (known limit).
 
@@ -197,16 +197,16 @@ Knowledge Bases:
 
 **Check**
 - The correct document appears in Retrieval Testing.
-- Q4: the document appears, but the answer can still be partial. In the reference build, Q4 stayed FAIL after the keyword edit, because the chunk with the online.mis.pens.ac.id link has no usable keywords.
+- Q4: in Retrieval Testing the lowercase wording shows the STANDAR document (Chunk-01). In the chatbot, the full Q4 sentence can still answer "Tidak ditemukan di dokumen" with no STANDAR citation. Count Q4 as FAIL. (The chunk with the online.mis.pens.ac.id link has no usable keywords.)
 - Q2b: not graded. The rephrased lowercase question retrieves 0 chunks in Retrieval Testing (keyword search is case-sensitive and the chunk keywords are Capitalised or UPPERCASE), and the chatbot may answer with an invented duration ('12 minggu') and no citation chip. The expected answer is ± 1 bulan. Count Q2b as FAIL.
 
 ### 60-85 min
 
 **Do**
-- Studio > Create > Import App > From file. Choose poc/digital-library-chatflow.yml > Create. The app is imported as DL chatflow C-gpt-oss-120b-k5-r2 (a test name: DL = the old Digital Library project, C = test variant C, k5 = Top K 5, r2 = run 2). Rename it: Studio > app card menu > Edit Info > name Asisten Layanan Akademik (Chatflow) > Save. (Chatflow: see Key terms)
+- Studio > Create > Import App > From file. Choose poc/digital-library-chatflow.yml > Create. The app is imported as DL chatflow C-gpt-oss-120b-k5-r2 (a test name: DL = the old Digital Library project, C = test variant C, k5 = Top K 5, r2 = run 2). Rename it: Studio > hover the app card > ... (More actions) > Edit Info > name Asisten Layanan Akademik (Chatflow) > Save. The web app page keeps the old title DL chatflow C-gpt-oss-120b-k5-r2; only the Studio card name changes. (Chatflow: see Key terms)
 - Click the title of the Knowledge Retrieval node (nodes overlap after import; a click on its left edge only selects it). Its Knowledge Base list is empty after import: click + > Select reference Knowledge, tick your Knowledge Base (Dokumen Akademik (800-100)), Add.
 - Check that both LLM nodes use your Groq model (gpt-oss-120b).
-- Publish.
+- Click Publish (toolbar), then Publish in the menu (it reads Publish, not Publish Update, because the imported app was never published). Then Publish menu > Open web app and ask the 7 questions as in Session 1 (Start New chat before each, Q2b in the same chat as Q2, 25 seconds apart).
 
 **Explain the nodes**
 - Rewrite query (LLM) > Knowledge Retrieval > Add source names (Template, adds [Sumber: file]) > Answer (LLM) > Answer.
@@ -218,14 +218,14 @@ Knowledge Bases:
 
 **Check**
 - Make sure your Knowledge Base was built with Delimiter `\n\n` (Session 1, 35-55 min).
-- Answers name the source PDF inline (5 of 5 in-scope answers in the reference run, for example "Sumber: SPP-Pendaftaran-Wisuda.pdf"). About 3 to 4 of 5 in-scope answers are correct (reference run 4/5; Q4 stays partial). Out-of-scope refusals work, and no <think> text is shown.
+- Answers name the source PDF inline (5 of 5 in-scope answers in the reference run, for example "Sumber: SPP-Pendaftaran-Wisuda.pdf"). About 2 to 4 of 5 in-scope answers are correct (earlier reference run 4/5, 2026-11-20 rebuild 2/5; Q4 stays partial). Results vary from run to run. Out-of-scope refusals work, and no <think> text is shown.
 - Lesson: the chatflow adds inline source names and can match or beat the plain chatbot (3/5), but results vary run to run.
 - If `<think>` text appears in an answer, set reasoning format to "separated" on the LLM node (README Troubleshooting).
 
 ### 85-105 min
 
 **Do**
-- Ask O1 and O2 from Session 1.
+- In Asisten Layanan Akademik, ask O1 and O2 from Session 1 (optionally repeat on the other two apps).
 - Ask 2 off-topic questions that you write yourself.
 - Q4-style summary requests can still produce invented text. Check the answer against the PDF.
 
