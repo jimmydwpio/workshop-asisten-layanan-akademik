@@ -5,7 +5,7 @@
 **Duration:** 2 sessions × 2 hours\
 **Method:** 100% hands-on, guided implementation\
 **Target:** University students, beginners welcome\
-**Status:** Verified: POC on 2026-11-15, then TUTORIAL.md followed in a browser three times (2026-11-16); the last run built the reference instance with 0 blockers. See README.md and poc/verify/.
+**Status:** Verified: POC on 2026-11-15, TUTORIAL.md followed in a browser three times (2026-11-16), then a blind rerun on a fresh install (2026-11-20, walkthrough-5: 0 blockers, fixes applied). See README.md and poc/verify/.
 
 ## **1. Workshop goals**
 
@@ -57,7 +57,7 @@ Same build, different PDFs. Replace the corpus with papers, theses, and e-books 
 
 **Corpus note:** POC was tested with 4 Indonesian campus academic service PDFs (sample-docs/). Add more campus documents (regulations, guides, calendars) for the workshop, or switch to academic papers for the Digital Library adaptation and re-run poc/e2e.py.
 
-## **3. Session 1 — Build Asisten Layanan Akademik**
+## **3. Session 1: Build Asisten Layanan Akademik**
 
 120 minutes
 
@@ -67,7 +67,7 @@ Same build, different PDFs. Replace the corpus with papers, theses, and e-books 
 | ----------- | ----------------------------------------- |
 | 0–20 min | Verify pre-pulled Dify stack is running, log in |
 | 20–35 min | Install Groq plugin, add API key, set model openai/gpt-oss-120b |
-| 35–55 min | Create Knowledge Base, upload PDFs (Economy index, chunk 800, overlap 100, Top K 5) |
+| 35–55 min | Create Knowledge Base, upload PDFs (Economical index, delimiter `\n\n`, chunk 800, overlap 100, Top K 5) |
 | 55–80 min | Create chatbot, add instructions, attach Knowledge Base, enable citations |
 | 80–105 min | Test with question sheet, record PASS/FAIL |
 | 105–120 min | Buffer and troubleshooting |
@@ -76,7 +76,7 @@ Same build, different PDFs. Replace the corpus with papers, theses, and e-books 
 
 Working chatbot that answers questions using uploaded academic documents.
 
-## **4. Session 2 — Improve and Deploy Chatbot**
+## **4. Session 2: Improve and Deploy Chatbot**
 
 120 minutes
 
@@ -165,7 +165,7 @@ Use one pre-tested Dify Compose configuration. Avoid building Docker images duri
 - Download workshop starter files.
 - Create your own Groq account and API key, and check it lists openai/gpt-oss-120b (GET https://api.groq.com/openai/v1/models). Each participant needs their own Groq account: limits (8K tokens/min, 200K tokens/day for gpt-oss-120b) are per account, shared by all its keys.
 - Verify internet connection.
-- Clone Dify 1.19.0, set DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN in .env, run docker compose pull and docker compose up -d (see README.md Step 1).
+- Clone Dify 1.19.0, set DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN, FILES_URL, APP_WEB_URL, CONSOLE_API_URL and SERVICE_API_URL in .env, run docker compose pull and docker compose up -d, then run the plugin_daemon chown (see README.md Step 1).
 - Open Dify web interface.
 
 ## **8. Workshop scope boundaries**
@@ -206,6 +206,6 @@ Success criteria
 
 Every participant has working local chatbot, indexed academic documents, and can explain how to adapt same implementation to another use case (e.g. a Digital Library chatbot over papers and theses).
 
-**Confidence:** 0.8 (POC passed: RAG 3/5 vs no-RAG 0/5, out-of-scope refused 2/2, citations present. Open: browser click path not tested, academic corpus not tested).
+**Confidence:** 0.8 (POC passed: RAG 3/5 vs no-RAG 0/5, out-of-scope refused 2/2, citations present. Browser click path tested on fresh installs (walkthroughs 1 to 3 and 5); in-scope scores vary by about one question per run (plain chatbot 2/5 to 3/5). Open: academic paper corpus not tested).
 
 **Key caveats:** Keyword-only retrieval is weak on follow-up and whole-document summary questions. Groq free-tier limits are per account (8K tokens/min, 200K tokens/day for gpt-oss-120b), not per key. Groq models verified on 2026-11-15: openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b, no llama models, no embedding models.
