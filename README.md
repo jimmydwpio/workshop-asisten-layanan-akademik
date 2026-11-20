@@ -78,6 +78,8 @@ echo "EXPOSE_NGINX_PORT=28080" >> .env
 echo "EXPOSE_NGINX_SSL_PORT=28443" >> .env
 echo "FILES_URL=http://localhost:28080" >> .env
 echo "APP_WEB_URL=http://localhost:28080" >> .env
+echo "CONSOLE_API_URL=http://localhost:28080" >> .env
+echo "SERVICE_API_URL=http://localhost:28080" >> .env
 echo "COMPOSE_PROJECT_NAME=difyfresh" >> .env
 docker compose up -d
 ```
@@ -108,6 +110,9 @@ echo "EXPOSE_NGINX_SSL_PORT=18443" >> .env
 echo "FILES_URL=http://localhost:18080" >> .env   # use http://localhost if port 80
 # "Open web app" must use the public URL, otherwise it opens 127.0.0.1:3000
 echo "APP_WEB_URL=http://localhost:18080" >> .env   # use http://localhost if port 80
+# model icons and the API Access URL must use the public URL, otherwise they point to 127.0.0.1:5001
+echo "CONSOLE_API_URL=http://localhost:18080" >> .env   # use http://localhost if port 80
+echo "SERVICE_API_URL=http://localhost:18080" >> .env   # use http://localhost if port 80
 docker compose pull      # do this BEFORE the workshop
 docker compose up -d
 # required: the first plugin install fails without this
@@ -204,6 +209,7 @@ What this chatflow adds:
 | `<think>` text appears in a chatflow answer | Set reasoning format to "separated" on the LLM node. |
 | Port 80 is in use | Set `EXPOSE_NGINX_PORT` (and `EXPOSE_NGINX_SSL_PORT`) in `.env`, for example 18080, then run `docker compose up -d`. |
 | **Open web app** opens http://127.0.0.1:3000/... and fails | Set `APP_WEB_URL=http://localhost:18080` (your Dify URL) in dify/.env, then run docker compose up -d. |
+| Model icons (for example the GroqCloud model list) show as broken images, pointing to http://127.0.0.1:5001/... | Set `CONSOLE_API_URL=http://localhost:18080` (your Dify URL) in dify/.env, then run docker compose up -d. Set `SERVICE_API_URL` the same way so the API Access page shows a working URL. |
 | Citation or file link opens http://127.0.0.1:5001/... and fails | Set FILES_URL=http://localhost:18080 (your Dify URL) in dify/.env, run docker compose up -d, then click the citation again (links are signed and expire after ~5 min). |
 
 ## Recommended rundown (simplified, 2 sessions x 2 hours)

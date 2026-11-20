@@ -47,7 +47,7 @@ Knowledge Bases:
 - Fallback model: if gpt-oss-120b hits its daily cap, select gpt-oss-20b in the app (and in both chatflow LLM nodes). In the browser re-test the chatflow on gpt-oss-20b scored 3/5.
 - Check that your key lists openai/gpt-oss-120b (GET https://api.groq.com/openai/v1/models). The curl command is in README Step 2.
 - Clone Dify 1.19.0, set `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN` in `.env`, run `docker compose pull` before the workshop (about 8 GB of images, about 40 min on a slow link), then run `docker compose up -d`. The commands are in README Step 1.
-- Set `FILES_URL` and `APP_WEB_URL` in `.env` to your Dify URL. `FILES_URL` makes PDF download links work, and `APP_WEB_URL` makes **Open web app** work. The README Step 1 comments and README Troubleshooting explain why.
+- Set `FILES_URL`, `APP_WEB_URL`, `CONSOLE_API_URL` and `SERVICE_API_URL` in `.env` to your Dify URL. `FILES_URL` makes PDF download links work, `APP_WEB_URL` makes **Open web app** work, `CONSOLE_API_URL` makes the model icons load, and `SERVICE_API_URL` makes the API Access URL work. The README Step 1 comments and README Troubleshooting explain why.
 - Run `docker compose exec -u root plugin_daemon chown -R 1001:1001 /app/storage` right after `docker compose up -d` (README Step 1). Without it, the first plugin install fails.
 - Open the Dify web interface. On a fresh install, use /install. The form asks Email address, Username, Password, then click **Set up**.
 
