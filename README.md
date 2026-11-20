@@ -39,7 +39,7 @@ New to the terms (chunk, 800/100, Top K, Chatflow)? See Key terms in TUTORIAL.md
 
 Out-of-scope refusals are 2/2 on all three. Knowledge Bases: Dokumen Akademik (800-100) and Dokumen Akademik (300-50).
 
-The earlier API-built POC stack is archived at /home/jimmy/apps/poc-dify-archive-2026-11-16.tgz (restore: extract into poc-workshop/ and run docker compose up -d in dify/).
+The earlier API-built POC stack is archived at /home/jimmy/apps/poc-dify-archive-2026-11-16.tgz (restore: extract into a new empty folder and run docker compose up -d in its dify/).
 
 ```bash
 cd /home/jimmy/apps/asisten-layanan-akademik/dify

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Re-runnable E2E PoC: Groq LLM in Dify + Knowledge Base + RAG chat app + control arm.
 
-Run: /home/jimmy/apps/poc-workshop/poc/.venv/bin/python /home/jimmy/apps/poc-workshop/poc/e2e.py
+Run (from poc/): .venv/bin/python e2e.py
 (needs requests; no pypdf needed at runtime, ground truth excerpts are pinned below
 and were extracted verbatim with pypdf from sample-docs/*.pdf).
 Writes poc/results.json and poc/results.md. Never prints the Groq key.
