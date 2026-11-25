@@ -638,7 +638,7 @@
     "extra_screenshots": [
       "screenshots/121-s2-4060-chatbot-rephrased-q2b-answer.jpg"
     ],
-    "check": "Q2b: not graded. Expected answer ± 1 bulan. Count Q2b as FAIL."
+    "check": "The correct answer is ± 1 bulan, but this question is not graded. Count Q2b as FAIL."
   },
   {
     "n": 55,
