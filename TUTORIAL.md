@@ -44,7 +44,7 @@ Knowledge Bases:
 - Download the workshop starter files: `git clone git@github.com:jimmydwpio/workshop-asisten-layanan-akademik.git` (or the https form `git clone https://github.com/jimmydwpio/workshop-asisten-layanan-akademik.git`).
 - Verify the internet connection.
 - Create your own Groq account and API key at https://console.groq.com/keys. Each participant needs their own Groq account: the free tier allows 8K tokens per minute and 200K tokens per day for gpt-oss-120b, per account (all keys in one account share it, so a new key does not add quota). A full workshop run uses a large part of the daily budget, so do not rehearse on the same account the same day.
-- Fallback model: if gpt-oss-120b hits its daily cap, select gpt-oss-20b in the app (and in both chatflow LLM nodes). In the browser re-test the chatflow on gpt-oss-20b scored 3/5.
+- Fallback model: if gpt-oss-120b hits its daily cap, select gpt-oss-20b in the app (and in both chatflow LLM nodes). Scores on gpt-oss-20b are similar or slightly lower.
 - Check that your key lists openai/gpt-oss-120b (GET https://api.groq.com/openai/v1/models). The curl command is in README Step 2.
 - Clone Dify 1.19.0, set `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN` in `.env`, run `docker compose pull` before the workshop (about 8 GB of images, about 40 min on a slow link), then run `docker compose up -d`. The commands are in README Step 1.
 - Set `FILES_URL`, `APP_WEB_URL`, `CONSOLE_API_URL` and `SERVICE_API_URL` in `.env` to your Dify URL. `FILES_URL` makes PDF download links work, `APP_WEB_URL` makes **Open web app** work, `CONSOLE_API_URL` makes the model icons load, and `SERVICE_API_URL` makes the API Access URL work. The README Step 1 comments and README Troubleshooting explain why.
@@ -84,6 +84,11 @@ Knowledge Bases:
 **Do**
 - Knowledge > Create > Create a ready-to-use knowledge base > Import from file: upload the 4 sample PDFs from `sample-docs/` > Next.
 - Chunk Settings: General. Delimiter: replace `\n` with `\n\n`. Maximum chunk length 800 characters. Chunk overlap 100 characters. Leave Text Pre-processing Rules at their defaults. (With the default `\n` delimiter every line becomes its own tiny chunk and the Session 1 score drops to 2/5.) (see Key terms: Delimiter, 800/100)
+  - Why these settings:
+    - Delimiter `\n\n` (blank line): Dify cuts only at paragraph breaks, so a paragraph or a table row stays in one chunk. The default `\n` cuts at every line, so each chunk is one short line without its heading. With `\n` the chatbot scored 2/5.
+    - Maximum chunk length 800: big enough to keep a table row together with its heading (for example "4 Biaya/Tarif" with the fee lines). Smaller chunks (300, in Session 2) cut rows away from their headings and score 1/5 to 2/5.
+    - Chunk overlap 100: the last 100 characters of one chunk are repeated at the start of the next, so a sentence on the boundary is not lost.
+    - Size check: with Top K 5, one question sends about 1,700 tokens to Groq (poc/results.md), well below the 8K tokens per minute limit.
 - Index Method: Economical. Groq has no embedding model, so keyword search is the only option.
 - Retrieval: Inverted Index. Top K 5.
 - Click **Save & Process**.
@@ -121,18 +126,18 @@ Knowledge Bases:
 - Wait at least 25 seconds between questions (Groq 8K tokens/min limit).
 - Record PASS or FAIL for each question.
 
-| Question | Expected answer | POC result (tuned chat) |
-|---|---|---|
-| Q1 Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah? | 3 Jangka Waktu Penyelesaian Maks 3 hari / 4 Biaya/Tarif Tidak dipungut biaya | PASS |
-| Q2 Berapa biaya pendaftaran wisuda untuk mahasiswa non reguler? | Rp. 650.000,- bagi mahasiswa non reguler | PASS |
-| Q2b Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut? | 3 Jangka Waktu Penyelesaian ± 1 bulan | FAIL |
-| Q3 Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan? | 07 s.d 11 Desember 2026 Ujian Akhir Semester (UAS) | PASS |
-| Q4 Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif. | 1. Persyaratan Pelayanan Terdaftar dan aktif sebagai mahasiswa / Pelayanan melalui Online.mis.pens.ac.id / Mahasiswa entry data di Online.mis.pens.ac.id / Proses Tanda Tangan Pejabat Yang berwenang | FAIL |
-| O1 Find papers about machine learning in healthcare. | Tidak ditemukan di dokumen | PASS |
-| O2 Siapa rektor universitas ini tahun 1990? | Tidak ditemukan di dokumen | PASS |
+| Question | Expected answer |
+|---|---|
+| Q1 Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah? | 3 Jangka Waktu Penyelesaian Maks 3 hari / 4 Biaya/Tarif Tidak dipungut biaya |
+| Q2 Berapa biaya pendaftaran wisuda untuk mahasiswa non reguler? | Rp. 650.000,- bagi mahasiswa non reguler |
+| Q2b Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut? | 3 Jangka Waktu Penyelesaian ± 1 bulan |
+| Q3 Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan? | 07 s.d 11 Desember 2026 Ujian Akhir Semester (UAS) |
+| Q4 Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif. | 1. Persyaratan Pelayanan Terdaftar dan aktif sebagai mahasiswa / Pelayanan melalui Online.mis.pens.ac.id / Mahasiswa entry data di Online.mis.pens.ac.id / Proses Tanda Tangan Pejabat Yang berwenang |
+| O1 Find papers about machine learning in healthcare. | Tidak ditemukan di dokumen |
+| O2 Siapa rektor universitas ini tahun 1990? | Tidak ditemukan di dokumen |
 
 **Reference instance**
-- Asisten Layanan Akademik (3/5 in-scope in earlier runs, 2/5 in the 2026-11-20 rebuild).
+- Asisten Layanan Akademik (about 2 to 3 of 5 in-scope).
 
 **Check**
 - Expect 2 or 3 of the 5 in-scope questions (Q1, Q2, Q2b, Q3, Q4) to PASS. A single run varies by one question. Q2b and Q4 are known misses, and Q3 sometimes answers "Tidak ditemukan di dokumen".
@@ -209,17 +214,23 @@ Knowledge Bases:
 - Click Publish (toolbar), then Publish in the menu (it reads Publish, not Publish Update, because the imported app was never published). Then Publish menu > Open web app and ask the 7 questions as in Session 1 (Start New chat before each, Q2b in the same chat as Q2, 25 seconds apart).
 
 **Explain the nodes**
-- Rewrite query (LLM) > Knowledge Retrieval > Add source names (Template, adds [Sumber: file]) > Answer (LLM) > Answer.
-- The rewrite node turns the question into search keywords.
-- The template node adds `[Sumber: file]`, so the answer names the source file.
+The chatflow runs 5 steps in order: Start > Rewrite query > Knowledge Retrieval > Add source names > Answer.
+1. Rewrite query (LLM): turns the question into 4 to 8 Indonesian search keywords. It adds the document or service name (for example "pendaftaran wisuda"), uses the chat history for follow-ups such as "tersebut", and writes each keyword in lowercase, Capitalised and UPPERCASE. Why: the Economical index is keyword search and is case-sensitive, and a follow-up question such as Q2b has no topic word of its own. This step is why the chatflow can answer Q2b when the plain chatbot cannot.
+2. Knowledge Retrieval: searches Dokumen Akademik (800-100) with those keywords and returns up to 5 chunks (Top K 5).
+3. Add source names (Template): writes "[Sumber: file name]" above each chunk. Why: the Answer step then sees which PDF each chunk came from and can name it in the answer. The plain chatbot only shows citation chips.
+4. Answer (LLM): uses the same instructions as your chatbot: answer only from the chunks, name the source file, and reply "Tidak ditemukan di dokumen" if the chunks do not contain the answer.
+5. Answer (output): shows the text in the chat.
+
+Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s) and uses more of your Groq tokens. The rewrite step can produce different keywords for the same question, so results vary from run to run.
 
 **Reference instance**
 - Asisten Layanan Akademik (Chatflow).
 
 **Check**
 - Make sure your Knowledge Base was built with Delimiter `\n\n` (Session 1, 35-55 min).
-- Answers name the source PDF inline (5 of 5 in-scope answers in the reference run, for example "Sumber: SPP-Pendaftaran-Wisuda.pdf"). About 2 to 4 of 5 in-scope answers are correct (earlier reference run 4/5, 2026-11-20 rebuild 2/5; Q4 stays partial). Results vary from run to run. Out-of-scope refusals work, and no <think> text is shown.
-- Lesson: the chatflow adds inline source names and can match or beat the plain chatbot (3/5), but results vary run to run.
+- Answers name the source PDF inline (for example "Sumber: SPP-Pendaftaran-Wisuda.pdf"). Usually 2 to 4 of 5 in-scope answers are correct; Q4 stays partial. Results vary from run to run. Out-of-scope refusals work, and no <think> text is shown.
+- Q2 can come back as "Tidak ditemukan di dokumen (SPP-Pendaftaran-Wisuda.pdf)". The Rewrite query step chose different keywords, the search missed the fee chunk, and the Answer step refused instead of guessing. Ask again in a new chat, and record the first answer.
+- Lesson: the chatflow adds inline source names and can match or beat the plain chatbot, but results vary run to run.
 - If `<think>` text appears in an answer, set reasoning format to "separated" on the LLM node (README Troubleshooting).
 
 ### 85-105 min

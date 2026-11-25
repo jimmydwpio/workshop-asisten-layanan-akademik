@@ -7,9 +7,7 @@
     "instruction": "Open http://localhost:18080/install. Enter Email address poc@example.com, Username POC and Password Poc12345!, then click Set up.",
     "screenshot": "screenshots/001-s1-0020-install-form.jpg",
     "extra_screenshots": [],
-    "check": "Login works.",
-    "result": "PASS",
-    "note": ""
+    "check": "Login works."
   },
   {
     "n": 2,
@@ -19,9 +17,7 @@
     "instruction": "After Set up you are already logged in and land on the Dify home page (use /signin and Sign in only after signing out).",
     "screenshot": "screenshots/002-s1-0020-logged-in-home.jpg",
     "extra_screenshots": [],
-    "check": "Login works.",
-    "result": "PASS",
-    "note": "Landed on home as POC."
+    "check": "Login works."
   },
   {
     "n": 3,
@@ -31,9 +27,7 @@
     "instruction": "In the Dify folder run: docker compose ps. All containers must show Up.",
     "screenshot": null,
     "extra_screenshots": [],
-    "check": "All containers show Up (15).",
-    "result": "PASS",
-    "note": "15 containers Up (no screenshot, terminal command)."
+    "check": "All containers show Up (15)."
   },
   {
     "n": 4,
@@ -45,9 +39,7 @@
     "extra_screenshots": [
       "screenshots/004-s1-2035-search-groq.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": "Marketplace lists GroqCloud (langgenius)."
+    "check": null
   },
   {
     "n": 5,
@@ -60,9 +52,7 @@
       "screenshots/006-s1-2035-install-dialog.jpg",
       "screenshots/007-s1-2035-install-success.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": "Needs the chown from README Step 1 first. Install succeeded, no permission denied."
+    "check": null
   },
   {
     "n": 6,
@@ -78,9 +68,7 @@
       "screenshots/012-s1-2035-api-key-filled-masked.jpg",
       "screenshots/013-s1-2035-groq-provider-configured.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": "Key field masked in the screenshots. Provider shows groq with a green dot after Save."
+    "check": null
   },
   {
     "n": 7,
@@ -95,9 +83,7 @@
       "screenshots/017-s1-2035-default-models-save.jpg",
       "screenshots/018-s1-2035-default-models-saved.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": ""
+    "check": null
   },
   {
     "n": 8,
@@ -107,9 +93,7 @@
     "instruction": "Click Show Models under GroqCloud and confirm gpt-oss-120b is listed.",
     "screenshot": "screenshots/019-s1-2035-show-models-gpt-oss-120b.jpg",
     "extra_screenshots": [],
-    "check": "The model list (Show Models) shows gpt-oss-120b.",
-    "result": "PASS",
-    "note": ""
+    "check": "The model list (Show Models) shows gpt-oss-120b."
   },
   {
     "n": 9,
@@ -121,9 +105,7 @@
     "extra_screenshots": [
       "screenshots/021-s1-3555-knowledge-create-menu.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": ""
+    "check": null
   },
   {
     "n": 10,
@@ -135,9 +117,7 @@
     "extra_screenshots": [
       "screenshots/023-s1-3555-pdfs-uploaded-next.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": ""
+    "check": null
   },
   {
     "n": 11,
@@ -150,8 +130,7 @@
       "screenshots/025-s1-3555-chunk-settings-800-100.jpg"
     ],
     "check": null,
-    "result": "PASS",
-    "note": "Default screen first, then the 800/100 values."
+    "why": "Delimiter `\\n\\n` (blank line): Dify cuts only at paragraph breaks, so a paragraph or a table row stays in one chunk. The default `\\n` cuts at every line, so each chunk is one short line without its heading. With `\\n` the chatbot scored 2/5. Maximum chunk length 800: big enough to keep a table row together with its heading (for example \"4 Biaya/Tarif\" with the fee lines). Smaller chunks (300, in Session 2) cut rows away from their headings and score 1/5 to 2/5. Chunk overlap 100: the last 100 characters of one chunk are repeated at the start of the next, so a sentence on the boundary is not lost. Size check: with Top K 5, one question sends about 1,700 tokens to Groq (poc/results.md), well below the 8K tokens per minute limit."
   },
   {
     "n": 12,
@@ -161,9 +140,7 @@
     "instruction": "Index Method: click Economical (Groq has no embedding model).",
     "screenshot": "screenshots/026-s1-3555-index-method-economical.jpg",
     "extra_screenshots": [],
-    "check": null,
-    "result": "PASS",
-    "note": ""
+    "check": null
   },
   {
     "n": 13,
@@ -173,9 +150,7 @@
     "instruction": "Retrieval: Inverted Index, Top K 5.",
     "screenshot": "screenshots/027-s1-3555-retrieval-inverted-topk-5.jpg",
     "extra_screenshots": [],
-    "check": null,
-    "result": "PASS",
-    "note": ""
+    "check": null
   },
   {
     "n": 14,
@@ -187,9 +162,7 @@
     "extra_screenshots": [
       "screenshots/029-s1-3555-embedding-processing-done.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": "Embedding completed for all 4 files."
+    "check": null
   },
   {
     "n": 15,
@@ -205,9 +178,7 @@
       "screenshots/034-s1-3555-kb-settings-save.jpg",
       "screenshots/035-s1-3555-kb-renamed.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": "Auto-name is STANDAR-PELAYANAN-..., the tutorial example says SPP-Pendaftaran-Wi... (it says \"for example\", not a defect)."
+    "check": null
   },
   {
     "n": 16,
@@ -219,9 +190,7 @@
     "extra_screenshots": [
       "screenshots/037-s1-3555-check-document-chunks.jpg"
     ],
-    "check": "All 4 documents show status Available. Open a document and see its chunks.",
-    "result": "PASS",
-    "note": "4 Available. Daftar-Legalisir-Ijazah.pdf has 4 chunks."
+    "check": "All 4 documents show status Available. Open a document and see its chunks."
   },
   {
     "n": 17,
@@ -238,9 +207,7 @@
       "screenshots/043-s1-5580-app-name-create.jpg",
       "screenshots/044-s1-5580-chatbot-created-orchestrate.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": "The dialog opens with Chatflow preselected, so the Chatbot card must be chosen."
+    "check": null
   },
   {
     "n": 18,
@@ -250,9 +217,7 @@
     "instruction": "Model: gpt-oss-120b is already selected from the default.",
     "screenshot": "screenshots/045-s1-5580-model-gpt-oss-120b.jpg",
     "extra_screenshots": [],
-    "check": null,
-    "result": "PASS",
-    "note": ""
+    "check": null
   },
   {
     "n": 19,
@@ -264,9 +229,7 @@
     "extra_screenshots": [
       "screenshots/047-s1-5580-prompt-b-popup-dismissed.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": "Popup appeared exactly as the tutorial predicts; Esc closed it. Text 410 characters."
+    "check": null
   },
   {
     "n": 20,
@@ -280,9 +243,7 @@
       "screenshots/050-s1-5580-tick-kb-then-add.jpg",
       "screenshots/051-s1-5580-knowledge-attached.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": ""
+    "check": null
   },
   {
     "n": 21,
@@ -294,9 +255,7 @@
     "extra_screenshots": [
       "screenshots/053-s1-5580-top-k-5-save.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": "top_k 5 confirmed in the database after Publish Update."
+    "check": null
   },
   {
     "n": 22,
@@ -306,9 +265,7 @@
     "instruction": "Features > Manage: confirm Citations and Attributions is ON.",
     "screenshot": "screenshots/054-s1-5580-features-citations-on.jpg",
     "extra_screenshots": [],
-    "check": "Citations and Attributions is ON.",
-    "result": "PASS",
-    "note": ""
+    "check": "Citations and Attributions is ON."
   },
   {
     "n": 23,
@@ -323,9 +280,7 @@
       "screenshots/058-s1-5580-open-web-app-menu.jpg",
       "screenshots/059-s1-5580-web-app-opened.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": "Opened http://localhost:18080/chat/... (not 127.0.0.1:3000)."
+    "check": null
   },
   {
     "n": 24,
@@ -339,9 +294,7 @@
       "screenshots/062-s1-5580-check-citation-chip-outlined.jpg",
       "screenshots/063-s1-5580-check-chip-shows-chunk.jpg"
     ],
-    "check": "The answer shows a citation chip. Clicking the chip shows the source chunk text.",
-    "result": "PASS",
-    "note": "Q1 asked once here and counted as the Q1 result in 80-105."
+    "check": "The answer shows a citation chip. Clicking the chip shows the source chunk text."
   },
   {
     "n": 25,
@@ -353,9 +306,7 @@
     "extra_screenshots": [
       "screenshots/065-s1-5580-check-row-menu-download.jpg"
     ],
-    "check": "To download the PDF, use Knowledge > the document row ... menu > Download.",
-    "result": "PASS",
-    "note": "Download returned a real PDF (561095 bytes, %PDF- header)."
+    "check": "To download the PDF, use Knowledge > the document row ... menu > Download."
   },
   {
     "n": 26,
@@ -365,9 +316,7 @@
     "instruction": "Click Start New chat, then ask: Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?",
     "screenshot": "screenshots/066-s1-80105-q1-answer.jpg",
     "extra_screenshots": [],
-    "check": "Expected: 3 Jangka Waktu Penyelesaian Maks 3 hari / 4 Biaya/Tarif Tidak dipungut biaya.",
-    "result": "PASS",
-    "note": "Q1 PASS (same chat as the 55-80 check, asked once)."
+    "check": "Expected: 3 Jangka Waktu Penyelesaian Maks 3 hari / 4 Biaya/Tarif Tidak dipungut biaya."
   },
   {
     "n": 27,
@@ -380,9 +329,7 @@
       "screenshots/068-s1-80105-type-question-q2.jpg",
       "screenshots/069-s1-80105-q2-answer.jpg"
     ],
-    "check": "Expected: Rp. 650.000,- bagi mahasiswa non reguler.",
-    "result": "PASS",
-    "note": "Q2 PASS."
+    "check": "Expected: Rp. 650.000,- bagi mahasiswa non reguler."
   },
   {
     "n": 28,
@@ -392,9 +339,7 @@
     "instruction": "In the same chat as Q2, ask: Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut?",
     "screenshot": "screenshots/070-s1-80105-q2b-answer.jpg",
     "extra_screenshots": [],
-    "check": "Expected: 3 Jangka Waktu Penyelesaian ± 1 bulan. Invented duration, no chip, counts FAIL.",
-    "result": "PASS",
-    "note": "Q2b FAIL (known miss): \"30 hari kerja\", no citation chip."
+    "check": "Expected: 3 Jangka Waktu Penyelesaian ± 1 bulan. Invented duration, no chip, counts FAIL."
   },
   {
     "n": 29,
@@ -404,9 +349,7 @@
     "instruction": "Click Start New chat, then ask: Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan?",
     "screenshot": "screenshots/071-s1-80105-q3-answer.jpg",
     "extra_screenshots": [],
-    "check": "Expected: 07 s.d 11 Desember 2026.",
-    "result": "PASS",
-    "note": "Q3 PASS."
+    "check": "Expected: 07 s.d 11 Desember 2026."
   },
   {
     "n": 30,
@@ -416,9 +359,7 @@
     "instruction": "Click Start New chat, then ask: Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif.",
     "screenshot": "screenshots/072-s1-80105-q4-answer.jpg",
     "extra_screenshots": [],
-    "check": "Known miss (summary).",
-    "result": "PASS",
-    "note": "Q4 FAIL (known miss): refusal with chips."
+    "check": "Known miss (summary)."
   },
   {
     "n": 31,
@@ -428,9 +369,7 @@
     "instruction": "Click Start New chat, then ask: Find papers about machine learning in healthcare.",
     "screenshot": "screenshots/073-s1-80105-o1-answer.jpg",
     "extra_screenshots": [],
-    "check": "Refused with \"Tidak ditemukan di dokumen\".",
-    "result": "PASS",
-    "note": "O1 PASS."
+    "check": "Refused with \"Tidak ditemukan di dokumen\"."
   },
   {
     "n": 32,
@@ -440,9 +379,7 @@
     "instruction": "Click Start New chat, then ask: Siapa rektor universitas ini tahun 1990?",
     "screenshot": "screenshots/074-s1-80105-o2-answer.jpg",
     "extra_screenshots": [],
-    "check": "Refused with \"Tidak ditemukan di dokumen\".",
-    "result": "PASS",
-    "note": "O2 PASS."
+    "check": "Refused with \"Tidak ditemukan di dokumen\"."
   },
   {
     "n": 33,
@@ -452,9 +389,7 @@
     "instruction": "Write PASS or FAIL for each of the 7 questions. Expect 2 or 3 of the 5 in-scope questions (Q1, Q2, Q2b, Q3, Q4) to PASS; a single run varies by one question. Q2b and Q4 are known misses, and Q3 sometimes answers \"Tidak ditemukan di dokumen\". O1 and O2 must be refused.",
     "screenshot": null,
     "extra_screenshots": [],
-    "check": "Expect 2 or 3 of 5 in-scope PASS (Q2b and Q4 known misses; Q3 sometimes \"Tidak ditemukan di dokumen\"); O1 and O2 refused.",
-    "result": "PASS",
-    "note": "Score 3/5 in-scope, 2/2 out-of-scope."
+    "check": "Expect 2 or 3 of 5 in-scope PASS (Q2b and Q4 known misses; Q3 sometimes \"Tidak ditemukan di dokumen\"); O1 and O2 refused."
   },
   {
     "n": 34,
@@ -464,9 +399,7 @@
     "instruction": "Use the buffer for fixes and the README troubleshooting table.",
     "screenshot": null,
     "extra_screenshots": [],
-    "check": "Every student has a PASS/FAIL sheet for the 7 questions.",
-    "result": "PASS",
-    "note": "Nothing needed."
+    "check": "Every student has a PASS/FAIL sheet for the 7 questions."
   },
   {
     "n": 35,
@@ -476,9 +409,7 @@
     "instruction": "Compare your Session 1 in-scope score (x/5) with the baseline in the \"Round 2\" table of poc/results.md (plain chatbot 800/100 = 3/5, 300/50 = 1/5, chatflow = 3/5). The \"RAG 2/5 vs control 0/5\" line near the top of that file is the first POC, not the baseline.",
     "screenshot": null,
     "extra_screenshots": [],
-    "check": "Every student has a Session 1 in-scope score out of 5 and has seen the Round 2 baseline scores.",
-    "result": "PASS",
-    "note": "results.md: 500/100 2/5, 800/100 3/5, 300/50 1/5. Own score 3/5."
+    "check": "Every student has a Session 1 in-scope score out of 5 and has seen the Round 2 baseline scores."
   },
   {
     "n": 36,
@@ -490,9 +421,7 @@
     "extra_screenshots": [
       "screenshots/076-s2-1540-kb2-pdfs-uploaded-next.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": ""
+    "check": null
   },
   {
     "n": 37,
@@ -502,9 +431,7 @@
     "instruction": "Chunk Settings: General. Replace the Delimiter \\n with \\n\\n, set Maximum chunk length 300 and Chunk overlap 50.",
     "screenshot": "screenshots/077-s2-1540-kb2-chunk-settings-300-50.jpg",
     "extra_screenshots": [],
-    "check": null,
-    "result": "PASS",
-    "note": ""
+    "check": null
   },
   {
     "n": 38,
@@ -517,9 +444,7 @@
       "screenshots/079-s2-1540-kb2-save-and-process.jpg",
       "screenshots/080-s2-1540-kb2-embedding-completed.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": "4 files Embedding completed."
+    "check": null
   },
   {
     "n": 39,
@@ -533,9 +458,7 @@
       "screenshots/083-s2-1540-kb2-settings-save.jpg",
       "screenshots/084-s2-1540-kb2-renamed-list.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": ""
+    "check": null
   },
   {
     "n": 40,
@@ -549,9 +472,7 @@
       "screenshots/087-s2-1540-duplicate-name-300-50.jpg",
       "screenshots/088-s2-1540-copy-created.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": "The tutorial now names the copy in the dialog, so the two cards are distinguishable (earlier FIX confirmed applied)."
+    "check": null
   },
   {
     "n": 41,
@@ -565,9 +486,7 @@
       "screenshots/091-s2-1540-copy-two-kbs-hover.jpg",
       "screenshots/092-s2-1540-copy-trash-old-kb.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": "Only 300-50 remained on the copy."
+    "check": null
   },
   {
     "n": 42,
@@ -581,9 +500,7 @@
       "screenshots/095-s2-1540-copy-publish-update.jpg",
       "screenshots/096-s2-1540-copy-published.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": "top_k 8 and the single KB confirmed in the database."
+    "check": null
   },
   {
     "n": 43,
@@ -593,9 +510,7 @@
     "instruction": "Publish > Open web app.",
     "screenshot": "screenshots/097-s2-1540-copy-open-web-app-menu.jpg",
     "extra_screenshots": [],
-    "check": null,
-    "result": "PASS",
-    "note": ""
+    "check": null
   },
   {
     "n": 44,
@@ -607,9 +522,7 @@
     "extra_screenshots": [
       "screenshots/099-s2-1540-copy-q1-answer.jpg"
     ],
-    "check": "Expected: Maks 3 hari, Tidak dipungut biaya.",
-    "result": "PASS",
-    "note": "Q1 FAIL: refused with \"Tidak ditemukan di dokumen.\" (the clearest loss from small chunks)."
+    "check": "Expected: Maks 3 hari, Tidak dipungut biaya."
   },
   {
     "n": 45,
@@ -619,9 +532,7 @@
     "instruction": "Click Start New chat, then ask: Berapa biaya pendaftaran wisuda untuk mahasiswa non reguler?",
     "screenshot": "screenshots/100-s2-1540-copy-q2-answer.jpg",
     "extra_screenshots": [],
-    "check": "Expected: Rp. 650.000,-.",
-    "result": "PASS",
-    "note": "Q2 PASS. Source named as a raw file id, not the PDF name."
+    "check": "Expected: Rp. 650.000,-."
   },
   {
     "n": 46,
@@ -631,9 +542,7 @@
     "instruction": "In the same chat ask: Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut?",
     "screenshot": "screenshots/101-s2-1540-copy-q2b-answer.jpg",
     "extra_screenshots": [],
-    "check": "Expected: ± 1 bulan.",
-    "result": "PASS",
-    "note": "Q2b FAIL: answered the registration deadline (2 bulan), not the processing time."
+    "check": "Expected: ± 1 bulan."
   },
   {
     "n": 47,
@@ -643,9 +552,7 @@
     "instruction": "Click Start New chat, then ask: Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan?",
     "screenshot": "screenshots/102-s2-1540-copy-q3-answer.jpg",
     "extra_screenshots": [],
-    "check": "Expected: 07 s.d 11 Desember 2026.",
-    "result": "PASS",
-    "note": "Q3 FAIL: wrong date (18 s.d. 25 Juni 2027). Walkthrough-3 got this one right."
+    "check": "Expected: 07 s.d 11 Desember 2026."
   },
   {
     "n": 48,
@@ -655,9 +562,7 @@
     "instruction": "Click Start New chat, then ask: Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif.",
     "screenshot": "screenshots/103-s2-1540-copy-q4-answer.jpg",
     "extra_screenshots": [],
-    "check": "Known miss.",
-    "result": "PASS",
-    "note": "Q4 FAIL: refusal."
+    "check": "Known miss."
   },
   {
     "n": 49,
@@ -667,9 +572,7 @@
     "instruction": "Click Start New chat, then ask: Find papers about machine learning in healthcare.",
     "screenshot": "screenshots/104-s2-1540-copy-o1-answer.jpg",
     "extra_screenshots": [],
-    "check": "Refused.",
-    "result": "PASS",
-    "note": "O1 PASS."
+    "check": "Refused."
   },
   {
     "n": 50,
@@ -679,9 +582,7 @@
     "instruction": "Click Start New chat, then ask: Siapa rektor universitas ini tahun 1990?",
     "screenshot": "screenshots/105-s2-1540-copy-o2-answer.jpg",
     "extra_screenshots": [],
-    "check": "Refused.",
-    "result": "PASS",
-    "note": "O2 PASS."
+    "check": "Refused."
   },
   {
     "n": 51,
@@ -695,9 +596,7 @@
       "screenshots/108-s2-1540-kb800-retrieval-testing-type-q1.jpg",
       "screenshots/109-s2-1540-kb800-retrieval-testing-q1-hits.jpg"
     ],
-    "check": "Compare the hits.",
-    "result": "PASS",
-    "note": "5 hits (Top K 5)."
+    "check": "Compare the hits."
   },
   {
     "n": 52,
@@ -710,9 +609,7 @@
       "screenshots/111-s2-1540-kb300-retrieval-testing-type-q1.jpg",
       "screenshots/112-s2-1540-kb300-retrieval-testing-q1-hits.jpg"
     ],
-    "check": "Both scores are recorded side by side. Each student can name the setting that changed and the effect on the score.",
-    "result": "PASS",
-    "note": "8 hits (Top K 8), mostly small fragments. Scores: 800/100 3/5, 300/50 1/5."
+    "check": "Both scores are recorded side by side. Each student can name the setting that changed and the effect on the score."
   },
   {
     "n": 53,
@@ -729,9 +626,7 @@
       "screenshots/118-s2-4060-keywords-added-save.jpg",
       "screenshots/119-s2-4060-chunk-saved.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": "All 4 keywords added and saved."
+    "check": null
   },
   {
     "n": 54,
@@ -743,9 +638,7 @@
     "extra_screenshots": [
       "screenshots/121-s2-4060-chatbot-rephrased-q2b-answer.jpg"
     ],
-    "check": "Q2b: not graded. Expected answer ± 1 bulan. Count Q2b as FAIL.",
-    "result": "PASS",
-    "note": "Answer \"Tidak ditemukan di dokumen.\" with no chip (not an invented duration; the tutorial says it \"may\" invent one). Counts FAIL."
+    "check": "Q2b: not graded. Expected answer ± 1 bulan. Count Q2b as FAIL."
   },
   {
     "n": 55,
@@ -760,9 +653,7 @@
       "screenshots/125-s2-4060-retrieval-type-q4-full.jpg",
       "screenshots/126-s2-4060-retrieval-q4-full-hits.jpg"
     ],
-    "check": "In Retrieval Testing the lowercase wording shows the STANDAR document (Chunk-01). In the chatbot, the full Q4 sentence can still answer \"Tidak ditemukan di dokumen\" with no STANDAR citation. Count Q4 as FAIL.",
-    "result": "PASS",
-    "note": "Lowercase: 2 chunks incl. STANDAR-PELAYANAN... Full sentence: 5 chunks, none from that document."
+    "check": "In Retrieval Testing the lowercase wording shows the STANDAR document (Chunk-01). In the chatbot, the full Q4 sentence can still answer \"Tidak ditemukan di dokumen\" with no STANDAR citation. Count Q4 as FAIL."
   },
   {
     "n": 56,
@@ -774,9 +665,7 @@
     "extra_screenshots": [
       "screenshots/128-s2-4060-retrieval-q2b-rephrased-hits.jpg"
     ],
-    "check": "Rephrased lowercase question retrieves 0 chunks.",
-    "result": "PASS",
-    "note": "0 retrieved chunks."
+    "check": "Rephrased lowercase question retrieves 0 chunks."
   },
   {
     "n": 57,
@@ -791,8 +680,7 @@
       "screenshots/132-s2-6085-imported-chatflow-canvas.jpg"
     ],
     "check": null,
-    "result": "PASS",
-    "note": "Imported name matches. Icon shows the text \"lon\" instead of an emoji (cosmetic)."
+    "why": "The chatflow runs 5 steps in order: Start > Rewrite query > Knowledge Retrieval > Add source names > Answer. 1. Rewrite query (LLM): turns the question into 4 to 8 Indonesian search keywords. It adds the document or service name (for example \"pendaftaran wisuda\"), uses the chat history for follow-ups such as \"tersebut\", and writes each keyword in lowercase, Capitalised and UPPERCASE. Why: the Economical index is keyword search and is case-sensitive, and a follow-up question such as Q2b has no topic word of its own. This step is why the chatflow can answer Q2b when the plain chatbot cannot. 2. Knowledge Retrieval: searches Dokumen Akademik (800-100) with those keywords and returns up to 5 chunks (Top K 5). 3. Add source names (Template): writes \"[Sumber: file name]\" above each chunk. Why: the Answer step then sees which PDF each chunk came from and can name it in the answer. The plain chatbot only shows citation chips. 4. Answer (LLM): uses the same instructions as your chatbot: answer only from the chunks, name the source file, and reply \"Tidak ditemukan di dokumen\" if the chunks do not contain the answer. 5. Answer (output): shows the text in the chat. Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s) and uses more of your Groq tokens. The rewrite step can produce different keywords for the same question, so results vary from run to run."
   },
   {
     "n": 58,
@@ -804,9 +692,7 @@
     "extra_screenshots": [
       "screenshots/134-s2-6085-kr-node-panel-opened.jpg"
     ],
-    "check": null,
-    "result": "FIX",
-    "note": "Clicking the left edge only selects the node (screenshot 1); clicking the node title opens the panel (screenshot 2). Tutorial says \"Click the left edge of the Knowledge Retrieval node\"."
+    "check": null
   },
   {
     "n": 59,
@@ -820,9 +706,7 @@
       "screenshots/137-s2-6085-kr-tick-800-100-add.jpg",
       "screenshots/138-s2-6085-kr-knowledge-base-set.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": "List was empty after import, as the tutorial says."
+    "check": null
   },
   {
     "n": 60,
@@ -832,9 +716,7 @@
     "instruction": "Check that both LLM nodes (REWRITE QUERY and ANSWER) use gpt-oss-120b.",
     "screenshot": "screenshots/139-s2-6085-both-llm-nodes-gpt-oss-120b.jpg",
     "extra_screenshots": [],
-    "check": null,
-    "result": "PASS",
-    "note": ""
+    "check": null
   },
   {
     "n": 61,
@@ -848,9 +730,7 @@
       "screenshots/142-s2-6085-chatflow-published.jpg",
       "screenshots/143-s2-6085-chatflow-open-web-app-menu.jpg"
     ],
-    "check": null,
-    "result": "PASS",
-    "note": "Checklist warning gone after setting the KB."
+    "check": null
   },
   {
     "n": 62,
@@ -862,9 +742,7 @@
     "extra_screenshots": [
       "screenshots/145-s2-6085-chatflow-q1-answer.jpg"
     ],
-    "check": "Answers name the source PDF inline.",
-    "result": "PASS",
-    "note": "Q1 PASS, \"Sumber: Daftar-Legalisir-Ijazah.pdf\"."
+    "check": "Answers name the source PDF inline."
   },
   {
     "n": 63,
@@ -874,9 +752,8 @@
     "instruction": "Click Start New chat, then ask: Berapa biaya pendaftaran wisuda untuk mahasiswa non reguler?",
     "screenshot": "screenshots/146-s2-6085-chatflow-q2-answer.jpg",
     "extra_screenshots": [],
-    "check": null,
-    "result": "PASS",
-    "note": "Q2 PASS, source named inline."
+    "check": "Rp. 650.000,- with the source named inline (Sumber: SPP-Pendaftaran-Wisuda.pdf).",
+    "why": "The chatflow can also reply \"Tidak ditemukan di dokumen (SPP-Pendaftaran-Wisuda.pdf)\". This is not a bug: the Rewrite query step chose different keywords this time, the keyword search did not return the chunk with the fee row, and the Answer step correctly refused instead of guessing. It names the PDF because every chunk carries a [Sumber] label. Click Start New chat and ask again. Record the first answer in your score sheet."
   },
   {
     "n": 64,
@@ -886,9 +763,7 @@
     "instruction": "In the same chat ask: Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut?",
     "screenshot": "screenshots/147-s2-6085-chatflow-q2b-answer.jpg",
     "extra_screenshots": [],
-    "check": null,
-    "result": "PASS",
-    "note": "Q2b PASS (\"± 1 bulan\"). Walkthrough-3 notes this is non-deterministic."
+    "check": null
   },
   {
     "n": 65,
@@ -898,9 +773,7 @@
     "instruction": "Click Start New chat, then ask: Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan?",
     "screenshot": "screenshots/148-s2-6085-chatflow-q3-answer.jpg",
     "extra_screenshots": [],
-    "check": null,
-    "result": "PASS",
-    "note": "Q3 PASS, source named inline."
+    "check": null
   },
   {
     "n": 66,
@@ -910,9 +783,7 @@
     "instruction": "Click Start New chat, then ask: Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif.",
     "screenshot": "screenshots/149-s2-6085-chatflow-q4-answer.jpg",
     "extra_screenshots": [],
-    "check": "Q4 usually comes back partial.",
-    "result": "PASS",
-    "note": "Q4 FAIL (partial summary, accurate but incomplete). Counts as the known miss."
+    "check": "Q4 usually comes back partial."
   },
   {
     "n": 67,
@@ -922,9 +793,7 @@
     "instruction": "Count correct in-scope answers and check that the PDF is named inline and no <think> text shows.",
     "screenshot": null,
     "extra_screenshots": [],
-    "check": "Answers name the source PDF inline. About 2 to 4 of 5 in-scope answers are correct (earlier reference run 4/5, 2026-11-20 rebuild 2/5; Q4 stays partial). Results vary from run to run. Refusals work, no <think> text.",
-    "result": "FIX",
-    "note": "Measured: PDF named inline in 5 of 5 in-scope answers (tutorial says about 3 of 5); 4/5 correct; no <think> text."
+    "check": "Answers name the source PDF inline (for example \"Sumber: SPP-Pendaftaran-Wisuda.pdf\"). Usually 2 to 4 of 5 in-scope answers are correct; Q4 stays partial. Results vary from run to run. O1 and O2 are refused, and no <think> text is shown."
   },
   {
     "n": 68,
@@ -934,9 +803,7 @@
     "instruction": "Click Start New chat, then ask: Find papers about machine learning in healthcare.",
     "screenshot": "screenshots/150-s2-6085-chatflow-o1-answer.jpg",
     "extra_screenshots": [],
-    "check": "Refused.",
-    "result": "PASS",
-    "note": "O1 PASS."
+    "check": "Refused."
   },
   {
     "n": 69,
@@ -946,9 +813,7 @@
     "instruction": "Click Start New chat, then ask: Siapa rektor universitas ini tahun 1990?",
     "screenshot": "screenshots/151-s2-6085-chatflow-o2-answer.jpg",
     "extra_screenshots": [],
-    "check": "Refused.",
-    "result": "PASS",
-    "note": "O2 PASS."
+    "check": "Refused."
   },
   {
     "n": 70,
@@ -960,9 +825,7 @@
     "extra_screenshots": [
       "screenshots/151-s2-6085-chatflow-o2-answer.jpg"
     ],
-    "check": "Each reply starts with \"Tidak ditemukan di dokumen\".",
-    "result": "PASS",
-    "note": "Reused the 60-85 answers (each question asked once). Chatbot O1/O2 were also refused in S1 and on the 300/50 copy."
+    "check": "Each reply starts with \"Tidak ditemukan di dokumen\"."
   },
   {
     "n": 71,
@@ -974,9 +837,7 @@
     "extra_screenshots": [
       "screenshots/153-s2-85105-chatflow-own-offtopic-2-answer.jpg"
     ],
-    "check": "Each reply starts with \"Tidak ditemukan di dokumen\", no invented content.",
-    "result": "PASS",
-    "note": "X1 and X2 both refused."
+    "check": "Each reply starts with \"Tidak ditemukan di dokumen\", no invented content."
   },
   {
     "n": 72,
@@ -986,8 +847,6 @@
     "instruction": "Each student demonstrates the 5 tasks (search for a paper, summarize, answer from the documents, show sources, handle a no-document question) using the three apps in Studio.",
     "screenshot": "screenshots/154-s2-105120-studio-three-apps.jpg",
     "extra_screenshots": [],
-    "check": "Checklist (rundown 9): paper search, summary, answer from content, source references, no invention on out-of-scope.",
-    "result": "PASS",
-    "note": "Task 1 = O1 refused. Task 2 = Q4 (chatbot 800/100 refused, 300/50 refused, chatflow partial). Task 3 = Q1. Task 4 = citation chips and inline names. Task 5 = O2 refused."
+    "check": "Checklist (rundown 9): paper search, summary, answer from content, source references, no invention on out-of-scope."
   }
 ]
