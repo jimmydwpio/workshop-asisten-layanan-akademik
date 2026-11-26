@@ -444,7 +444,8 @@
       "screenshots/079-s2-1540-kb2-save-and-process.jpg",
       "screenshots/080-s2-1540-kb2-embedding-completed.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "Each 300-character chunk holds less than half the text of an 800-character chunk. Raising Top K from 5 to 8 sends more chunks, so the model still gets a similar amount of text (8 x 300 = 2,400 characters, against 5 x 800 = 4,000). Even so, the score drops (1/5 to 2/5): small chunks split table rows away from their headings, and more pieces do not put them back together. This experiment changes two settings at once (chunk size and Top K). poc/results.md attributes the drop to the chunk size."
   },
   {
     "n": 39,

@@ -175,6 +175,10 @@ Knowledge Bases:
 - Knowledge > Create > Create a ready-to-use knowledge base > Import from file: upload the same 4 sample PDFs > Next.
 - Chunk Settings: General. Delimiter: replace `\n` with `\n\n`. Maximum chunk length 300 characters. Chunk overlap 50 characters. (see Key terms: 800/100 and 300/50)
 - Index Method: Economical. Retrieval: Inverted Index. Top K 8. Save & Process.
+  - Why Top K 8:
+    - Each 300-character chunk holds less than half the text of an 800-character chunk. Raising Top K from 5 to 8 sends more chunks, so the model still gets a similar amount of text (8 x 300 = 2,400 characters, against 5 x 800 = 4,000).
+    - Even so, the score drops (1/5 to 2/5): small chunks split table rows away from their headings, and more pieces do not put them back together.
+    - This experiment changes two settings at once (chunk size and Top K). poc/results.md attributes the drop to the chunk size.
 - Open the new Knowledge Base > Settings > Name & Icon, set the name to Dokumen Akademik (300-50), Save.
 - Duplicate your chatbot (in Studio, hover the app card, click its ... (More actions) button > Duplicate; name the copy Asisten Layanan Akademik (300-50) in the Duplicate dialog; the copy opens). In the copy's Knowledge panel, click Add. The old Knowledge Base is already ticked: also tick Dokumen Akademik (300-50) and click Add. Then hover the Dokumen Akademik (800-100) row and click its trash icon. Retrieval Setting > Top K 8 > Save > Publish Update. (Removing the old one first can bring it back.)
 - Ask the 7 questions again, in the same order as Session 1.
