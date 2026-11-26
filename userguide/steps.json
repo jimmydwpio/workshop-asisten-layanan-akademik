@@ -180,7 +180,7 @@
     "session": "S1",
     "slot": "35-55",
     "title": "Rename the Knowledge Base",
-    "instruction": "Open the new Knowledge Base (auto-named STANDAR-PELAYANAN-...), go to Settings, set Name & Icon to Dokumen Akademik (800-100) and click Save.",
+    "instruction": "Open the new Knowledge Base (Dify auto-names it after one of the PDFs, for example Daftar-Legalisir-I... or STANDAR-PELAYANAN-...), go to Settings, set Name & Icon to Dokumen Akademik (800-100) and click Save.",
     "screenshot": "screenshots/030-s1-3555-knowledge-auto-named.jpg",
     "extra_screenshots": [
       "screenshots/031-s1-3555-kb-open-documents-list.jpg",
@@ -280,7 +280,7 @@
     "session": "S1",
     "slot": "55-80",
     "title": "Confirm citations are on",
-    "instruction": "Features (button at the top right of the editor) > Manage: confirm Citations and Attributions is ON.",
+    "instruction": "Under the Debug & Preview chat box, click Manage next to Features Enabled: confirm Citations and Attributions is ON.",
     "screenshot": "screenshots/054-s1-5580-features-citations-on.jpg",
     "extra_screenshots": [],
     "check": "Citations and Attributions is ON.",
@@ -291,7 +291,7 @@
     "session": "S1",
     "slot": "55-80",
     "title": "Publish and open the web app",
-    "instruction": "Click Publish (top right). The menu shows Publish Update (it reads Publish the first time). Click it. Then Publish > Open web app (a new tab at http://localhost:18080/chat/...).",
+    "instruction": "Click Publish (top right). The menu shows Publish Update. Click it. Then Publish > Open web app (a new tab at http://localhost:18080/chat/...).",
     "screenshot": "screenshots/055-s1-5580-publish-button.jpg",
     "extra_screenshots": [
       "screenshots/056-s1-5580-publish-menu.jpg",
@@ -471,14 +471,14 @@
       "screenshots/080-s2-1540-kb2-embedding-completed.jpg"
     ],
     "check": null,
-    "why": "Each 300-character chunk holds less than half the text of an 800-character chunk. Raising Top K from 5 to 8 sends more chunks, so the LLM gets more chunks to make up for the smaller size (2,400 characters instead of 4,000: 8 x 300 vs 5 x 800). Even so, the score drops (1/5 to 2/5). Lesson: small chunks lose the link between a row and its heading."
+    "why": "Each 300-character chunk holds less than half the text of an 800-character chunk. Raising Top K from 5 to 8 sends more chunks, so the LLM gets more chunks to make up for the smaller size (2,400 characters instead of 4,000: 8 x 300 vs 5 x 800). Even so, the score drops (from 3/5 to 1/5 or 2/5). Lesson: small chunks lose the link between a row and its heading."
   },
   {
     "n": 39,
     "session": "S2",
     "slot": "15-40",
     "title": "Rename the second Knowledge Base",
-    "instruction": "Open the new Knowledge Base > Settings > Name & Icon, set the name to Dokumen Akademik (300-50) and click Save.",
+    "instruction": "Open the new Knowledge Base (Dify auto-names it after one of the PDFs, for example SPP-Pendaftaran-Wi... or STANDAR-PELAYANAN-...), click Settings, set Name & Icon (the first field at the top) to Dokumen Akademik (300-50), scroll down and click Save.",
     "screenshot": "screenshots/081-s2-1540-kb2-auto-named.jpg",
     "extra_screenshots": [
       "screenshots/082-s2-1540-kb2-settings-name.jpg",
@@ -580,10 +580,10 @@
     "session": "S2",
     "slot": "15-40",
     "title": "Ask Q3 on the copy",
-    "instruction": "Click Start New chat, then ask: Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan? With small chunks FAIL is expected. Record what you see.",
+    "instruction": "Click Start New chat, then ask: Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan? With small chunks the answer may be right or wrong. Record what you see.",
     "screenshot": "screenshots/102-s2-1540-copy-q3-answer.jpg",
     "extra_screenshots": [],
-    "check": "PASS only if the text says 7 to 11 December 2026. The small-chunk copy may give a wrong date or refuse (FAIL)."
+    "check": "PASS if the text says 7 to 11 December 2026. A wrong date or a refusal is FAIL. Q3 may PASS on the copy, like Q2."
   },
   {
     "n": 48,
@@ -627,7 +627,7 @@
       "screenshots/108-s2-1540-kb800-retrieval-testing-type-q1.jpg",
       "screenshots/109-s2-1540-kb800-retrieval-testing-q1-hits.jpg"
     ],
-    "check": "5 hits (Top K 5), one of them with \"Biaya/Tarif\" and the fee lines. You compare with the 300/50 Knowledge Base in the next step.",
+    "check": "5 hits (Top K 5). The Daftar-Legalisir-Ijazah.pdf Chunk-01 hit (791 characters) holds \"Biaya/Tarif\" and the fee line. It may not be the first hit. You compare with the 300/50 Knowledge Base in the next step.",
     "why": "You see which chunks the search returns for Q1, without the LLM. If the right chunk is not in the hits, the LLM cannot answer, whatever the instructions say."
   },
   {
@@ -641,8 +641,8 @@
       "screenshots/111-s2-1540-kb300-retrieval-testing-type-q1.jpg",
       "screenshots/112-s2-1540-kb300-retrieval-testing-q1-hits.jpg"
     ],
-    "check": "Smaller hits (up to 8, Top K 8). The fee row appears without its heading.",
-    "why": "You compare the hits with step 51. You see smaller hits. The fee row is in its own hit, apart from its heading."
+    "check": "Smaller hits (up to 8, Top K 8, about 180 to 300 characters each). The chunk with \"Biaya/Tarif\" and the fee line is not among the hits.",
+    "why": "You compare the hits with step 51. You see smaller hits. The fee row is in its own small chunk, apart from its heading chunk, and the search does not return it, so the LLM has nothing to answer from."
   },
   {
     "n": 53,
@@ -737,7 +737,7 @@
     "session": "S2",
     "slot": "60-85",
     "title": "Add the Knowledge Base to the node",
-    "instruction": "Click + > Select reference Knowledge, tick Dokumen Akademik (800-100), click Add.",
+    "instruction": "Click +. The dialog Select reference Knowledge opens. Tick Dokumen Akademik (800-100), click Add.",
     "screenshot": "screenshots/135-s2-6085-kr-plus-button.jpg",
     "extra_screenshots": [
       "screenshots/136-s2-6085-kr-select-reference-knowledge.jpg",
@@ -763,7 +763,7 @@
     "session": "S2",
     "slot": "60-85",
     "title": "Publish the chatflow",
-    "instruction": "Click Publish at top right, then click the Publish button in the menu. Here the button reads Publish (in the chatbot it read Publish Update). Both make your edits live. Then Publish > Open web app.",
+    "instruction": "Click Publish at top right, then click the Publish button in the menu. Here the button reads Publish (in the chatbot it read Publish Update). Both make your edits live. A green Action succeeded message shows for a few seconds. Then the menu shows # 1 Published. Then Publish > Open web app. The web app opens in a new tab. Use that tab for the questions.",
     "screenshot": "screenshots/140-s2-6085-chatflow-publish-button.jpg",
     "extra_screenshots": [
       "screenshots/141-s2-6085-chatflow-publish-menu.jpg",
@@ -771,7 +771,7 @@
       "screenshots/143-s2-6085-chatflow-open-web-app-menu.jpg"
     ],
     "check": null,
-    "why": "The web app uses the published version only. Here the button reads Publish (in the chatbot it read Publish Update). Both make your edits live."
+    "why": "The web app uses the published version only. Here the button reads Publish (in the chatbot it read Publish Update). Both make your edits live. The web app opens in a new tab. The web app opens in a new tab."
   },
   {
     "n": 62,
@@ -783,7 +783,7 @@
     "extra_screenshots": [
       "screenshots/145-s2-6085-chatflow-q1-answer.jpg"
     ],
-    "check": "Answers name the source PDF inline."
+    "check": "The answer names the source PDF inline, for example \"Berdasarkan Daftar-Legalisir-Ijazah.pdf\" or \"(Sumber: SPP-Pendaftaran-Wisuda.pdf)\"."
   },
   {
     "n": 63,
@@ -834,7 +834,7 @@
     "instruction": "Count correct in-scope answers and check that the PDF is named inline and no <think> text shows.",
     "screenshot": null,
     "extra_screenshots": [],
-    "check": "Answers name the source PDF inline (for example \"Sumber: SPP-Pendaftaran-Wisuda.pdf\"). Usually 2 to 4 of 5 in-scope answers are correct; Q4 stays partial. Results vary from run to run. O1 and O2 are refused, and no <think> text is shown.",
+    "check": "Answers name the source PDF inline (for example \"Berdasarkan Daftar-Legalisir-Ijazah.pdf\" or \"(Sumber: SPP-Pendaftaran-Wisuda.pdf)\"). Usually 2 to 4 of 5 in-scope answers are correct; Q4 stays partial. Results vary from run to run. O1 and O2 are refused, and no <think> text is shown.",
     "why": "You count correct answers and look for the source file name in the answer. This is what the chatflow adds over the chatbot."
   },
   {
@@ -862,7 +862,7 @@
     "session": "S2",
     "slot": "85-105",
     "title": "Ask O1 and O2 again (hallucination test)",
-    "instruction": "Ask O1 and O2 from Session 1 in Asisten Layanan Akademik (the plain chatbot app). This is a repeat of steps 31 and 32 on purpose. It checks again that the reply invents nothing. Optionally repeat them on the other two apps (the 300-50 copy and the chatflow).",
+    "instruction": "Ask O1 and O2 from Session 1 in Asisten Layanan Akademik (the plain chatbot app). This is a repeat of steps 31 and 32 on purpose. It checks again that the reply invents nothing. Optionally repeat them on the other two apps (the 300-50 copy and the chatflow). The screenshots in this step show the chatflow.",
     "screenshot": "screenshots/150-s2-6085-chatflow-o1-answer.jpg",
     "extra_screenshots": [
       "screenshots/151-s2-6085-chatflow-o2-answer.jpg"

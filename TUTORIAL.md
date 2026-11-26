@@ -157,7 +157,7 @@ Knowledge Bases:
   - Why: Top K is how many chunks go to the LLM. 5 chunks use about 1,700 tokens, below the 8K per minute limit.
 - Click **Save & Process**.
   - Why: Dify must cut and index the PDFs before it can search them. Wait until all 4 files are ready.
-- The Knowledge Base gets an automatic name from one of the PDFs (for example SPP-Pendaftaran-Wi...). Open it, go to Settings (left menu), set Name & Icon to Dokumen Akademik (800-100), Save.
+- The Knowledge Base gets an automatic name from one of the PDFs (for example Daftar-Legalisir-I... or STANDAR-PELAYANAN-...). Open it, go to Settings (left menu), set Name & Icon to Dokumen Akademik (800-100), Save.
   - Why: Dify names it after one PDF. A clear name helps you pick the right one later, because you will have two.
 
 **Reference instance**
@@ -191,9 +191,9 @@ Knowledge Bases:
   - Why: This links the chatbot to your PDFs. Without it, the LLM would guess.
 - Knowledge panel > Retrieval Setting > Top K 5 > Save (the default is 4).
   - Why: The default is 4. With 5 chunks, the answer is less likely to miss a needed chunk, and the cost stays under the Groq limit. The chatbot uses its own Top K setting when it answers. The Knowledge Base value is only its default, so set 5 here too.
-- Features (button at the top right of the editor) > Manage: confirm Citations and Attributions is ON (it is on by default once a Knowledge Base is attached).
+- Under the Debug & Preview chat box, click Manage next to Features Enabled: confirm Citations and Attributions is ON (it is on by default once a Knowledge Base is attached).
   - Why: Citations show which chunk was used. They let you check the answer.
-- Click **Publish** (toolbar), then **Publish Update** in the menu. Do this before reloading: the instructions, Knowledge Base and Top K are saved only on Publish Update. Then Publish menu > Open web app (a new tab at your Dify URL, for example http://localhost:18080/chat/...). If it opens 127.0.0.1:3000, set `APP_WEB_URL` as in README Step 1.
+- Click **Publish** (toolbar), then **Publish Update** in the menu (a new chatbot is already published when it is created, so the menu reads Publish Update the first time). Do this before reloading: the instructions, Knowledge Base and Top K are saved only on Publish Update. Then Publish menu > Open web app (a new tab at your Dify URL, for example http://localhost:18080/chat/...). If it opens 127.0.0.1:3000, set `APP_WEB_URL` as in README Step 1.
   - Why: Your edits are only a draft until you publish. The web app uses the last published version.
 
 **Reference instance**
@@ -274,17 +274,17 @@ Knowledge Bases:
 - Index Method: Economical. Retrieval: Inverted Index. Top K 8. Save & Process.
   - Why Top K 8:
     - Each 300-character chunk holds less than half the text of an 800-character chunk. Raising Top K from 5 to 8 sends more chunks, so the LLM gets more chunks to make up for the smaller size (2,400 characters instead of 4,000: 8 x 300 vs 5 x 800).
-    - Even so, the score drops (1/5 to 2/5). Lesson: small chunks lose the link between a row and its heading.
-- Open the new Knowledge Base > Settings > Name & Icon, set the name to Dokumen Akademik (300-50), Save.
+    - Even so, the score drops (from 3/5 to 1/5 or 2/5). Lesson: small chunks lose the link between a row and its heading.
+- Open the new Knowledge Base (Dify auto-names it after one of the PDFs, for example SPP-Pendaftaran-Wi... or STANDAR-PELAYANAN-...) > Settings > Name & Icon (the first field at the top), set the name to Dokumen Akademik (300-50), scroll down, Save.
   - Why: You will have two Knowledge Bases. Clear names stop you from attaching the wrong one.
 - Duplicate your chatbot (in Studio, hover the app card, click its ... (More actions) button > Duplicate; name the copy Asisten Layanan Akademik (300-50) in the Duplicate dialog; the copy opens). In the copy's Knowledge panel, click Add. The old Knowledge Base is already ticked: also tick Dokumen Akademik (300-50) and click Add. Then hover the Dokumen Akademik (800-100) row and click its trash icon. Retrieval Setting > Top K 8 > Save > Publish Update. (Removing the old one first can bring it back.)
   - Why: The copy has the same instructions and model. Only the Knowledge Base and Top K change, so you can see their effect on the score.
   - Why: The copy must use the 300/50 Knowledge Base. Add the new one first, then remove the old one.
   - Why: Smaller chunks hold less text, so we send 8 of them. The copy uses the new setting only after Publish Update.
-- Ask the 7 questions again, in the same order as Session 1. With small chunks FAIL is expected on Q1, Q2b, Q3 and Q4. Q2 may PASS. Record what you see.
+- Ask the 7 questions again, in the same order as Session 1. With small chunks FAIL is expected on Q1, Q2b and Q4. Q2 and Q3 may PASS. Record what you see.
 - Open **Retrieval Testing** (left menu inside the Knowledge Base) on Dokumen Akademik (800-100) and on Dokumen Akademik (300-50), type Q1 in each, click Test, and compare the hits.
   - Why: You see which chunks the search returns for Q1, without the LLM. If the right chunk is not in the hits, the LLM cannot answer, whatever the instructions say.
-  - Why: You compare the hits with step 51. You see smaller hits. The fee row is in its own hit, apart from its heading.
+  - Why: You compare the hits with step 51. You see smaller hits. The fee row is in its own small chunk, apart from its heading chunk, and the search does not return it, so the LLM has nothing to answer from.
 
 **Reference instance**
 - Asisten Layanan Akademik (300-50) (1/5 to 2/5) and Knowledge Base Dokumen Akademik (300-50).
@@ -323,12 +323,12 @@ Knowledge Bases:
 
 **Do**
 - Studio > Create > Import App > From file. Choose asisten-akademik-chatflow.yml in workshop-asisten-layanan-akademik/poc/ (.yml is a settings file that Dify can import) > Create. The app is imported as Asisten Layanan Akademik (Chatflow). (Chatflow: see Key terms)
-- Click the title of the Knowledge Retrieval node (nodes overlap after import; a click on its left edge only selects it). Its Knowledge Base list is empty after import: click + > Select reference Knowledge, tick your Knowledge Base (Dokumen Akademik (800-100)), Add.
+- Click the title of the Knowledge Retrieval node (nodes overlap after import; a click on its left edge only selects it). Its Knowledge Base list is empty after import: click +. The dialog Select reference Knowledge opens. Tick your Knowledge Base (Dokumen Akademik (800-100)), Add.
   - Why: The node panel is where you choose the Knowledge Base. After import it is empty.
   - Why: The import file does not carry your Knowledge Base. You must connect your own.
 - Check that both LLM nodes use your Groq model (gpt-oss-120b). <think> text is the model's private reasoning. It must not show in the answer. If it shows, click the LLM node. In its panel, find the model box (pick gpt-oss-120b if empty). Reasoning format is in the same panel: set it to separated.
   - Why: The chatflow calls the LLM twice, to rewrite and to answer. Both must use a model that exists in your Dify.
-- Click Publish (toolbar), then Publish in the menu. Here the button reads Publish (in the chatbot it read Publish Update). Both make your edits live. Then Publish menu > Open web app and ask the 7 questions as in Session 1 (Start New chat before each, Q2b in the same chat as Q2, 25 seconds apart).
+- Click Publish (toolbar), then Publish in the menu. Here the button reads Publish (in the chatbot it read Publish Update). Both make your edits live. A green Action succeeded message shows for a few seconds. Then the menu shows # 1 Published. Then Publish menu > Open web app (it opens in a new tab; use that tab) and ask the 7 questions as in Session 1 (Start New chat before each, Q2b in the same chat as Q2, 25 seconds apart).
   - Why: The web app uses the published version only. Here the button reads Publish (in the chatbot it read Publish Update). Both make your edits live.
 
 **Explain the nodes**
@@ -346,7 +346,7 @@ Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s
 
 **Check**
 - Make sure your Knowledge Base was built with Delimiter `\n\n` (Session 1, 35-55 min).
-- Answers name the source PDF inline (for example "Sumber: SPP-Pendaftaran-Wisuda.pdf"). Usually 2 to 4 of 5 in-scope answers are correct; Q4 stays partial. Results vary from run to run. Out-of-scope refusals work, and no <think> text is shown.
+- Answers name the source PDF inline (for example "Berdasarkan Daftar-Legalisir-Ijazah.pdf" or "(Sumber: SPP-Pendaftaran-Wisuda.pdf)"). Usually 2 to 4 of 5 in-scope answers are correct; Q4 stays partial. Results vary from run to run. Out-of-scope refusals work, and no <think> text is shown.
 - Q2 can come back as "Tidak ditemukan di dokumen (SPP-Pendaftaran-Wisuda.pdf)". The Rewrite query step chose different keywords, the search missed the fee chunk, and the Answer step refused instead of guessing. Ask again in a new chat as practice, and record the first answer.
 - Lesson: the chatflow adds inline source names and can match or beat the plain chatbot, but results vary run to run.
 - If `<think>` text appears in an answer, set reasoning format to "separated" on the LLM node (README Troubleshooting).

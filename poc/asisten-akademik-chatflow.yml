@@ -1,7 +1,7 @@
 app:
   description: PoC round 2
-  icon: null
-  icon_background: null
+  icon: "🤖"
+  icon_background: '#FFEAD5'
   icon_type: emoji
   mode: advanced-chat
   name: Asisten Layanan Akademik (Chatflow)
