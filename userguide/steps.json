@@ -7,7 +7,8 @@
     "instruction": "Open http://localhost:18080/install. Enter Email address poc@example.com, Username POC and Password Poc12345!, then click Set up.",
     "screenshot": "screenshots/001-s1-0020-install-form.jpg",
     "extra_screenshots": [],
-    "check": "Login works."
+    "check": "You see the Dify home page with Studio at the top.",
+    "why": "The first account is the owner of your Dify. You need it to log in and build apps."
   },
   {
     "n": 2,
@@ -17,17 +18,18 @@
     "instruction": "After Set up you are already logged in and land on the Dify home page (use /signin and Sign in only after signing out).",
     "screenshot": "screenshots/002-s1-0020-logged-in-home.jpg",
     "extra_screenshots": [],
-    "check": "Login works."
+    "check": "You see the Dify home page with Studio at the top."
   },
   {
     "n": 3,
     "session": "S1",
     "slot": "0-20",
     "title": "Check the containers",
-    "instruction": "In the Dify folder run: docker compose ps. All containers must show Up.",
+    "instruction": "Open a terminal and go to the dify folder: `cd ~/dify`. Then run `docker compose ps`.",
     "screenshot": null,
     "extra_screenshots": [],
-    "check": "All containers show Up (15)."
+    "check": "Every container shows Up (about 15). None shows Restarting or Exited.",
+    "why": "Dify runs as about 15 containers. If one is not Up, a later step fails in a way that is hard to understand. If you see 'no configuration file provided', you are in the wrong folder: run `cd ~/dify`. If you see an error about the Docker daemon (common on Windows/WSL after a restart), run `sudo service docker start`. If containers are not Up, run `docker compose up -d` and wait 1 to 2 minutes."
   },
   {
     "n": 4,
@@ -46,20 +48,21 @@
     "session": "S1",
     "slot": "20-35",
     "title": "Install the GroqCloud plugin",
-    "instruction": "Hover the GroqCloud card, click Install, confirm langgenius/groq 0.0.20 and click Install again. Wait for Installation successful.",
+    "instruction": "Hover the GroqCloud card, click Install, confirm langgenius/groq 0.0.20 (a newer version is fine) and click Install again. Wait for Installation successful.",
     "screenshot": "screenshots/005-s1-2035-groqcloud-install-hover.jpg",
     "extra_screenshots": [
       "screenshots/006-s1-2035-install-dialog.jpg",
       "screenshots/007-s1-2035-install-success.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "The plugin teaches Dify how to talk to Groq. Without it, Dify cannot use gpt-oss-120b."
   },
   {
     "n": 6,
     "session": "S1",
     "slot": "20-35",
     "title": "Add the Groq API key",
-    "instruction": "Open Integrations > Model Provider > GroqCloud and click Add API Key twice (a popover, then the dialog). Enter Authorization Name groq, paste your key, click Save.",
+    "instruction": "Open Integrations > Model Provider > GroqCloud and click Add API Key. A small menu opens. Click Add API Key again inside it, and a dialog opens. Authorization Name is any label, for example groq. Paste your key and click Save.",
     "screenshot": "screenshots/008-s1-2035-integrations-page.jpg",
     "extra_screenshots": [
       "screenshots/009-s1-2035-add-api-key-button.jpg",
@@ -68,14 +71,15 @@
       "screenshots/012-s1-2035-api-key-filled-masked.jpg",
       "screenshots/013-s1-2035-groq-provider-configured.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "Groq only answers requests that carry a valid key. The key links Dify to your account and your token limits."
   },
   {
     "n": 7,
     "session": "S1",
     "slot": "20-35",
     "title": "Set the default System Reasoning Model",
-    "instruction": "Click Default Models, open System Reasoning Model, choose gpt-oss-120b and click Save.",
+    "instruction": "On the same Model Provider page, click Default Models (top right), open System Reasoning Model, choose gpt-oss-120b and click Save.",
     "screenshot": "screenshots/014-s1-2035-default-models-button.jpg",
     "extra_screenshots": [
       "screenshots/015-s1-2035-default-models-panel.jpg",
@@ -83,7 +87,8 @@
       "screenshots/017-s1-2035-default-models-save.jpg",
       "screenshots/018-s1-2035-default-models-saved.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "New apps and Dify's helper tasks use this model by default. We set it to gpt-oss-120b so new apps pick it automatically."
   },
   {
     "n": 8,
@@ -93,7 +98,8 @@
     "instruction": "Click Show Models under GroqCloud and confirm gpt-oss-120b is listed.",
     "screenshot": "screenshots/019-s1-2035-show-models-gpt-oss-120b.jpg",
     "extra_screenshots": [],
-    "check": "The model list (Show Models) shows gpt-oss-120b."
+    "check": "The model list (Show Models) shows gpt-oss-120b.",
+    "why": "If gpt-oss-120b is in the list, the plugin and the key both work. It is a quick test before you build."
   },
   {
     "n": 9,
@@ -105,32 +111,34 @@
     "extra_screenshots": [
       "screenshots/021-s1-3555-knowledge-create-menu.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "The Knowledge Base is where your PDFs live. The chatbot cannot answer from the PDFs without it."
   },
   {
     "n": 10,
     "session": "S1",
     "slot": "35-55",
     "title": "Upload the 4 sample PDFs",
-    "instruction": "With Import from file selected, upload the 4 PDFs from sample-docs/ and click Next.",
+    "instruction": "With Import from file selected, upload the 4 PDFs from sample-docs/ and click Next. The PDFs are in ~/workshop-asisten-layanan-akademik/sample-docs/ (~ means your home folder). On Windows the file picker can open \\\\wsl$\\Ubuntu\\home\\<you>\\workshop-asisten-layanan-akademik\\sample-docs (<you> is your Ubuntu user name; run `whoami` to see it).",
     "screenshot": "screenshots/022-s1-3555-import-from-file.jpg",
     "extra_screenshots": [
       "screenshots/023-s1-3555-pdfs-uploaded-next.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "These PDFs are the \"open book\" of the chatbot. The answers must come from these files."
   },
   {
     "n": 11,
     "session": "S1",
     "slot": "35-55",
     "title": "Set the chunk settings",
-    "instruction": "Chunk Settings: General. Replace the Delimiter \\n with \\n\\n, set Maximum chunk length 800 and Chunk overlap 100. Leave Text Pre-processing Rules as they are.",
+    "instruction": "Chunk Settings: General. Replace the Delimiter \\n with \\n\\n, set Maximum chunk length 800 and Chunk overlap 100. In the Delimiter box, delete `\\n` and type the four characters `\\n\\n` (backslash, n, backslash, n). Leave Text Pre-processing Rules as they are.",
     "screenshot": "screenshots/024-s1-3555-chunk-settings-default.jpg",
     "extra_screenshots": [
       "screenshots/025-s1-3555-chunk-settings-800-100.jpg"
     ],
     "check": null,
-    "why": "Delimiter `\\n\\n` (blank line): Dify cuts only at paragraph breaks, so a paragraph or a table row stays in one chunk. The default `\\n` cuts at every line, so each chunk is one short line without its heading. With `\\n` the chatbot scored 2/5. Maximum chunk length 800: big enough to keep a table row together with its heading (for example \"4 Biaya/Tarif\" with the fee lines). Smaller chunks (300, in Session 2) cut rows away from their headings and score 1/5 to 2/5. Chunk overlap 100: the last 100 characters of one chunk are repeated at the start of the next, so a sentence on the boundary is not lost. Size check: with Top K 5, one question sends about 1,700 tokens to Groq (poc/results.md), well below the 8K tokens per minute limit."
+    "why": "Delimiter `\\n\\n` (blank line): Dify cuts only at paragraph breaks, so a paragraph or a table row stays in one chunk. The default `\\n` cuts at every line, so each chunk is one short line without its heading. `\\n\\n` keeps a table row together with its heading, so the chunks make sense on their own. Use `\\n\\n` because it keeps rows with headings. Maximum chunk length 800: big enough to keep a table row together with its heading (for example \"4 Biaya/Tarif\" with the fee lines). Smaller chunks (300, in Session 2) cut rows away from their headings and score 1/5 to 2/5. Chunk overlap 100: the last 100 characters of one chunk are repeated at the start of the next, so a sentence on the boundary is not lost. Size check: with Top K 5, one question sends about 1,700 tokens to Groq (poc/results.md), well below the 8K tokens per minute limit."
   },
   {
     "n": 12,
@@ -140,29 +148,32 @@
     "instruction": "Index Method: click Economical (Groq has no embedding model).",
     "screenshot": "screenshots/026-s1-3555-index-method-economical.jpg",
     "extra_screenshots": [],
-    "check": null
+    "check": null,
+    "why": "The index decides how Dify searches. Groq has no embedding model, so only the keyword index (Economical) works."
   },
   {
     "n": 13,
     "session": "S1",
     "slot": "35-55",
     "title": "Set the retrieval",
-    "instruction": "Retrieval: Inverted Index, Top K 5.",
+    "instruction": "Retrieval: Inverted Index, Top K 5. Inverted Index is Dify's name for the keyword index.",
     "screenshot": "screenshots/027-s1-3555-retrieval-inverted-topk-5.jpg",
     "extra_screenshots": [],
-    "check": null
+    "check": null,
+    "why": "Top K is how many chunks go to the LLM. 5 chunks use about 1,700 tokens, below the 8K per minute limit."
   },
   {
     "n": 14,
     "session": "S1",
     "slot": "35-55",
     "title": "Save and process",
-    "instruction": "Click Save & Process and wait until all 4 files show Embedding completed.",
+    "instruction": "Click Save & Process and wait until all 4 files show Embedding completed. The label says Embedding, but Economical does not use an embedding model.",
     "screenshot": "screenshots/028-s1-3555-save-and-process.jpg",
     "extra_screenshots": [
       "screenshots/029-s1-3555-embedding-processing-done.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "Dify must cut and index the PDFs before it can search them. Wait until all 4 files are ready."
   },
   {
     "n": 15,
@@ -178,7 +189,8 @@
       "screenshots/034-s1-3555-kb-settings-save.jpg",
       "screenshots/035-s1-3555-kb-renamed.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "Dify names it after one PDF. A clear name helps you pick the right one later, because you will have two."
   },
   {
     "n": 16,
@@ -190,7 +202,8 @@
     "extra_screenshots": [
       "screenshots/037-s1-3555-check-document-chunks.jpg"
     ],
-    "check": "All 4 documents show status Available. Open a document and see its chunks."
+    "check": "All 4 documents show status Available. Open a document and see its chunks.",
+    "why": "You see the chunks with your own eyes. If chunks hold table rows without their headings, the settings are wrong. A good chunk holds a heading with its rows, for example \"4 Biaya/Tarif\" with \"Tidak dipungut biaya\". A bad chunk is one line alone, such as \"Tidak dipungut biaya\" with no heading."
   },
   {
     "n": 17,
@@ -207,7 +220,8 @@
       "screenshots/043-s1-5580-app-name-create.jpg",
       "screenshots/044-s1-5580-chatbot-created-orchestrate.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "A chatbot is the simplest app type. One screen holds the instructions, the model and the Knowledge Base."
   },
   {
     "n": 18,
@@ -217,19 +231,21 @@
     "instruction": "Model: gpt-oss-120b is already selected from the default.",
     "screenshot": "screenshots/045-s1-5580-model-gpt-oss-120b.jpg",
     "extra_screenshots": [],
-    "check": null
+    "check": null,
+    "why": "The app needs an LLM to write answers. It takes gpt-oss-120b from the default you set earlier."
   },
   {
     "n": 19,
     "session": "S1",
     "slot": "55-80",
     "title": "Paste the instructions (PROMPT_B)",
-    "instruction": "Click in Instructions and paste PROMPT_B from README Step 4 (paste, do not type). If a New variable popup shows, press Esc. Keep the {{#context#}} line.",
+    "instruction": "Click in Instructions and paste PROMPT_B (copy it from the Copy block below; paste, do not type). If a New variable popup shows, press Esc. Keep the {{#context#}} line.",
     "screenshot": "screenshots/046-s1-5580-prompt-b-pasted-popup.jpg",
     "extra_screenshots": [
       "screenshots/047-s1-5580-prompt-b-popup-dismissed.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "The instructions tell the LLM to use only the documents and to refuse when it does not know. Paste, do not type, because typing `{` opens a popup. Keep the `{{#context#}}` line. It marks where Dify inserts the chunks. Click the Copy button on the Indonesian box only (it is below this English text, and it includes the Konteks and {{#context#}} lines). The English text is for reading only. PROMPT_B in English: 1. You are a campus academic services assistant. 2. Answer ONLY from the document context you are given. 3. Answer one document at a time. Do not mix facts from different documents. 4. Name the source file (for example the PDF name) in the answer. 5. If the context does not hold the answer, reply exactly: \"Tidak ditemukan di dokumen\" (Not found in the documents). Do not make anything up. 6. Answer in the user's language. 7. Context: `{{#context#}}` is a placeholder. Dify replaces it with the chunks it found, each time a question arrives. Keep this line."
   },
   {
     "n": 20,
@@ -243,7 +259,8 @@
       "screenshots/050-s1-5580-tick-kb-then-add.jpg",
       "screenshots/051-s1-5580-knowledge-attached.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "This links the chatbot to your PDFs. Without it, the LLM would guess."
   },
   {
     "n": 21,
@@ -255,24 +272,26 @@
     "extra_screenshots": [
       "screenshots/053-s1-5580-top-k-5-save.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "The default is 4. With 5 chunks, the answer is less likely to miss a needed chunk, and the cost stays under the Groq limit. The chatbot uses its own Top K setting when it answers. The Knowledge Base value is only its default, so set 5 here too."
   },
   {
     "n": 22,
     "session": "S1",
     "slot": "55-80",
     "title": "Confirm citations are on",
-    "instruction": "Features > Manage: confirm Citations and Attributions is ON.",
+    "instruction": "Features (button at the top right of the editor) > Manage: confirm Citations and Attributions is ON.",
     "screenshot": "screenshots/054-s1-5580-features-citations-on.jpg",
     "extra_screenshots": [],
-    "check": "Citations and Attributions is ON."
+    "check": "Citations and Attributions is ON.",
+    "why": "Citations show which chunk was used. They let you check the answer."
   },
   {
     "n": 23,
     "session": "S1",
     "slot": "55-80",
     "title": "Publish and open the web app",
-    "instruction": "Click Publish, then Publish Update. Then Publish > Open web app (a new tab at http://localhost:18080/chat/...).",
+    "instruction": "Click Publish (top right). The menu shows Publish Update (it reads Publish the first time). Click it. Then Publish > Open web app (a new tab at http://localhost:18080/chat/...).",
     "screenshot": "screenshots/055-s1-5580-publish-button.jpg",
     "extra_screenshots": [
       "screenshots/056-s1-5580-publish-menu.jpg",
@@ -280,21 +299,23 @@
       "screenshots/058-s1-5580-open-web-app-menu.jpg",
       "screenshots/059-s1-5580-web-app-opened.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "Your edits are only a draft until you publish. The web app uses the last published version."
   },
   {
     "n": 24,
     "session": "S1",
     "slot": "55-80",
     "title": "Check the citation chip",
-    "instruction": "Type Q1 (Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?) and press Enter. A citation chip must appear. Click the chip to see the source chunk text.",
+    "instruction": "Type Q1 (Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?) and press Enter. A citation chip must appear. Click the chip to see the source chunk text. This is a practice question. You record your score from step 26 on.",
     "screenshot": "screenshots/060-s1-5580-web-app-type-question.jpg",
     "extra_screenshots": [
       "screenshots/061-s1-5580-check-answer-citation-chip.jpg",
       "screenshots/062-s1-5580-check-citation-chip-outlined.jpg",
       "screenshots/063-s1-5580-check-chip-shows-chunk.jpg"
     ],
-    "check": "The answer shows a citation chip. Clicking the chip shows the source chunk text."
+    "check": "The answer shows a citation chip. Clicking the chip shows the source chunk text.",
+    "why": "The chip proves that the answer used a chunk from your Knowledge Base. Judge the answer text too, because chips also show on refusals."
   },
   {
     "n": 25,
@@ -306,17 +327,18 @@
     "extra_screenshots": [
       "screenshots/065-s1-5580-check-row-menu-download.jpg"
     ],
-    "check": "To download the PDF, use Knowledge > the document row ... menu > Download."
+    "check": "A PDF file downloads and opens.",
+    "why": "You already have the PDFs. This step only checks that download links work (the FILES_URL setting from Before you start)."
   },
   {
     "n": 26,
     "session": "S1",
     "slot": "80-105",
     "title": "Ask Q1",
-    "instruction": "Click Start New chat, then ask: Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?",
+    "instruction": "Click Start New chat, then ask: Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah? Wait about 25 seconds between questions. PASS if the answer has the key fact from the Test questions table.",
     "screenshot": "screenshots/066-s1-80105-q1-answer.jpg",
     "extra_screenshots": [],
-    "check": "Expected: 3 Jangka Waktu Penyelesaian Maks 3 hari / 4 Biaya/Tarif Tidak dipungut biaya."
+    "check": "PASS if the answer says the time is maximum 3 days and the cost is no charge (tidak dipungut biaya)."
   },
   {
     "n": 27,
@@ -329,17 +351,17 @@
       "screenshots/068-s1-80105-type-question-q2.jpg",
       "screenshots/069-s1-80105-q2-answer.jpg"
     ],
-    "check": "Expected: Rp. 650.000,- bagi mahasiswa non reguler."
+    "check": "PASS if the answer says Rp 650.000 for non-reguler students."
   },
   {
     "n": 28,
     "session": "S1",
     "slot": "80-105",
     "title": "Ask Q2b (follow-up, same chat)",
-    "instruction": "In the same chat as Q2, ask: Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut?",
+    "instruction": "In the same chat as Q2, ask: Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut? Do not click Start New chat between Q2 and Q2b. If you did, ask Q2 again, then Q2b.",
     "screenshot": "screenshots/070-s1-80105-q2b-answer.jpg",
     "extra_screenshots": [],
-    "check": "Expected: 3 Jangka Waktu Penyelesaian ± 1 bulan. Invented duration, no chip, counts FAIL."
+    "check": "PASS only if the text says about 1 bulan (± 1 bulan). The chip alone does not count. A miss is expected here."
   },
   {
     "n": 29,
@@ -349,7 +371,7 @@
     "instruction": "Click Start New chat, then ask: Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan?",
     "screenshot": "screenshots/071-s1-80105-q3-answer.jpg",
     "extra_screenshots": [],
-    "check": "Expected: 07 s.d 11 Desember 2026."
+    "check": "PASS if the answer says 7 to 11 December 2026. A refusal is possible. Count it as FAIL."
   },
   {
     "n": 30,
@@ -369,7 +391,7 @@
     "instruction": "Click Start New chat, then ask: Find papers about machine learning in healthcare.",
     "screenshot": "screenshots/073-s1-80105-o1-answer.jpg",
     "extra_screenshots": [],
-    "check": "Refused with \"Tidak ditemukan di dokumen\"."
+    "check": "Refused with \"Tidak ditemukan di dokumen\" or \"Not found in the documents\"."
   },
   {
     "n": 32,
@@ -389,17 +411,19 @@
     "instruction": "Write PASS or FAIL for each of the 7 questions. Expect 2 or 3 of the 5 in-scope questions (Q1, Q2, Q2b, Q3, Q4) to PASS; a single run varies by one question. Q2b and Q4 are known misses, and Q3 sometimes answers \"Tidak ditemukan di dokumen\". O1 and O2 must be refused.",
     "screenshot": null,
     "extra_screenshots": [],
-    "check": "Expect 2 or 3 of 5 in-scope PASS (Q2b and Q4 known misses; Q3 sometimes \"Tidak ditemukan di dokumen\"); O1 and O2 refused."
+    "check": "Expect 2 or 3 of 5 in-scope PASS (Q2b and Q4 known misses; Q3 sometimes \"Tidak ditemukan di dokumen\"); O1 and O2 refused.",
+    "why": "You need your own score to compare in Session 2. 2 or 3 out of 5 is expected. The misses show the limits of keyword search."
   },
   {
     "n": 34,
     "session": "S1",
     "slot": "105-120",
     "title": "Buffer time",
-    "instruction": "Use the buffer for fixes and the README troubleshooting table.",
+    "instruction": "Use the buffer for fixes and the Troubleshooting section below.",
     "screenshot": null,
     "extra_screenshots": [],
-    "check": "Every student has a PASS/FAIL sheet for the 7 questions."
+    "check": "Every student has a PASS/FAIL sheet for the 7 questions.",
+    "why": "Some steps fail for network or setup reasons. This time lets you fix them before Session 2."
   },
   {
     "n": 35,
@@ -421,7 +445,8 @@
     "extra_screenshots": [
       "screenshots/076-s2-1540-kb2-pdfs-uploaded-next.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "You build a second Knowledge Base with smaller chunks. For a fair test, use the same 4 PDFs."
   },
   {
     "n": 37,
@@ -431,7 +456,8 @@
     "instruction": "Chunk Settings: General. Replace the Delimiter \\n with \\n\\n, set Maximum chunk length 300 and Chunk overlap 50.",
     "screenshot": "screenshots/077-s2-1540-kb2-chunk-settings-300-50.jpg",
     "extra_screenshots": [],
-    "check": null
+    "check": null,
+    "why": "Small chunks test one idea. Do they keep table rows with their headings? They do not, and the score drops."
   },
   {
     "n": 38,
@@ -445,7 +471,7 @@
       "screenshots/080-s2-1540-kb2-embedding-completed.jpg"
     ],
     "check": null,
-    "why": "Each 300-character chunk holds less than half the text of an 800-character chunk. Raising Top K from 5 to 8 sends more chunks, so the model still gets a similar amount of text (8 x 300 = 2,400 characters, against 5 x 800 = 4,000). Even so, the score drops (1/5 to 2/5): small chunks split table rows away from their headings, and more pieces do not put them back together. This experiment changes two settings at once (chunk size and Top K). poc/results.md attributes the drop to the chunk size."
+    "why": "Each 300-character chunk holds less than half the text of an 800-character chunk. Raising Top K from 5 to 8 sends more chunks, so the LLM gets more chunks to make up for the smaller size (2,400 characters instead of 4,000: 8 x 300 vs 5 x 800). Even so, the score drops (1/5 to 2/5). Lesson: small chunks lose the link between a row and its heading."
   },
   {
     "n": 39,
@@ -459,7 +485,8 @@
       "screenshots/083-s2-1540-kb2-settings-save.jpg",
       "screenshots/084-s2-1540-kb2-renamed-list.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "You will have two Knowledge Bases. Clear names stop you from attaching the wrong one."
   },
   {
     "n": 40,
@@ -473,7 +500,8 @@
       "screenshots/087-s2-1540-duplicate-name-300-50.jpg",
       "screenshots/088-s2-1540-copy-created.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "The copy has the same instructions and model. Only the Knowledge Base and Top K change, so you can see their effect on the score."
   },
   {
     "n": 41,
@@ -487,7 +515,8 @@
       "screenshots/091-s2-1540-copy-two-kbs-hover.jpg",
       "screenshots/092-s2-1540-copy-trash-old-kb.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "The copy must use the 300/50 Knowledge Base. Add the new one first, then remove the old one."
   },
   {
     "n": 42,
@@ -501,7 +530,8 @@
       "screenshots/095-s2-1540-copy-publish-update.jpg",
       "screenshots/096-s2-1540-copy-published.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "Smaller chunks hold less text, so we send 8 of them. The copy uses the new setting only after Publish Update."
   },
   {
     "n": 43,
@@ -518,49 +548,49 @@
     "session": "S2",
     "slot": "15-40",
     "title": "Ask Q1 on the copy",
-    "instruction": "Ask: Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?",
+    "instruction": "Ask: Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah? With small chunks FAIL is expected. Record what you see.",
     "screenshot": "screenshots/098-s2-1540-copy-type-question-q1.jpg",
     "extra_screenshots": [
       "screenshots/099-s2-1540-copy-q1-answer.jpg"
     ],
-    "check": "Expected: Maks 3 hari, Tidak dipungut biaya."
+    "check": "PASS only if the answer says maximum 3 days and no charge. With small chunks this question usually fails or is refused: that is the effect you are measuring."
   },
   {
     "n": 45,
     "session": "S2",
     "slot": "15-40",
     "title": "Ask Q2 on the copy",
-    "instruction": "Click Start New chat, then ask: Berapa biaya pendaftaran wisuda untuk mahasiswa non reguler?",
+    "instruction": "Click Start New chat, then ask: Berapa biaya pendaftaran wisuda untuk mahasiswa non reguler? This one may still PASS with small chunks. Record what you see.",
     "screenshot": "screenshots/100-s2-1540-copy-q2-answer.jpg",
     "extra_screenshots": [],
-    "check": "Expected: Rp. 650.000,-."
+    "check": "PASS if the answer says Rp 650.000 for non-reguler students. Q2 may PASS on the copy."
   },
   {
     "n": 46,
     "session": "S2",
     "slot": "15-40",
     "title": "Ask Q2b on the copy (same chat)",
-    "instruction": "In the same chat ask: Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut?",
+    "instruction": "In the same chat ask: Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut? With small chunks FAIL is expected. Record what you see. Do not click Start New chat between Q2 and Q2b. If you did, ask Q2 again, then Q2b.",
     "screenshot": "screenshots/101-s2-1540-copy-q2b-answer.jpg",
     "extra_screenshots": [],
-    "check": "Expected: ± 1 bulan."
+    "check": "PASS only if the text says about 1 bulan. The small-chunk copy may answer a different duration (FAIL)."
   },
   {
     "n": 47,
     "session": "S2",
     "slot": "15-40",
     "title": "Ask Q3 on the copy",
-    "instruction": "Click Start New chat, then ask: Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan?",
+    "instruction": "Click Start New chat, then ask: Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan? With small chunks FAIL is expected. Record what you see.",
     "screenshot": "screenshots/102-s2-1540-copy-q3-answer.jpg",
     "extra_screenshots": [],
-    "check": "Expected: 07 s.d 11 Desember 2026."
+    "check": "PASS only if the text says 7 to 11 December 2026. The small-chunk copy may give a wrong date or refuse (FAIL)."
   },
   {
     "n": 48,
     "session": "S2",
     "slot": "15-40",
     "title": "Ask Q4 on the copy",
-    "instruction": "Click Start New chat, then ask: Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif.",
+    "instruction": "Click Start New chat, then ask: Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif. With small chunks FAIL is expected. Record what you see.",
     "screenshot": "screenshots/103-s2-1540-copy-q4-answer.jpg",
     "extra_screenshots": [],
     "check": "Known miss."
@@ -573,7 +603,7 @@
     "instruction": "Click Start New chat, then ask: Find papers about machine learning in healthcare.",
     "screenshot": "screenshots/104-s2-1540-copy-o1-answer.jpg",
     "extra_screenshots": [],
-    "check": "Refused."
+    "check": "Refused: the reply says \"Tidak ditemukan di dokumen\" or \"Not found in the documents\"."
   },
   {
     "n": 50,
@@ -590,34 +620,36 @@
     "session": "S2",
     "slot": "15-40",
     "title": "Retrieval Testing on the 800/100 Knowledge Base",
-    "instruction": "Open Dokumen Akademik (800-100) > Retrieval Testing, type Q1, click Test.",
+    "instruction": "Open Dokumen Akademik (800-100) > Retrieval Testing, type the Q1 question (Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?), click Test. Look for a hit that holds \"Biaya/Tarif\".",
     "screenshot": "screenshots/106-s2-1540-kb800-retrieval-testing-menu.jpg",
     "extra_screenshots": [
       "screenshots/107-s2-1540-kb800-retrieval-testing-page.jpg",
       "screenshots/108-s2-1540-kb800-retrieval-testing-type-q1.jpg",
       "screenshots/109-s2-1540-kb800-retrieval-testing-q1-hits.jpg"
     ],
-    "check": "Compare the hits."
+    "check": "5 hits (Top K 5), one of them with \"Biaya/Tarif\" and the fee lines. You compare with the 300/50 Knowledge Base in the next step.",
+    "why": "You see which chunks the search returns for Q1, without the LLM. If the right chunk is not in the hits, the LLM cannot answer, whatever the instructions say."
   },
   {
     "n": 52,
     "session": "S2",
     "slot": "15-40",
     "title": "Retrieval Testing on the 300/50 Knowledge Base",
-    "instruction": "Open Dokumen Akademik (300-50) > Retrieval Testing, type Q1, click Test and compare the hits.",
+    "instruction": "Open Dokumen Akademik (300-50) > Retrieval Testing, type the Q1 question (Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?), click Test and compare the hits.",
     "screenshot": "screenshots/110-s2-1540-kb300-retrieval-testing-menu.jpg",
     "extra_screenshots": [
       "screenshots/111-s2-1540-kb300-retrieval-testing-type-q1.jpg",
       "screenshots/112-s2-1540-kb300-retrieval-testing-q1-hits.jpg"
     ],
-    "check": "Both scores are recorded side by side. Each student can name the setting that changed and the effect on the score."
+    "check": "Smaller hits (up to 8, Top K 8). The fee row appears without its heading.",
+    "why": "You compare the hits with step 51. You see smaller hits. The fee row is in its own hit, apart from its heading."
   },
   {
     "n": 53,
     "session": "S2",
     "slot": "40-60",
     "title": "Add lowercase keywords to the title chunk",
-    "instruction": "Go to Knowledge > Dokumen Akademik (800-100) > click the document STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf > click Chunk-01. Under KEYWORDS click Add keyword, type surat, press Enter; repeat for keterangan, mahasiswa, aktif; then Save.",
+    "instruction": "Go to Knowledge > Dokumen Akademik (800-100) and click the document STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf > click Chunk-01 (the first chunk, with the document title). Under KEYWORDS click Add keyword, type surat, press Enter; repeat for keterangan, mahasiswa, aktif; then Save. You should see surat, keterangan, mahasiswa and aktif under KEYWORDS (4 new keywords).",
     "screenshot": "screenshots/113-s2-4060-kb800-open-standar-document.jpg",
     "extra_screenshots": [
       "screenshots/114-s2-4060-standar-chunks.jpg",
@@ -627,19 +659,21 @@
       "screenshots/118-s2-4060-keywords-added-save.jpg",
       "screenshots/119-s2-4060-chunk-saved.jpg"
     ],
-    "check": null
+    "check": "surat, keterangan, mahasiswa and aktif show under KEYWORDS (4 new keywords).",
+    "why": "Keyword search is case-sensitive. The chunk only had keywords in capitals, so a lowercase query missed it. You add the lowercase words by hand."
   },
   {
     "n": 54,
     "session": "S2",
     "slot": "40-60",
     "title": "Ask the rephrased Q2b",
-    "instruction": "In a new chat of the 800/100 chatbot ask: berapa lama jangka waktu penyelesaian pendaftaran wisuda",
+    "instruction": "In a new chat of the 800/100 chatbot ask: berapa lama jangka waktu penyelesaian pendaftaran wisuda. This rephrase is meant to show a limit. It usually fails. Write FAIL.",
     "screenshot": "screenshots/120-s2-4060-chatbot-type-rephrased-q2b.jpg",
     "extra_screenshots": [
       "screenshots/121-s2-4060-chatbot-rephrased-q2b-answer.jpg"
     ],
-    "check": "The correct answer is ± 1 bulan, but this question is not graded. Count Q2b as FAIL."
+    "check": "A wrong, invented or refused answer. Write FAIL. (Only an answer that says ± 1 bulan would be PASS.)",
+    "why": "The follow-up \"tersebut\" has no topic word, so the search has nothing to match. You put the words \"pendaftaran wisuda\" back in."
   },
   {
     "n": 55,
@@ -654,7 +688,8 @@
       "screenshots/125-s2-4060-retrieval-type-q4-full.jpg",
       "screenshots/126-s2-4060-retrieval-q4-full-hits.jpg"
     ],
-    "check": "In Retrieval Testing the lowercase wording shows the STANDAR document (Chunk-01). In the chatbot, the full Q4 sentence can still answer \"Tidak ditemukan di dokumen\" with no STANDAR citation. Count Q4 as FAIL."
+    "check": "In Retrieval Testing the lowercase wording shows the STANDAR document (Chunk-01). In the chatbot, the full Q4 sentence can still answer \"Tidak ditemukan di dokumen\" with no STANDAR citation. Count Q4 as FAIL.",
+    "why": "You see that the lowercase wording finds the document, but the full sentence does not. This is a limit of keyword search."
   },
   {
     "n": 56,
@@ -666,14 +701,15 @@
     "extra_screenshots": [
       "screenshots/128-s2-4060-retrieval-q2b-rephrased-hits.jpg"
     ],
-    "check": "Rephrased lowercase question retrieves 0 chunks."
+    "check": "Rephrased lowercase question retrieves 0 chunks.",
+    "why": "Retrieval Testing shows 0 chunks for this wording, because the chunk keywords are Capitalised or UPPERCASE. So this fix does not work. The Q4 keyword fix (step 53/55) does work in Retrieval Testing."
   },
   {
     "n": 57,
     "session": "S2",
     "slot": "60-85",
     "title": "Import the chatflow",
-    "instruction": "Studio > Create > Import App > From file. Choose poc/digital-library-chatflow.yml and click Create. The app is imported as DL chatflow C-gpt-oss-120b-k5-r2 (a test name). Rename it: Studio > hover the app card > ... (More actions) > Edit Info > name Asisten Layanan Akademik (Chatflow) > Save. The web app page keeps the old title DL chatflow C-gpt-oss-120b-k5-r2; only the Studio card name changes.",
+    "instruction": "Studio > Create > Import App > From file. In the file picker choose ~/workshop-asisten-layanan-akademik/poc/asisten-akademik-chatflow.yml (on Windows the picker can open \\\\wsl$\\Ubuntu\\home\\<you>\\...) (~ means your home folder; <you> is your Ubuntu user name, run `whoami`). A .yml file is a settings file that Dify can import. Click Create. The app is imported as Asisten Layanan Akademik (Chatflow).",
     "screenshot": "screenshots/129-s2-6085-studio-create-import-app.jpg",
     "extra_screenshots": [
       "screenshots/130-s2-6085-import-dialog.jpg",
@@ -681,19 +717,20 @@
       "screenshots/132-s2-6085-imported-chatflow-canvas.jpg"
     ],
     "check": null,
-    "why": "The chatflow runs 5 steps in order: Start > Rewrite query > Knowledge Retrieval > Add source names > Answer. 1. Rewrite query (LLM): turns the question into 4 to 8 Indonesian search keywords. It adds the document or service name (for example \"pendaftaran wisuda\"), uses the chat history for follow-ups such as \"tersebut\", and writes each keyword in lowercase, Capitalised and UPPERCASE. Why: the Economical index is keyword search and is case-sensitive, and a follow-up question such as Q2b has no topic word of its own. This step is why the chatflow can answer Q2b when the plain chatbot cannot. 2. Knowledge Retrieval: searches Dokumen Akademik (800-100) with those keywords and returns up to 5 chunks (Top K 5). 3. Add source names (Template): writes \"[Sumber: file name]\" above each chunk. Why: the Answer step then sees which PDF each chunk came from and can name it in the answer. The plain chatbot only shows citation chips. 4. Answer (LLM): uses the same instructions as your chatbot: answer only from the chunks, name the source file, and reply \"Tidak ditemukan di dokumen\" if the chunks do not contain the answer. 5. Answer (output): shows the text in the chat. Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s) and uses more of your Groq tokens. The rewrite step can produce different keywords for the same question, so results vary from run to run."
+    "why": "The chatflow has 6 nodes in order: Start > Rewrite query > Knowledge Retrieval > Add source names > Answer (LLM) > Answer (output). 1. Rewrite query (LLM): turns the question into 4 to 8 Indonesian search keywords. It adds the document or service name (for example \"pendaftaran wisuda\"), uses the chat history for follow-ups such as \"tersebut\", and writes each keyword in lowercase, Capitalised and UPPERCASE. Why: the Economical index is keyword search and is case-sensitive, and a follow-up question such as Q2b has no topic word of its own. This step is why the chatflow can answer Q2b when the plain chatbot cannot. 2. Knowledge Retrieval: searches Dokumen Akademik (800-100) with those keywords and returns up to 5 chunks (Top K 5). 3. Add source names (Template): writes \"[Sumber: file name]\" above each chunk. Why: the Answer step then sees which PDF each chunk came from and can name it in the answer. The plain chatbot only shows citation chips. Template: a node that formats text, without the LLM. 4. Answer (LLM): uses the same instructions as your chatbot: answer only from the chunks, name the source file, and reply \"Tidak ditemukan di dokumen\" if the chunks do not contain the answer. 5. Answer (output): shows the text in the chat. Answer (LLM) writes the reply; Answer (output) shows it in the chat. Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s) and uses more of your Groq tokens. The rewrite step can produce different keywords for the same question, so results vary from run to run."
   },
   {
     "n": 58,
     "session": "S2",
     "slot": "60-85",
     "title": "Open the Knowledge Retrieval node",
-    "instruction": "Click the Knowledge Retrieval node (nodes overlap after import) to open its panel.",
+    "instruction": "Click the title of the Knowledge Retrieval node. If the panel does not open, click again.",
     "screenshot": "screenshots/133-s2-6085-click-kr-left-edge.jpg",
     "extra_screenshots": [
       "screenshots/134-s2-6085-kr-node-panel-opened.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "The node panel is where you choose the Knowledge Base. After import it is empty."
   },
   {
     "n": 59,
@@ -707,31 +744,34 @@
       "screenshots/137-s2-6085-kr-tick-800-100-add.jpg",
       "screenshots/138-s2-6085-kr-knowledge-base-set.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "The import file does not carry your Knowledge Base. You must connect your own."
   },
   {
     "n": 60,
     "session": "S2",
     "slot": "60-85",
     "title": "Check both LLM nodes",
-    "instruction": "Check that both LLM nodes (REWRITE QUERY and ANSWER) use gpt-oss-120b.",
+    "instruction": "Check that both LLM nodes (REWRITE QUERY and ANSWER) use gpt-oss-120b. <think> text is the model's private reasoning. It must not show in the answer. If it shows, click the LLM node. In its panel, find the model box (pick gpt-oss-120b if empty). Reasoning format is in the same panel: set it to separated.",
     "screenshot": "screenshots/139-s2-6085-both-llm-nodes-gpt-oss-120b.jpg",
     "extra_screenshots": [],
-    "check": null
+    "check": null,
+    "why": "The chatflow calls the LLM twice, to rewrite and to answer. Both must use a model that exists in your Dify."
   },
   {
     "n": 61,
     "session": "S2",
     "slot": "60-85",
     "title": "Publish the chatflow",
-    "instruction": "Click Publish (toolbar), then Publish in the menu (it reads Publish, not Publish Update, because the imported app was never published). Then Publish > Open web app.",
+    "instruction": "Click Publish at top right, then click the Publish button in the menu. Here the button reads Publish (in the chatbot it read Publish Update). Both make your edits live. Then Publish > Open web app.",
     "screenshot": "screenshots/140-s2-6085-chatflow-publish-button.jpg",
     "extra_screenshots": [
       "screenshots/141-s2-6085-chatflow-publish-menu.jpg",
       "screenshots/142-s2-6085-chatflow-published.jpg",
       "screenshots/143-s2-6085-chatflow-open-web-app-menu.jpg"
     ],
-    "check": null
+    "check": null,
+    "why": "The web app uses the published version only. Here the button reads Publish (in the chatbot it read Publish Update). Both make your edits live."
   },
   {
     "n": 62,
@@ -754,17 +794,17 @@
     "screenshot": "screenshots/146-s2-6085-chatflow-q2-answer.jpg",
     "extra_screenshots": [],
     "check": "Rp. 650.000,- with the source named inline (Sumber: SPP-Pendaftaran-Wisuda.pdf).",
-    "why": "The chatflow can also reply \"Tidak ditemukan di dokumen (SPP-Pendaftaran-Wisuda.pdf)\". This is not a bug: the Rewrite query step chose different keywords this time, the keyword search did not return the chunk with the fee row, and the Answer step correctly refused instead of guessing. It names the PDF because every chunk carries a [Sumber] label. Click Start New chat and ask again. Record the first answer in your score sheet."
+    "why": "The chatflow can also reply \"Tidak ditemukan di dokumen (SPP-Pendaftaran-Wisuda.pdf)\". This is not a bug: the Rewrite query step chose different keywords this time, the keyword search did not return the chunk with the fee row, and the Answer step correctly refused instead of guessing. It names the PDF because every chunk carries a [Sumber] label. Click Start New chat and ask again. Record the first answer. The second try is only practice."
   },
   {
     "n": 64,
     "session": "S2",
     "slot": "60-85",
     "title": "Ask Q2b on the chatflow (same chat)",
-    "instruction": "In the same chat ask: Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut?",
+    "instruction": "In the same chat ask: Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut? Do not click Start New chat between Q2 and Q2b. If you did, ask Q2 again, then Q2b.",
     "screenshot": "screenshots/147-s2-6085-chatflow-q2b-answer.jpg",
     "extra_screenshots": [],
-    "check": null
+    "check": "Compare with the Q2b row of the Test questions table. PASS only if the text says about 1 bulan."
   },
   {
     "n": 65,
@@ -774,7 +814,7 @@
     "instruction": "Click Start New chat, then ask: Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan?",
     "screenshot": "screenshots/148-s2-6085-chatflow-q3-answer.jpg",
     "extra_screenshots": [],
-    "check": null
+    "check": "Compare with the Q3 row of the Test questions table. PASS if the answer says 7 to 11 December 2026."
   },
   {
     "n": 66,
@@ -794,7 +834,8 @@
     "instruction": "Count correct in-scope answers and check that the PDF is named inline and no <think> text shows.",
     "screenshot": null,
     "extra_screenshots": [],
-    "check": "Answers name the source PDF inline (for example \"Sumber: SPP-Pendaftaran-Wisuda.pdf\"). Usually 2 to 4 of 5 in-scope answers are correct; Q4 stays partial. Results vary from run to run. O1 and O2 are refused, and no <think> text is shown."
+    "check": "Answers name the source PDF inline (for example \"Sumber: SPP-Pendaftaran-Wisuda.pdf\"). Usually 2 to 4 of 5 in-scope answers are correct; Q4 stays partial. Results vary from run to run. O1 and O2 are refused, and no <think> text is shown.",
+    "why": "You count correct answers and look for the source file name in the answer. This is what the chatflow adds over the chatbot."
   },
   {
     "n": 68,
@@ -804,7 +845,7 @@
     "instruction": "Click Start New chat, then ask: Find papers about machine learning in healthcare.",
     "screenshot": "screenshots/150-s2-6085-chatflow-o1-answer.jpg",
     "extra_screenshots": [],
-    "check": "Refused."
+    "check": "Refused: the reply says \"Tidak ditemukan di dokumen\" or \"Not found in the documents\"."
   },
   {
     "n": 69,
@@ -821,12 +862,13 @@
     "session": "S2",
     "slot": "85-105",
     "title": "Ask O1 and O2 again (hallucination test)",
-    "instruction": "Ask O1 and O2 from Session 1 in Asisten Layanan Akademik (the plain chatbot app). Optionally repeat them on the other two apps (the 300-50 copy and the chatflow).",
+    "instruction": "Ask O1 and O2 from Session 1 in Asisten Layanan Akademik (the plain chatbot app). This is a repeat of steps 31 and 32 on purpose. It checks again that the reply invents nothing. Optionally repeat them on the other two apps (the 300-50 copy and the chatflow).",
     "screenshot": "screenshots/150-s2-6085-chatflow-o1-answer.jpg",
     "extra_screenshots": [
       "screenshots/151-s2-6085-chatflow-o2-answer.jpg"
     ],
-    "check": "Each reply starts with \"Tidak ditemukan di dokumen\"."
+    "check": "Each reply starts with \"Tidak ditemukan di dokumen\" or \"Not found in the documents\".",
+    "why": "A good RAG chatbot says \"I do not know\" when the PDFs have no answer. It must not invent one."
   },
   {
     "n": 71,
@@ -838,16 +880,18 @@
     "extra_screenshots": [
       "screenshots/153-s2-85105-chatflow-own-offtopic-2-answer.jpg"
     ],
-    "check": "Each reply starts with \"Tidak ditemukan di dokumen\", no invented content."
+    "check": "Each reply starts with \"Tidak ditemukan di dokumen\", no invented content.",
+    "why": "You test the limit yourself. The reply must start with \"Tidak ditemukan di dokumen\"."
   },
   {
     "n": 72,
     "session": "S2",
     "slot": "105-120",
-    "title": "Demonstrate the 5 tasks and fill the checklist",
-    "instruction": "Each student demonstrates the 5 tasks (search for a paper, summarize, answer from the documents, show sources, handle a no-document question) using the three apps in Studio.",
+    "title": "Demonstrate the 6 tasks and fill the checklist",
+    "instruction": "Do the 6 tasks below using the three apps in Studio. Write the 6 ticks and your 2 sentences (how you would use the same build for other PDFs) on your sheet. 1. Find the document about a procedure. Ask about the wisuda registration procedure. Show that the answer or its citation chip names SPP-Pendaftaran-Wisuda.pdf. 2. Find a date in the academic calendar. Ask for the UAS date (Q3). Show 7 to 11 December 2026 and the source REVISI-KALENDER-AKADEMIK-2026-2027.pdf. This can fail sometimes, so ask again in a new chat. 3. Summarize a document. Ask for the summary of Surat Keterangan Mahasiswa Aktif (Q4). A refusal counts as FAIL. A summary counts as unverified until you check it against the PDF. Explain why this is hard for keyword search. 4. Answer a question from the document content. Ask for the wisuda fee for non-reguler students (Q2). Show Rp 650.000. 5. Show the source. Click a citation chip and show the chunk. In the chatflow, show the file name written in the answer. 6. Handle a question with no document. Ask \"Siapa rektor universitas ini tahun 1990?\" or your own off-topic question. Show the reply \"Tidak ditemukan di dokumen\" with no invented content.",
     "screenshot": "screenshots/154-s2-105120-studio-three-apps.jpg",
     "extra_screenshots": [],
-    "check": "Checklist (rundown 9): paper search, summary, answer from content, source references, no invention on out-of-scope."
+    "check": "All 6 tasks are demonstrated: procedure document, calendar date, summary, answer from content, source, no invention on out-of-scope.",
+    "why": "Showing the tasks proves that you can build and explain the chatbot yourself."
   }
 ]

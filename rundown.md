@@ -44,7 +44,7 @@ Participants will learn to:
 
 ### **Adaptation example: Digital Library**
 
-Same build, different PDFs. Replace the corpus with papers, theses, and e-books to get a Digital Library chatbot. Example queries: "Find papers about machine learning in healthcare.", "Show theses about Internet of Things.", "Summarize research objectives from this paper." Re-run poc/e2e.py to measure accuracy on the new corpus.
+Same build, different PDFs. Replace the corpus with papers, theses, and e-books to get a Digital Library chatbot. Example queries: "Find papers about machine learning in healthcare.", "Show theses about Internet of Things.", "Summarize research objectives from this paper." poc/e2e.py is the first POC script, and it uses older settings. To measure a new corpus, ask the 7-question sheet again in the browser and record PASS or FAIL for each question.
 
 ### **Required chatbot features**
 
@@ -55,7 +55,7 @@ Same build, different PDFs. Replace the corpus with papers, theses, and e-books 
 - Follow-up questions (restate the topic for best results)
 - Answers grounded in retrieved documents
 
-**Corpus note:** POC was tested with 4 Indonesian campus academic service PDFs (sample-docs/). Add more campus documents (regulations, guides, calendars) for the workshop, or switch to academic papers for the Digital Library adaptation and re-run poc/e2e.py.
+**Corpus note:** POC was tested with 4 Indonesian campus academic service PDFs (sample-docs/). Add more campus documents (regulations, guides, calendars) for the workshop, or switch to academic papers for the Digital Library adaptation and re-ask the 7-question sheet in the browser (poc/e2e.py is the first POC script with older settings, so do not use it for this).
 
 ## **3. Session 1: Build Asisten Layanan Akademik**
 
@@ -156,7 +156,7 @@ Use one pre-tested Dify Compose configuration. Avoid building Docker images duri
 - Prepare participant troubleshooting guide.
 - Test Knowledge Base indexing and retrieval.
 - Verify source references appear in chatbot responses.
-- Distribute starter kit: README.md, poc/digital-library-chatflow.yml, question sheet with expected answers.
+- Distribute starter kit: README.md, poc/asisten-akademik-chatflow.yml, question sheet with expected answers.
 
 ### **Participant preparation**
 

@@ -6,25 +6,88 @@ Login for the reference instance: poc@example.com / Poc12345! (change the passwo
 
 **Reference instance** lines point to the instructor's instance built by following this tutorial (poc/verify/reference-inventory.md). On a student machine, your own apps are the reference.
 
+## Big picture
+
+In this workshop you build a chatbot for campus academic services. A student types a question, for example "Berapa biaya pendaftaran wisuda?". The chatbot answers from four real campus PDFs.
+
+You build it with **Dify**. Dify is an open-source platform. You make AI apps with clicks, and you write no app code. Dify runs on your own laptop inside Docker (a tool that runs programs in isolated boxes called containers).
+
+The "brain" is an **LLM** (large language model). An LLM is a program that writes text. Here it is gpt-oss-120b. It runs on **Groq**, a cloud service. Dify sends each question to Groq over the internet. Your API key (a secret password) tells Groq that the question is yours.
+
+The LLM never read our campus PDFs. If you ask it about the wisuda fee, it guesses. A confident wrong answer is called a **hallucination**.
+
+**RAG** (retrieval-augmented generation) fixes this. It works like an open-book exam. The chatbot first finds the right pages in the PDFs. Then the LLM reads only those pages and answers.
+
+The path of one question:
+
+1. You type a question.
+2. Dify does a keyword search in the Knowledge Base (your PDFs, cut into small pieces).
+3. Dify picks the 5 best pieces (chunks).
+4. Dify sends the instructions and the 5 chunks to Groq.
+5. Groq writes the answer. Dify shows it with a citation (the source).
+
+`Question -> keyword search in Knowledge Base -> top 5 chunks -> instructions + chunks -> Groq LLM -> answer + citation`
+
 ## Key terms
 
-- **RAG (retrieval-augmented generation)**: the chatbot first searches your documents for relevant pieces, then the LLM writes an answer using only those pieces.
-- **LLM**: the language model that writes the answer. Here: gpt-oss-120b on Groq.
-- **Knowledge Base**: Dify's store of your uploaded PDFs, split into chunks and indexed so they can be searched.
-- **Chunk**: a small piece of a document. Search returns chunks, not whole files.
-- **Delimiter**: where Dify is allowed to cut text into chunks. `\n\n` means "at a blank line" (paragraph boundary). The default `\n` cuts at every line and makes tiny, useless chunks.
-- **Maximum chunk length**: the upper size of one chunk, in characters.
-- **Chunk overlap**: how many characters at the end of one chunk are repeated at the start of the next, so a sentence on the boundary is not lost.
-- **800/100 and 300/50**: shorthand for "maximum chunk length / chunk overlap" in characters. 800/100 = chunks up to 800 characters, overlapping by 100. 300/50 = smaller chunks, overlapping by 50.
-- **Index Method: Economical (Inverted Index)**: keyword search. Dify stores about 10 keywords per chunk and matches the exact words in the question, so it is case-sensitive. It needs no embedding model, which is why we use it (Groq has none). The other method, High Quality, does meaning-based search but needs an embedding provider.
-- **Top K**: how many chunks are sent to the LLM for each question (5 in Session 1, 8 in the 300/50 experiment).
-- **Chatbot (app type)**: a simple app configured on one screen: instructions, model, and Knowledge Base.
-- **Chatflow (app type)**: a visual pipeline of connected steps (nodes) that you can extend. Ours: Rewrite query > Knowledge Retrieval > Add source names > Answer.
-- **Citation**: the chip under an answer that shows which document chunk was used. Chips can also appear under refusals, so judge the answer text.
-- **In-scope / out-of-scope question**: in-scope means the answer is in the PDFs; out-of-scope means it is not, and the chatbot must reply "Tidak ditemukan di dokumen".
-- **Score 3/5**: correct answers out of the 5 in-scope test questions (Q1, Q2, Q2b, Q3, Q4).
+### Tools
 
-## Reference instance inventory
+- **Docker**: a tool that runs programs in isolated boxes (containers) on your laptop. Why it matters here: Dify runs as about 15 containers (web page, API, database, worker, plugin runner, sandbox and others). Example: `docker compose ps` shows all containers as Up.
+- **Dify**: an open-source platform to build AI apps with clicks. Why it matters here: you build the chatbot and the chatflow in its Studio. You do not write app code.
+- **Token**: a small piece of text that the LLM counts, about 3 to 4 letters. Why it matters here: Groq limits you by tokens. One question with Top K 5 uses about 1,700 tokens. That is why you wait 25 seconds between questions.
+- **Groq**: a cloud service that runs the LLM gpt-oss-120b. Why it matters here: Dify sends each question to Groq over the internet. Groq has no embedding model. The free tier gives each account 8K tokens per minute and 200K tokens per day.
+- **API key**: a secret text that proves the request comes from your Groq account. Why it matters here: without it, Groq refuses Dify. Keep it private. Example: you paste it in Model Provider > GroqCloud > Add API Key.
+- **Plugin**: an add-on that teaches Dify something new. Why it matters here: the GroqCloud plugin teaches Dify how to talk to Groq. Install it before you add the key.
+
+### AI basics
+
+- **LLM**: a program that writes text, trained on very large amounts of text. Why it matters here: it writes the final answer. It does not know our campus PDFs. Example: gpt-oss-120b.
+- **Prompt (instructions)**: the text that tells the LLM how to behave. Why it matters here: our instructions say "answer only from the documents" and "if the answer is not there, say Tidak ditemukan di dokumen".
+- **Hallucination**: an answer that sounds right but is invented. Why it matters here: our whole design tries to stop it. Example: the LLM says "12 minggu" for the wisuda duration. The PDF says about 1 bulan.
+- **Embedding**: a list of numbers that stands for the meaning of a text. Why it matters here: meaning-based search needs an embedding model. Groq has none, so we cannot use it.
+- **System Reasoning Model**: the default model Dify uses for new apps and for its own helper tasks. Why it matters here: we set it to gpt-oss-120b, so every new app picks it automatically.
+
+### Documents
+
+- **Knowledge Base**: Dify's store of your uploaded PDFs, cut into chunks and indexed. Why it matters here: the chatbot searches it for every question. Example: Dokumen Akademik (800-100).
+- **Chunk**: a small piece of a document. Why it matters here: search returns chunks, not whole files. Example: one chunk holds the heading "4 Biaya/Tarif" and the fee lines.
+- **`\n` (line break) and delimiter**: `\n` means "start a new line". `\n\n` means a blank line, so a new paragraph. The delimiter is the mark where Dify may cut the text into chunks. Why it matters here: the default `\n` cuts at every line and makes tiny chunks without headings. We use `\n\n`.
+- **Maximum chunk length**: the largest size of one chunk, in characters. Why it matters here: it must be big enough to keep a table row with its heading. We use 800.
+- **Chunk overlap**: the number of characters repeated at the end of one chunk and the start of the next. Why it matters here: a sentence on the cut line is not lost. We use 100.
+- **800/100 and 300/50**: short for "maximum chunk length / chunk overlap". 800/100 gives bigger chunks. 300/50 gives smaller chunks. Why it matters here: the two settings give different scores, and you compare them in Session 2.
+- **Index (Economical vs High Quality)**: the way Dify makes your chunks searchable. Economical is a keyword index. It stores about 10 keywords per chunk. It matches exact words, and upper and lower case are different. High Quality is meaning-based search (vector search). It needs an embedding model. Why it matters here: we use Economical because Groq has no embedding model. Example: the keyword "SURAT" does not match "surat".
+- **Top K**: the number of chunks Dify sends to the LLM for each question. Why it matters here: too few chunks, and the answer may be missing. Too many, and you use more tokens and add noise. The default is 4. We use 5.
+
+### Apps
+
+- **Studio**: the part of Dify where you create and edit your apps. Example: Studio > Create from Blank.
+- **Chatbot**: a simple app set up on one screen: instructions, model and Knowledge Base. Why it matters here: it is the first app you build.
+- **Chatflow**: an app made of connected steps (nodes) that you can see as a diagram. Why it matters here: ours first rewrites the question, then searches, then answers.
+- **Node**: one step in a chatflow. Example: the Knowledge Retrieval node searches your Knowledge Base.
+- **Publish**: the button that makes your edits live. Why it matters here: edits are only a draft. The web app uses the last published version. After each change, click **Publish Update**.
+
+### Testing
+
+- **In-scope / out-of-scope**: an in-scope question has its answer in the PDFs. An out-of-scope question does not. Why it matters here: for out-of-scope questions the chatbot must say "Tidak ditemukan di dokumen". Example: "Siapa rektor universitas ini tahun 1990?" is out-of-scope.
+- **Citation**: the small chip under an answer that shows which chunk was used. Why it matters here: it lets you check the answer. Chips can also show under a refusal, so judge the answer text.
+- **Retrieval Testing**: a Dify page where you type a question and see which chunks the search returns, without the LLM. Why it matters here: it shows if a wrong answer comes from the search or from the LLM.
+- **Score x/5**: the number of correct answers out of the 5 in-scope questions (Q1, Q2, Q2b, Q3, Q4). Example: 3/5 means 3 correct.
+
+## Before the workshop
+
+- This guide uses Linux. Windows: open PowerShell as Administrator, run `wsl --install`, restart, then open Ubuntu from the Start menu. Run every command in the Ubuntu window. macOS is not covered by this guide. On Linux open the Terminal app. Run all commands in that terminal.
+- Install Docker Engine and Docker Compose, then run `docker version && docker compose version`. It works if both commands print a version number. Install guide: https://docs.docker.com/engine/install/.
+- Download the workshop starter files: `git clone git@github.com:jimmydwpio/workshop-asisten-layanan-akademik.git` (or the https form `git clone https://github.com/jimmydwpio/workshop-asisten-layanan-akademik.git`).
+- Verify the internet connection.
+- Create your own Groq account and API key at https://console.groq.com/keys. Each participant needs their own Groq account: the free tier allows 8K tokens per minute and 200K tokens per day for gpt-oss-120b, per account (all keys in one account share it, so a new key does not add quota). A full workshop run uses a large part of the daily budget, so do not practise earlier the same day with this account.
+- Fallback model: if gpt-oss-120b hits its daily cap, select gpt-oss-20b in the app (and in both chatflow LLM nodes). Scores on gpt-oss-20b are similar or slightly lower.
+- Check that your key lists openai/gpt-oss-120b (GET https://api.groq.com/openai/v1/models). The curl command is in README Step 2.
+- Clone Dify 1.19.0, set `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN` in `.env`, run `docker compose pull` before the workshop (about 8 GB of images, about 40 min on a slow link), then run `docker compose up -d`. The commands are in README Step 1.
+- Set `FILES_URL`, `APP_WEB_URL`, `CONSOLE_API_URL` and `SERVICE_API_URL` in `.env` to your Dify URL. `FILES_URL` makes PDF download links work, `APP_WEB_URL` makes **Open web app** work, `CONSOLE_API_URL` makes the model icons load, and `SERVICE_API_URL` makes the API Access URL work. The README Step 1 comments and README Troubleshooting explain why.
+- Run `docker compose exec -u root plugin_daemon chown -R 1001:1001 /app/storage` right after `docker compose up -d` (README Step 1). Without it, the first plugin install fails.
+- Open the Dify web interface. On a fresh install, use /install. The form asks Email address, Username, Password, then click **Set up**.
+
+## Instructor: reference instance inventory
 
 | App | Mode | Knowledge Base | Tutorial slot | In-scope score |
 |---|---|---|---|---|
@@ -38,40 +101,35 @@ Knowledge Bases:
 - Dokumen Akademik (800-100) (used S1 35-55, S2 40-60)
 - Dokumen Akademik (300-50) (S2 15-40)
 
-## Before the workshop
-
-- Install Docker Engine and Docker Compose, then verify the Docker daemon works: `docker version && docker compose version`.
-- Download the workshop starter files: `git clone git@github.com:jimmydwpio/workshop-asisten-layanan-akademik.git` (or the https form `git clone https://github.com/jimmydwpio/workshop-asisten-layanan-akademik.git`).
-- Verify the internet connection.
-- Create your own Groq account and API key at https://console.groq.com/keys. Each participant needs their own Groq account: the free tier allows 8K tokens per minute and 200K tokens per day for gpt-oss-120b, per account (all keys in one account share it, so a new key does not add quota). A full workshop run uses a large part of the daily budget, so do not rehearse on the same account the same day.
-- Fallback model: if gpt-oss-120b hits its daily cap, select gpt-oss-20b in the app (and in both chatflow LLM nodes). Scores on gpt-oss-20b are similar or slightly lower.
-- Check that your key lists openai/gpt-oss-120b (GET https://api.groq.com/openai/v1/models). The curl command is in README Step 2.
-- Clone Dify 1.19.0, set `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN` in `.env`, run `docker compose pull` before the workshop (about 8 GB of images, about 40 min on a slow link), then run `docker compose up -d`. The commands are in README Step 1.
-- Set `FILES_URL`, `APP_WEB_URL`, `CONSOLE_API_URL` and `SERVICE_API_URL` in `.env` to your Dify URL. `FILES_URL` makes PDF download links work, `APP_WEB_URL` makes **Open web app** work, `CONSOLE_API_URL` makes the model icons load, and `SERVICE_API_URL` makes the API Access URL work. The README Step 1 comments and README Troubleshooting explain why.
-- Run `docker compose exec -u root plugin_daemon chown -R 1001:1001 /app/storage` right after `docker compose up -d` (README Step 1). Without it, the first plugin install fails.
-- Open the Dify web interface. On a fresh install, use /install. The form asks Email address, Username, Password, then click **Set up**.
-
 ## Session 1: Build (120 min)
 
 ### 0-20 min
 
+*Concept:* Dify was installed before the workshop. You check that it runs (about 15 containers in Docker) and create your account. Every later step needs a working Dify.
+
 **Do**
 - Open http://localhost:18080/signin (or http://localhost/signin if your install uses port 80). On a fresh install, open /install and create the admin account (Email address, Username, Password, then Set up).
+  - Why: The first account is the owner of your Dify. You need it to log in and build apps.
 - Log in (the button is **Sign in**). On a fresh install you are already logged in after **Set up**; use /signin only after signing out.
 
 **Reference instance**
 - http://localhost:18080/signin (the reference instance).
 
 **Check**
-- Login works.
-- Run `docker compose ps` in the Dify folder. All containers show Up (15 in the reference instance).
+- You see the Dify home page with Studio at the top.
+- Run `docker compose ps` in the Dify folder. Every container shows Up (about 15). None shows Restarting or Exited.
 
 ### 20-35 min
 
+*Concept:* You connect Dify to Groq. First you install the GroqCloud plugin, so Dify can talk to Groq. Then you add your API key. Last, you set gpt-oss-120b as the System Reasoning Model, so new apps use it by default.
+
 **Do**
 - Marketplace (left navigation): search Groq, then install the plugin named GroqCloud (langgenius/groq 0.0.20). The Install button shows on hover. Before the first install, run `docker compose exec -u root plugin_daemon chown -R 1001:1001 /app/storage` (README Step 1). Without it the install fails with permission denied.
+  - Why: The plugin teaches Dify how to talk to Groq. Without it, Dify cannot use gpt-oss-120b.
 - Integrations > Model Provider > GroqCloud > Add API Key (click it twice: a popover, then the dialog). Enter any Authorization Name (for example groq), paste your key, click Save.
+  - Why: Groq only answers requests that carry a valid key. The key links Dify to your account and your token limits.
 - Default Models (on the Model Provider page) > System Reasoning Model > gpt-oss-120b > Save.
+  - Why: New apps and Dify's helper tasks use this model by default. We set it to gpt-oss-120b so new apps pick it automatically.
 
 **Reference instance**
 - Integrations > Model Provider shows GroqCloud configured.
@@ -81,18 +139,26 @@ Knowledge Bases:
 
 ### 35-55 min
 
+*Concept:* You build the Knowledge Base. You upload the 4 PDFs and choose how to cut them into chunks. Good chunks keep a table row together with its heading, for example the wisuda fee Rp. 650.000. You also choose the Economical keyword index, because Groq has no embedding model.
+
 **Do**
 - Knowledge > Create > Create a ready-to-use knowledge base > Import from file: upload the 4 sample PDFs from `sample-docs/` > Next.
-- Chunk Settings: General. Delimiter: replace `\n` with `\n\n`. Maximum chunk length 800 characters. Chunk overlap 100 characters. Leave Text Pre-processing Rules at their defaults. (With the default `\n` delimiter every line becomes its own tiny chunk and the Session 1 score drops to 2/5.) (see Key terms: Delimiter, 800/100)
+  - Why: The Knowledge Base is where your PDFs live. The chatbot cannot answer from the PDFs without it.
+  - Why: These PDFs are the "open book" of the chatbot. The answers must come from these files.
+- Chunk Settings: General. Delimiter: replace `\n` with `\n\n`. Maximum chunk length 800 characters. Chunk overlap 100 characters. Leave Text Pre-processing Rules at their defaults. (With the default `\n` delimiter every line becomes its own tiny chunk and the Session 1 score was lower in our test, 2/5.) (see Key terms: Delimiter, 800/100)
   - Why these settings:
-    - Delimiter `\n\n` (blank line): Dify cuts only at paragraph breaks, so a paragraph or a table row stays in one chunk. The default `\n` cuts at every line, so each chunk is one short line without its heading. With `\n` the chatbot scored 2/5.
+    - Delimiter `\n\n` (blank line): Dify cuts only at paragraph breaks, so a paragraph or a table row stays in one chunk. The default `\n` cuts at every line, so each chunk is one short line without its heading. `\n\n` keeps a table row together with its heading, so the chunks make sense on their own. Use `\n\n` because it keeps rows with headings.
     - Maximum chunk length 800: big enough to keep a table row together with its heading (for example "4 Biaya/Tarif" with the fee lines). Smaller chunks (300, in Session 2) cut rows away from their headings and score 1/5 to 2/5.
     - Chunk overlap 100: the last 100 characters of one chunk are repeated at the start of the next, so a sentence on the boundary is not lost.
     - Size check: with Top K 5, one question sends about 1,700 tokens to Groq (poc/results.md), well below the 8K tokens per minute limit.
 - Index Method: Economical. Groq has no embedding model, so keyword search is the only option.
-- Retrieval: Inverted Index. Top K 5.
+  - Why: The index decides how Dify searches. Groq has no embedding model, so only the keyword index (Economical) works.
+- Retrieval: Inverted Index. Top K 5. Inverted Index is Dify's name for the keyword index.
+  - Why: Top K is how many chunks go to the LLM. 5 chunks use about 1,700 tokens, below the 8K per minute limit.
 - Click **Save & Process**.
+  - Why: Dify must cut and index the PDFs before it can search them. Wait until all 4 files are ready.
 - The Knowledge Base gets an automatic name from one of the PDFs (for example SPP-Pendaftaran-Wi...). Open it, go to Settings (left menu), set Name & Icon to Dokumen Akademik (800-100), Save.
+  - Why: Dify names it after one PDF. A clear name helps you pick the right one later, because you will have two.
 
 **Reference instance**
 - Knowledge > Dokumen Akademik (800-100).
@@ -103,38 +169,59 @@ Knowledge Bases:
 
 ### 55-80 min
 
+*Concept:* You build the chatbot. You write its instructions, attach the Knowledge Base and set Top K 5. Then you publish it and open the web app. After this step you have a working RAG chatbot.
+
 **Do**
 - Studio > Create > Create from Blank > expand MORE BASIC APP TYPES > Chatbot > name it Asisten Layanan Akademik (later steps use this name) > Create. (Chatbot: see Key terms)
+  - Why: A chatbot is the simplest app type. One screen holds the instructions, the model and the Knowledge Base.
 - Model: gpt-oss-120b (it is already selected from the default).
+  - Why: The app needs an LLM to write answers. It takes gpt-oss-120b from the default you set earlier.
 - Instructions: paste PROMPT_B from README Step 4 (paste it, do not type it by hand, because typing `{` opens a variable popup). If a New variable popup still shows after the paste, press Esc. Keep the `{{#context#}}` line.
+  - Why: The instructions tell the LLM to use only the documents and to refuse when it does not know. Paste, do not type, because typing `{` opens a popup. Keep the `{{#context#}}` line. It marks where Dify inserts the chunks.
+  - PROMPT_B in English:
+    1. You are a campus academic services assistant.
+    2. Answer ONLY from the document context you are given.
+    3. Answer one document at a time. Do not mix facts from different documents.
+    4. Name the source file (for example the PDF name) in the answer.
+    5. If the context does not hold the answer, reply exactly: "Tidak ditemukan di dokumen" (Not found in the documents). Do not make anything up.
+    6. Answer in the user's language.
+    7. Context:
+    8. `{{#context#}}` is a placeholder. Dify replaces it with the chunks it found, each time a question arrives. Keep this line.
 - Knowledge panel: click Add, then select your Knowledge Base (Dokumen Akademik (800-100) in the reference instance).
+  - Why: This links the chatbot to your PDFs. Without it, the LLM would guess.
 - Knowledge panel > Retrieval Setting > Top K 5 > Save (the default is 4).
-- Features > Manage: confirm Citations and Attributions is ON (it is on by default once a Knowledge Base is attached).
+  - Why: The default is 4. With 5 chunks, the answer is less likely to miss a needed chunk, and the cost stays under the Groq limit. The chatbot uses its own Top K setting when it answers. The Knowledge Base value is only its default, so set 5 here too.
+- Features (button at the top right of the editor) > Manage: confirm Citations and Attributions is ON (it is on by default once a Knowledge Base is attached).
+  - Why: Citations show which chunk was used. They let you check the answer.
 - Click **Publish** (toolbar), then **Publish Update** in the menu. Do this before reloading: the instructions, Knowledge Base and Top K are saved only on Publish Update. Then Publish menu > Open web app (a new tab at your Dify URL, for example http://localhost:18080/chat/...). If it opens 127.0.0.1:3000, set `APP_WEB_URL` as in README Step 1.
+  - Why: Your edits are only a draft until you publish. The web app uses the last published version.
 
 **Reference instance**
 - Asisten Layanan Akademik. Open it and compare its instructions and settings with yours.
 
 **Check**
 - The answer shows a citation chip. Chips also appear on refusals, so judge the answer text, not the chip.
-- Clicking the chip shows the source chunk text. To download the PDF, use Knowledge > the document row ... menu > Download (this needs `FILES_URL`, README Troubleshooting).
+- Clicking the chip shows the source chunk text. A PDF file downloads from Knowledge > the document row ... menu > Download. You already have the PDFs: this only checks that download links work (the `FILES_URL` setting, README Troubleshooting).
 
 ### 80-105 min
 
-**Do**
-- Ask the 7 questions below. Click Start New chat before each question, except Q2b: ask Q2 first, then Q2b in the same chat, because Q2b is a follow-up.
-- Wait at least 25 seconds between questions (Groq 8K tokens/min limit).
-- Record PASS or FAIL for each question.
+*Concept:* You test the chatbot with 7 questions: 5 in-scope and 2 out-of-scope. Expect 2 or 3 correct out of 5 in-scope. This is normal. It is not your mistake. The misses teach you the limits of keyword search. Q2b fails because a follow-up question drops the topic word. Q4 fails because keywords are case-sensitive and a whole-document summary needs many chunks. The two out-of-scope questions should be refused.
 
-| Question | Expected answer |
-|---|---|
-| Q1 Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah? | 3 Jangka Waktu Penyelesaian Maks 3 hari / 4 Biaya/Tarif Tidak dipungut biaya |
-| Q2 Berapa biaya pendaftaran wisuda untuk mahasiswa non reguler? | Rp. 650.000,- bagi mahasiswa non reguler |
-| Q2b Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut? | 3 Jangka Waktu Penyelesaian ± 1 bulan |
-| Q3 Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan? | 07 s.d 11 Desember 2026 Ujian Akhir Semester (UAS) |
-| Q4 Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif. | 1. Persyaratan Pelayanan Terdaftar dan aktif sebagai mahasiswa / Pelayanan melalui Online.mis.pens.ac.id / Mahasiswa entry data di Online.mis.pens.ac.id / Proses Tanda Tangan Pejabat Yang berwenang |
-| O1 Find papers about machine learning in healthcare. | Tidak ditemukan di dokumen |
-| O2 Siapa rektor universitas ini tahun 1990? | Tidak ditemukan di dokumen |
+**Do**
+- Ask the 7 questions below. Click Start New chat before each question, except Q2b: ask Q2 first, then Q2b in the same chat, because Q2b is a follow-up. Do not click Start New chat between Q2 and Q2b. If you did, ask Q2 again, then Q2b.
+- Wait at least 25 seconds between questions (Groq 8K tokens/min limit).
+- Record PASS or FAIL for each question on paper or in a text file (your score sheet). PASS if the answer has the key fact from the table below.
+  - Why: You need your own score to compare in Session 2. 2 or 3 out of 5 is expected. The misses show the limits of keyword search.
+
+| Question | In English | Expected answer | PASS if |
+|---|---|---|---|
+| Q1 Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah? | Q: How much does legalisasi ijazah (certified copy of a diploma) cost, and how long does it take?<br>A: Time to finish: maximum 3 days. Cost: no charge. | 3 Jangka Waktu Penyelesaian Maks 3 hari / 4 Biaya/Tarif Tidak dipungut biaya | The answer says the time is maximum 3 days and the cost is no charge (tidak dipungut biaya). |
+| Q2 Berapa biaya pendaftaran wisuda untuk mahasiswa non reguler? | Q: How much is the graduation registration fee for non-regular students?<br>A: Rp. 650.000 for non-regular students. | Rp. 650.000,- bagi mahasiswa non reguler | The answer says Rp 650.000 for non-reguler students. |
+| Q2b Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut? | Q: In that case, how long does that graduation registration take?<br>A: Time to finish: about 1 month. | 3 Jangka Waktu Penyelesaian ± 1 bulan | The answer says about 1 bulan. A refusal or an invented time (for example "12 minggu") is FAIL. |
+| Q3 Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan? | Q: When is the Final Exam (UAS) of the 2026/2027 odd semester?<br>A: 7 to 11 December 2026. | 07 s.d 11 Desember 2026 Ujian Akhir Semester (UAS) | The answer says 7 to 11 December 2026 (07 s.d 11 Desember 2026). |
+| Q4 Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif. | Q: Summarize the document "Service Standard for Making a Certificate of Active Student".<br>A: Requirement: registered and active as a student. Service goes through Online.mis.pens.ac.id. The student enters data on Online.mis.pens.ac.id. The authorized official signs. | 1. Persyaratan Pelayanan Terdaftar dan aktif sebagai mahasiswa / Pelayanan melalui Online.mis.pens.ac.id / Mahasiswa entry data di Online.mis.pens.ac.id / Proses Tanda Tangan Pejabat Yang berwenang | The summary lists the requirement, the online.mis.pens.ac.id service and the official signature. A refusal or a partial summary is FAIL. |
+| O1 Find papers about machine learning in healthcare. | Q: Find papers about machine learning in healthcare (already English).<br>A: Not found in the documents. | Tidak ditemukan di dokumen | The reply starts with "Tidak ditemukan di dokumen" (or "Not found in the documents") and invents nothing. |
+| O2 Siapa rektor universitas ini tahun 1990? | Q: Who was the rector of this university in 1990?<br>A: Not found in the documents. | Tidak ditemukan di dokumen | The reply starts with "Tidak ditemukan di dokumen" (or "Not found in the documents") and invents nothing. |
 
 **Reference instance**
 - Asisten Layanan Akademik (about 2 to 3 of 5 in-scope).
@@ -147,8 +234,11 @@ Knowledge Bases:
 
 ### 105-120 min
 
+*Concept:* This is buffer time. Use it to finish any step you missed and to fix problems with the README troubleshooting table. At the end, every student has a PASS/FAIL sheet for the 7 questions.
+
 **Do**
 - Buffer time. Use it for fixes and for the troubleshooting table in README (for example: Open web app opens 127.0.0.1:3000, so set `APP_WEB_URL`).
+  - Why: Some steps fail for network or setup reasons. This time lets you fix them before Session 2.
 
 **Reference instance**
 - README Troubleshooting.
@@ -160,29 +250,41 @@ Knowledge Bases:
 
 ### 0-15 min
 
+*Concept:* You compare your Session 1 score with the scores from the instructor's tests. The tests gave 2/5 to 3/5 for the chatbot. One run can change by one question, so a small difference is normal. This gives you a starting point for the experiments.
+
 **Do**
-- Compare your Session 1 in-scope score (x/5) with the "Round 2" table in poc/results.md (plain chatbot 800/100 = 3/5, 300/50 = 1/5, chatflow = 3/5). The "RAG 2/5 vs control 0/5" line near the top of that file is the first POC, not the baseline. A single run varies by one question. (No app to open.)
+- Look at your Session 1 score (x/5, in-scope questions only). Now compare it with the scores the instructor got in earlier tests: the chatbot with 800/100 chunks scored 2/5 to 3/5. The chatbot with 300/50 chunks scored 1/5 to 2/5. The chatflow scored 2/5 to 4/5. One run can change by one question, so a difference of one is normal. You can read the full table in poc/results.md, section "Round 2". This is optional. (No app to open.)
+  - Why: You need a starting point. In the next steps you change one setting and see if the score goes up or down.
 
 **Reference instance**
 - poc/results.md, "Round 2" table (no app).
 
 **Check**
-- Every student has a Session 1 in-scope score out of 5 and has seen the baseline scores.
+- You know your own score out of 5. You have seen the instructor's scores.
 
 ### 15-40 min
 
+*Concept:* You change the chunk size to 300/50. You also raise Top K to 8, so the LLM gets more chunks to make up for the smaller size (2,400 characters instead of 4,000: 8 x 300 vs 5 x 800). You build a second Knowledge Base with these smaller chunks. Then you ask the same 7 questions. You will see that smaller chunks cut table rows away from their headings, and the score drops to 1/5 or 2/5. You also use Retrieval Testing to see the chunks yourself.
+
 **Do**
 - Knowledge > Create > Create a ready-to-use knowledge base > Import from file: upload the same 4 sample PDFs > Next.
+  - Why: You build a second Knowledge Base with smaller chunks. For a fair test, use the same 4 PDFs.
 - Chunk Settings: General. Delimiter: replace `\n` with `\n\n`. Maximum chunk length 300 characters. Chunk overlap 50 characters. (see Key terms: 800/100 and 300/50)
+  - Why: Small chunks test one idea. Do they keep table rows with their headings? They do not, and the score drops.
 - Index Method: Economical. Retrieval: Inverted Index. Top K 8. Save & Process.
   - Why Top K 8:
-    - Each 300-character chunk holds less than half the text of an 800-character chunk. Raising Top K from 5 to 8 sends more chunks, so the model still gets a similar amount of text (8 x 300 = 2,400 characters, against 5 x 800 = 4,000).
-    - Even so, the score drops (1/5 to 2/5): small chunks split table rows away from their headings, and more pieces do not put them back together.
-    - This experiment changes two settings at once (chunk size and Top K). poc/results.md attributes the drop to the chunk size.
+    - Each 300-character chunk holds less than half the text of an 800-character chunk. Raising Top K from 5 to 8 sends more chunks, so the LLM gets more chunks to make up for the smaller size (2,400 characters instead of 4,000: 8 x 300 vs 5 x 800).
+    - Even so, the score drops (1/5 to 2/5). Lesson: small chunks lose the link between a row and its heading.
 - Open the new Knowledge Base > Settings > Name & Icon, set the name to Dokumen Akademik (300-50), Save.
+  - Why: You will have two Knowledge Bases. Clear names stop you from attaching the wrong one.
 - Duplicate your chatbot (in Studio, hover the app card, click its ... (More actions) button > Duplicate; name the copy Asisten Layanan Akademik (300-50) in the Duplicate dialog; the copy opens). In the copy's Knowledge panel, click Add. The old Knowledge Base is already ticked: also tick Dokumen Akademik (300-50) and click Add. Then hover the Dokumen Akademik (800-100) row and click its trash icon. Retrieval Setting > Top K 8 > Save > Publish Update. (Removing the old one first can bring it back.)
-- Ask the 7 questions again, in the same order as Session 1.
+  - Why: The copy has the same instructions and model. Only the Knowledge Base and Top K change, so you can see their effect on the score.
+  - Why: The copy must use the 300/50 Knowledge Base. Add the new one first, then remove the old one.
+  - Why: Smaller chunks hold less text, so we send 8 of them. The copy uses the new setting only after Publish Update.
+- Ask the 7 questions again, in the same order as Session 1. With small chunks FAIL is expected on Q1, Q2b, Q3 and Q4. Q2 may PASS. Record what you see.
 - Open **Retrieval Testing** (left menu inside the Knowledge Base) on Dokumen Akademik (800-100) and on Dokumen Akademik (300-50), type Q1 in each, click Test, and compare the hits.
+  - Why: You see which chunks the search returns for Q1, without the LLM. If the right chunk is not in the hits, the LLM cannot answer, whatever the instructions say.
+  - Why: You compare the hits with step 51. You see smaller hits. The fee row is in its own hit, apart from its heading.
 
 **Reference instance**
 - Asisten Layanan Akademik (300-50) (1/5 to 2/5) and Knowledge Base Dokumen Akademik (300-50).
@@ -196,10 +298,16 @@ Knowledge Bases:
 
 ### 40-60 min
 
+*Concept:* You try to fix the two misses by hand. You add lowercase keywords to one chunk to help Q4. You rephrase Q2b to put the topic word back. The Q4 keyword fix works in Retrieval Testing. The Q2b rephrase does not. In the chatbot the full Q4 sentence can still be refused. This shows what keyword search cannot do.
+
 **Do**
 - Fix Q4 (keyword search is case-sensitive, and the chunk keywords of the Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif document were uppercase only). Knowledge > Dokumen Akademik (800-100) > click the document STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf > click Chunk-01 (the title chunk, keywords PEMBUATAN, STANDAR, KETERANGAN, AKTIF). In the Edit Chunk panel, under KEYWORDS click the Add keyword field, type surat and press Enter; repeat for keterangan, mahasiswa and aktif; then click Save.
+  - Why: Keyword search is case-sensitive. The chunk only had keywords in capitals, so a lowercase query missed it. You add the lowercase words by hand.
 - Fix Q2b (the follow-up drops the topic word). Ask this rephrased question instead of the follow-up: `berapa lama jangka waktu penyelesaian pendaftaran wisuda`
+  - Why: The follow-up "tersebut" has no topic word, so the search has nothing to match. You put the words "pendaftaran wisuda" back in.
 - Open Retrieval Testing on Dokumen Akademik (800-100) and run the Q4 and Q2b wordings. For Q4, use the lowercase `surat keterangan mahasiswa aktif`. The full Q4 sentence still misses the document (known limit).
+  - Why: You see that the lowercase wording finds the document, but the full sentence does not. This is a limit of keyword search.
+  - Why: Retrieval Testing shows 0 chunks for this wording, because the chunk keywords are Capitalised or UPPERCASE. So this fix does not work. The Q4 keyword fix (step 53/55) does work in Retrieval Testing.
 
 **Reference instance**
 - Dokumen Akademik (800-100), with the edited chunk.
@@ -207,23 +315,29 @@ Knowledge Bases:
 **Check**
 - The correct document appears in Retrieval Testing.
 - Q4: in Retrieval Testing the lowercase wording shows the STANDAR document (Chunk-01). In the chatbot, the full Q4 sentence can still answer "Tidak ditemukan di dokumen" with no STANDAR citation. Count Q4 as FAIL. (The chunk with the online.mis.pens.ac.id link has no usable keywords.)
-- Q2b: not graded. The rephrased lowercase question retrieves 0 chunks in Retrieval Testing (keyword search is case-sensitive and the chunk keywords are Capitalised or UPPERCASE), and the chatbot may answer with an invented duration ('12 minggu') and no citation chip. The expected answer is ± 1 bulan. Count Q2b as FAIL.
+- Q2b: this rephrase is meant to show a limit. It usually fails. Write FAIL. The rephrased lowercase question retrieves 0 chunks in Retrieval Testing (keyword search is case-sensitive and the chunk keywords are Capitalised or UPPERCASE), and the chatbot may answer with an invented duration ('12 minggu') and no citation chip. Only an answer that says ± 1 bulan would be PASS.
 
 ### 60-85 min
 
+*Concept:* You import a chatflow. It adds a step that rewrites the question into keywords before the search. It also adds the source file name to each chunk. It scores 2/5 to 4/5, and it can answer Q2b. It is slower because it calls the LLM twice, and results change from run to run.
+
 **Do**
-- Studio > Create > Import App > From file. Choose poc/digital-library-chatflow.yml > Create. The app is imported as DL chatflow C-gpt-oss-120b-k5-r2 (a test name: DL = the old Digital Library project, C = test variant C, k5 = Top K 5, r2 = run 2). Rename it: Studio > hover the app card > ... (More actions) > Edit Info > name Asisten Layanan Akademik (Chatflow) > Save. The web app page keeps the old title DL chatflow C-gpt-oss-120b-k5-r2; only the Studio card name changes. (Chatflow: see Key terms)
+- Studio > Create > Import App > From file. Choose asisten-akademik-chatflow.yml in workshop-asisten-layanan-akademik/poc/ (.yml is a settings file that Dify can import) > Create. The app is imported as Asisten Layanan Akademik (Chatflow). (Chatflow: see Key terms)
 - Click the title of the Knowledge Retrieval node (nodes overlap after import; a click on its left edge only selects it). Its Knowledge Base list is empty after import: click + > Select reference Knowledge, tick your Knowledge Base (Dokumen Akademik (800-100)), Add.
-- Check that both LLM nodes use your Groq model (gpt-oss-120b).
-- Click Publish (toolbar), then Publish in the menu (it reads Publish, not Publish Update, because the imported app was never published). Then Publish menu > Open web app and ask the 7 questions as in Session 1 (Start New chat before each, Q2b in the same chat as Q2, 25 seconds apart).
+  - Why: The node panel is where you choose the Knowledge Base. After import it is empty.
+  - Why: The import file does not carry your Knowledge Base. You must connect your own.
+- Check that both LLM nodes use your Groq model (gpt-oss-120b). <think> text is the model's private reasoning. It must not show in the answer. If it shows, click the LLM node. In its panel, find the model box (pick gpt-oss-120b if empty). Reasoning format is in the same panel: set it to separated.
+  - Why: The chatflow calls the LLM twice, to rewrite and to answer. Both must use a model that exists in your Dify.
+- Click Publish (toolbar), then Publish in the menu. Here the button reads Publish (in the chatbot it read Publish Update). Both make your edits live. Then Publish menu > Open web app and ask the 7 questions as in Session 1 (Start New chat before each, Q2b in the same chat as Q2, 25 seconds apart).
+  - Why: The web app uses the published version only. Here the button reads Publish (in the chatbot it read Publish Update). Both make your edits live.
 
 **Explain the nodes**
-The chatflow runs 5 steps in order: Start > Rewrite query > Knowledge Retrieval > Add source names > Answer.
+The chatflow has 6 nodes in order: Start > Rewrite query > Knowledge Retrieval > Add source names > Answer (LLM) > Answer (output).
 1. Rewrite query (LLM): turns the question into 4 to 8 Indonesian search keywords. It adds the document or service name (for example "pendaftaran wisuda"), uses the chat history for follow-ups such as "tersebut", and writes each keyword in lowercase, Capitalised and UPPERCASE. Why: the Economical index is keyword search and is case-sensitive, and a follow-up question such as Q2b has no topic word of its own. This step is why the chatflow can answer Q2b when the plain chatbot cannot.
 2. Knowledge Retrieval: searches Dokumen Akademik (800-100) with those keywords and returns up to 5 chunks (Top K 5).
-3. Add source names (Template): writes "[Sumber: file name]" above each chunk. Why: the Answer step then sees which PDF each chunk came from and can name it in the answer. The plain chatbot only shows citation chips.
+3. Add source names (Template): writes "[Sumber: file name]" above each chunk. Why: the Answer step then sees which PDF each chunk came from and can name it in the answer. The plain chatbot only shows citation chips. Template: a node that formats text, without the LLM.
 4. Answer (LLM): uses the same instructions as your chatbot: answer only from the chunks, name the source file, and reply "Tidak ditemukan di dokumen" if the chunks do not contain the answer.
-5. Answer (output): shows the text in the chat.
+5. Answer (output): shows the text in the chat. Answer (LLM) writes the reply; Answer (output) shows it in the chat.
 
 Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s) and uses more of your Groq tokens. The rewrite step can produce different keywords for the same question, so results vary from run to run.
 
@@ -233,16 +347,20 @@ Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s
 **Check**
 - Make sure your Knowledge Base was built with Delimiter `\n\n` (Session 1, 35-55 min).
 - Answers name the source PDF inline (for example "Sumber: SPP-Pendaftaran-Wisuda.pdf"). Usually 2 to 4 of 5 in-scope answers are correct; Q4 stays partial. Results vary from run to run. Out-of-scope refusals work, and no <think> text is shown.
-- Q2 can come back as "Tidak ditemukan di dokumen (SPP-Pendaftaran-Wisuda.pdf)". The Rewrite query step chose different keywords, the search missed the fee chunk, and the Answer step refused instead of guessing. Ask again in a new chat, and record the first answer.
+- Q2 can come back as "Tidak ditemukan di dokumen (SPP-Pendaftaran-Wisuda.pdf)". The Rewrite query step chose different keywords, the search missed the fee chunk, and the Answer step refused instead of guessing. Ask again in a new chat as practice, and record the first answer.
 - Lesson: the chatflow adds inline source names and can match or beat the plain chatbot, but results vary run to run.
 - If `<think>` text appears in an answer, set reasoning format to "separated" on the LLM node (README Troubleshooting).
 
 ### 85-105 min
 
+*Concept:* You test for hallucination. You ask out-of-scope questions, including two you write yourself. A good chatbot says "Tidak ditemukan di dokumen" and does not invent an answer.
+
 **Do**
 - In Asisten Layanan Akademik, ask O1 and O2 from Session 1 (optionally repeat on the other two apps).
+  - Why: A good RAG chatbot says "I do not know" when the PDFs have no answer. It must not invent one.
 - Ask 2 off-topic questions that you write yourself.
-- Q4-style summary requests can still produce invented text. Check the answer against the PDF.
+  - Why: You test the limit yourself. The reply must start with "Tidak ditemukan di dokumen".
+- Q4-style summary requests can still produce invented text. Check the answer against the PDF. To check a summary, open the PDF (Knowledge > document row > ... > Download) and compare.
 
 **Reference instance**
 - O1 and O2 were refused 2/2 on all three reference apps, with no invented content.
@@ -252,17 +370,21 @@ Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s
 
 ### 105-120 min
 
+*Concept:* You show what you built. You do the 6 tasks of the final checklist on the three apps. You also explain how you would reuse the same build for another use case.
+
 **Do**
-- Each student demonstrates the 5 tasks below, then fills in the checklist.
+- Do the 6 tasks below. Write the 6 ticks and your 2 sentences (how to use the same build for other PDFs) on your sheet.
+  - Why: Showing the tasks proves that you can build and explain the chatbot yourself.
 - Summaries may be partial (README Known limits).
-- Task 1 (search for a paper): these 4 admin PDFs contain no papers, so the correct result is "Tidak ditemukan di dokumen". Task 2 (summarize): with the Q4 wording the 800/100 chatbot and the chatflow usually refuse, and the 300/50 chatbot can invent a summary. Treat a refusal as FAIL and any summary as unverified until you check it against the PDF.
+- Task 3 (summarize): with the Q4 wording the 800/100 chatbot and the chatflow usually refuse, and the 300/50 chatbot can invent a summary. Treat a refusal as FAIL and any summary as unverified until you check it against the PDF.
 
 **Reference instance**
 - Asisten Layanan Akademik and Asisten Layanan Akademik (Chatflow), for comparison.
 
-**Check** (checklist, from rundown §9)
-- Search for a paper or thesis on a given research topic.
-- Summarize a retrieved document (key points).
-- Answer a question using document content.
-- Show source references.
-- Handle a question with no relevant document without inventing an answer.
+**Check** (final checklist)
+1. **Find the document about a procedure.** Ask about the wisuda registration procedure. Show that the answer or its citation chip names SPP-Pendaftaran-Wisuda.pdf.
+2. **Find a date in the academic calendar.** Ask for the UAS date (Q3). Show 7 to 11 December 2026 and the source REVISI-KALENDER-AKADEMIK-2026-2027.pdf. This can fail sometimes, so ask again in a new chat.
+3. **Summarize a document.** Ask for the summary of Surat Keterangan Mahasiswa Aktif (Q4). A refusal counts as FAIL. A summary counts as unverified until you check it against the PDF. Explain why this is hard for keyword search.
+4. **Answer a question from the document content.** Ask for the wisuda fee for non-reguler students (Q2). Show Rp 650.000.
+5. **Show the source.** Click a citation chip and show the chunk. In the chatflow, show the file name written in the answer.
+6. **Handle a question with no document.** Ask "Siapa rektor universitas ini tahun 1990?" or your own off-topic question. Show the reply "Tidak ditemukan di dokumen" with no invented content.
