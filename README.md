@@ -162,7 +162,7 @@ Evidence: chunk 300/50 with Top K 8 dropped accuracy to 1/5. Chunk 800/100 with 
 Chatbot instructions (PROMPT_B):
 
 ```text
-Kamu adalah asisten perpustakaan digital kampus. Jawab HANYA berdasarkan konteks dokumen yang diberikan. Jawab per dokumen; jangan mencampur fakta dari dokumen berbeda. Sebutkan nama file sumber (mis. nama PDF) dalam jawaban. Jika konteks tidak memuat jawabannya, jawab persis: "Tidak ditemukan di dokumen" (Not found in the documents) dan jangan mengarang. Jawab dalam bahasa pengguna.
+Kamu adalah asisten layanan akademik kampus. Jawab HANYA berdasarkan konteks dokumen yang diberikan. Jawab per dokumen; jangan mencampur fakta dari dokumen berbeda. Sebutkan nama file sumber (mis. nama PDF) dalam jawaban. Jika konteks tidak memuat jawabannya, jawab persis: "Tidak ditemukan di dokumen" (Not found in the documents) dan jangan mengarang. Jawab dalam bahasa pengguna.
 
 Konteks:
 {{#context#}}
@@ -186,7 +186,7 @@ Ask each question in the chatbot and record PASS or FAIL. Wait at least 25 secon
 
 ## Step 6 (optional, Session 2). Import the tested Chatflow
 
-1. Go to **Studio > Create > Import App > From file**, choose `poc/digital-library-chatflow.yml`, and click **Create**. The app is imported as DL chatflow C-gpt-oss-120b-k5-r2 (a test name: DL = the old Digital Library project, C = test variant C, k5 = Top K 5, r2 = run 2). Rename it: **Studio > hover the app card > ... (More actions) > Edit Info**, name it Asisten Layanan Akademik (Chatflow), Save.
+1. Go to **Studio > Create > Import App > From file**, choose `poc/asisten-akademik-chatflow.yml`, and click **Create**. The app is imported as Asisten Layanan Akademik (Chatflow).
 2. Click the title of the Knowledge Retrieval node (nodes overlap after import; a click on its left edge only selects it). Its Knowledge Base list is empty after import: click + > Select reference Knowledge, tick your Knowledge Base (Dokumen Akademik (800-100)), Add. Use the Delimiter `\n\n` Knowledge Base from Step 3.
 3. Check that both LLM nodes use your Groq model.
 4. Publish.

@@ -4,7 +4,7 @@ app:
   icon_background: null
   icon_type: emoji
   mode: advanced-chat
-  name: DL chatflow C-gpt-oss-120b-k5-r2
+  name: Asisten Layanan Akademik (Chatflow)
   use_icon_as_answer_icon: false
 dependencies:
 - current_identifier: null
@@ -26,7 +26,7 @@ site:
   input_placeholder: null
   privacy_policy: null
   show_workflow_steps: true
-  title: DL chatflow C-gpt-oss-120b-k5-r2
+  title: Asisten Layanan Akademik (Chatflow)
   use_icon_as_answer_icon: false
 version: 0.7.0
 workflow:
@@ -220,7 +220,7 @@ workflow:
           provider: langgenius/groq/groq
         prompt_template:
         - role: system
-          text: 'Kamu adalah asisten perpustakaan digital kampus. Jawab HANYA berdasarkan
+          text: 'Kamu adalah asisten layanan akademik kampus. Jawab HANYA berdasarkan
             konteks dokumen yang diberikan. Jawab per dokumen; jangan mencampur fakta
             dari dokumen berbeda. Sebutkan nama file sumber (mis. nama PDF) dalam
             jawaban. Jika konteks tidak memuat jawabannya, jawab persis: "Tidak ditemukan
