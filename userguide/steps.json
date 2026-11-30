@@ -7,7 +7,7 @@
     "instruction": "Open http://localhost:18080/install. Enter Email address poc@example.com, Username POC and Password Poc12345!, then click Set up.",
     "screenshot": "screenshots/001-s1-0020-install-form.jpg",
     "extra_screenshots": [],
-    "check": "You see the Dify home page with Studio at the top.",
+    "check": "the Dify home page. Studio is in the left menu.",
     "why": "The first account is the owner of your Dify. You need it to log in and build apps."
   },
   {
@@ -18,7 +18,7 @@
     "instruction": "After Set up you are already logged in and land on the Dify home page (use /signin and Sign in only after signing out).",
     "screenshot": "screenshots/002-s1-0020-logged-in-home.jpg",
     "extra_screenshots": [],
-    "check": "You see the Dify home page with Studio at the top."
+    "check": "the Dify home page. Studio is in the left menu."
   },
   {
     "n": 3,
@@ -48,7 +48,7 @@
     "session": "S1",
     "slot": "20-35",
     "title": "Install the GroqCloud plugin",
-    "instruction": "Hover the GroqCloud card, click Install, confirm langgenius/groq 0.0.20 (a newer version is fine) and click Install again. Wait for Installation successful.",
+    "instruction": "Hover the GroqCloud card, click Install, confirm langgenius/groq 0.0.20 (a newer version is fine) and click Install again. Wait for Installation successful, then click Close.",
     "screenshot": "screenshots/005-s1-2035-groqcloud-install-hover.jpg",
     "extra_screenshots": [
       "screenshots/006-s1-2035-install-dialog.jpg",
@@ -62,7 +62,7 @@
     "session": "S1",
     "slot": "20-35",
     "title": "Add the Groq API key",
-    "instruction": "Open Integrations > Model Provider > GroqCloud and click Add API Key. A small menu opens. Click Add API Key again inside it, and a dialog opens. Authorization Name is any label, for example groq. Paste your key and click Save.",
+    "instruction": "Open Integrations > Model Provider > GroqCloud and click Add API Key. A small menu opens. Click Add API Key again inside it, and a dialog opens. Authorization Name is any label, for example groq. Paste your key. Leave Attach Dify app_id as request headers on Disabled. Click Save.",
     "screenshot": "screenshots/008-s1-2035-integrations-page.jpg",
     "extra_screenshots": [
       "screenshots/009-s1-2035-add-api-key-button.jpg",
@@ -180,7 +180,7 @@
     "session": "S1",
     "slot": "35-55",
     "title": "Rename the Knowledge Base",
-    "instruction": "Open the new Knowledge Base (Dify auto-names it after one of the PDFs, for example Daftar-Legalisir-I... or STANDAR-PELAYANAN-...), go to Settings, set Name & Icon to Dokumen Akademik (800-100) and click Save.",
+    "instruction": "Open the new Knowledge Base (it is the only one in the list; Dify auto-names it after one of the PDFs, for example SPP-Pendaftaran-Wi..., Daftar-Legalisir-I... or STANDAR-PELAYANAN-...), go to Settings, set Name & Icon to Dokumen Akademik (800-100), scroll down and click Save.",
     "screenshot": "screenshots/030-s1-3555-knowledge-auto-named.jpg",
     "extra_screenshots": [
       "screenshots/031-s1-3555-kb-open-documents-list.jpg",
@@ -440,7 +440,7 @@
     "session": "S2",
     "slot": "15-40",
     "title": "Start a second Knowledge Base",
-    "instruction": "Knowledge > Create > Create a ready-to-use knowledge base > Import from file. Upload the same 4 PDFs and click Next.",
+    "instruction": "Click the back arrow at the top left (next to STUDIO) to leave the app, then click Knowledge in the left menu. Click Create > Create a ready-to-use knowledge base > Import from file. Upload the same 4 PDFs and click Next.",
     "screenshot": "screenshots/075-s2-1540-kb2-create-menu.jpg",
     "extra_screenshots": [
       "screenshots/076-s2-1540-kb2-pdfs-uploaded-next.jpg"
@@ -478,7 +478,7 @@
     "session": "S2",
     "slot": "15-40",
     "title": "Rename the second Knowledge Base",
-    "instruction": "Open the new Knowledge Base (Dify auto-names it after one of the PDFs, for example SPP-Pendaftaran-Wi... or STANDAR-PELAYANAN-...), click Settings, set Name & Icon (the first field at the top) to Dokumen Akademik (300-50), scroll down and click Save.",
+    "instruction": "Open the new Knowledge Base (the one that is not named Dokumen Akademik (800-100). Dify auto-names it after one of the PDFs, for example Daftar-Legalisir-I..., SPP-Pendaftaran-Wi... or STANDAR-PELAYANAN-...), click Settings, set Name & Icon (the first field at the top) to Dokumen Akademik (300-50), scroll down and click Save.",
     "screenshot": "screenshots/081-s2-1540-kb2-auto-named.jpg",
     "extra_screenshots": [
       "screenshots/082-s2-1540-kb2-settings-name.jpg",
@@ -538,7 +538,7 @@
     "session": "S2",
     "slot": "15-40",
     "title": "Open the copy web app",
-    "instruction": "Publish > Open web app.",
+    "instruction": "Publish > Open web app. The tab is still named Asisten Layanan Akademik, because the copy keeps the original web app title. To be sure it is the copy, close the first web app tab before you open this one.",
     "screenshot": "screenshots/097-s2-1540-copy-open-web-app-menu.jpg",
     "extra_screenshots": [],
     "check": null
@@ -627,7 +627,7 @@
       "screenshots/108-s2-1540-kb800-retrieval-testing-type-q1.jpg",
       "screenshots/109-s2-1540-kb800-retrieval-testing-q1-hits.jpg"
     ],
-    "check": "5 hits (Top K 5). The Daftar-Legalisir-Ijazah.pdf Chunk-01 hit (791 characters) holds \"Biaya/Tarif\" and the fee line. It may not be the first hit. You compare with the 300/50 Knowledge Base in the next step.",
+    "check": "5 hits (Top K 5). The Daftar-Legalisir-Ijazah.pdf Chunk-01 hit (791 characters) holds \"Biaya/Tarif\" and the fee line. It may not be the first hit. Click a hit to open the full chunk text. The fee line may look letter-spaced: that is how the PDF was read. You compare with the 300/50 Knowledge Base in the next step.",
     "why": "You see which chunks the search returns for Q1, without the LLM. If the right chunk is not in the hits, the LLM cannot answer, whatever the instructions say."
   },
   {
@@ -701,7 +701,7 @@
     "extra_screenshots": [
       "screenshots/128-s2-4060-retrieval-q2b-rephrased-hits.jpg"
     ],
-    "check": "The SPP-Pendaftaran-Wisuda.pdf chunk with \"± 1 bulan\" is the first hit.",
+    "check": "The SPP-Pendaftaran-Wisuda.pdf chunks. One of them (Chunk-03, Jangka Waktu) holds \"± 1 bulan\". Click it to read the full text.",
     "why": "Compare with the lowercase version \"berapa lama jangka waktu penyelesaian pendaftaran wisuda\", which returns 0 hits. The capital P matches the chunk keyword \"Pendaftaran\". The Q4 keyword fix (step 53/55) also works in Retrieval Testing."
   },
   {
@@ -709,7 +709,7 @@
     "session": "S2",
     "slot": "40-60",
     "title": "Install the Gemini plugin",
-    "instruction": "If you are under 18 or have no Google key, pair with a classmate aged 18 or older, or watch the instructor do steps 57 to 63. Open Marketplace and type Gemini in the search box. Pick the card Gemini by langgenius with the tag MODEL (text: Google's Gemini model). Do not pick Gemini Image, Nano Banana Text2Image or Gemini Video: they are TOOL cards. Hover the card and click Install. In the dialog Install Integration click Install again. Wait about 5 seconds for Installation successful, then click Close.",
+    "instruction": "If you are under 18 or have no Google key, pair with a classmate aged 18 or older, or watch the instructor do steps 57 to 63. Open Marketplace and type Gemini in the search box. Pick the card Gemini by langgenius with the tag MODEL (text: Google's Gemini model). Do not pick Gemini Image, Nano Banana Text2Image or Gemini Video: they are TOOL cards. Hover the card and click Install. In the dialog Install Integration click Install again. Wait about 15 seconds for Installation successful, then click Close. If the Gemini card is still under Install model providers, reload the page (F5).",
     "screenshot": "screenshots/128a-s2-4060-marketplace-search-gemini.jpg",
     "extra_screenshots": [
       "screenshots/128b-s2-4060-gemini-install-hover.jpg",
@@ -760,7 +760,7 @@
     "instruction": "Open the new Knowledge Base (Dify names it after one of the PDFs, for example STANDAR-PELAYANAN-...), click Settings, set Name & Icon to Dokumen Akademik (Semantic) and click Save.",
     "screenshot": "screenshots/128p-s2-4060-semantic-kb-renamed.jpg",
     "extra_screenshots": [],
-    "check": "The message Modified successfully shows. In the Knowledge list the card Dokumen Akademik (Semantic) has the tags GENERAL and HQ · VECTOR.",
+    "check": "The message Modified successfully shows. In the Knowledge list the card Dokumen Akademik (Semantic) has the tags GENERAL and HQ · VECTOR (a third tag MULTIMODAL may also show; ignore it).",
     "why": "A clear name tells the two Knowledge Bases apart when you attach one to an app. Inside the Knowledge Base the title is cut short, so check the name in the Knowledge list."
   },
   {
@@ -781,7 +781,7 @@
     "session": "S2",
     "slot": "40-60",
     "title": "Duplicate the chatbot and attach the semantic Knowledge Base",
-    "instruction": "Studio: hover the card Asisten Layanan Akademik, click its ... (More actions) button > Duplicate. Name the copy Asisten Layanan Akademik (Semantic) and click Duplicate. Open the copy. In the Knowledge panel click Add, tick Dokumen Akademik (Semantic) (the old one is already ticked) and click Add. A Retrieval Setting dialog asks for a Rerank model: click Cancel. Hover the Dokumen Akademik (800-100) row and click its trash icon, so only Dokumen Akademik (Semantic) is left (tag HQ · VECTOR). Click Retrieval Setting, keep Weighted Score, check that Top K is 5 and click Save. Then click Publish > Publish Update. Open the Publish menu again and click Open web app. The web app title stays Asisten Layanan Akademik (the copy keeps the title of the original). This is normal.",
+    "instruction": "Studio: click the home icon at the top left (next to KNOWLEDGE) to leave the Knowledge Base, click Studio, hover the card Asisten Layanan Akademik, click its ... (More actions) button > Duplicate. Name the copy Asisten Layanan Akademik (Semantic) and click Duplicate. Open the copy. In the Knowledge panel click Add, tick Dokumen Akademik (Semantic) (the old one is already ticked) and click Add. A Retrieval Setting dialog asks for a Rerank model: click Cancel. Hover the Dokumen Akademik (800-100) row and click its trash icon, so only Dokumen Akademik (Semantic) is left (tag HQ · VECTOR). Click Retrieval Setting, keep Weighted Score, check that Top K is 5 and click Save. Then click Publish > Publish Update. If the Publish menu still shows Publish Update and Current Draft, click Publish Update once more until it shows Published and Up to date. Then open the Publish menu again and click Open web app. The web app title stays Asisten Layanan Akademik (the copy keeps the title of the original). This is normal.",
     "screenshot": "screenshots/128s-s2-4060-semantic-app-duplicate-dialog.jpg",
     "extra_screenshots": [
       "screenshots/128t-s2-4060-semantic-copy-retrieval-top-k-5.jpg",
@@ -796,7 +796,7 @@
     "session": "S2",
     "slot": "40-60",
     "title": "Ask the 7 questions on the semantic copy",
-    "instruction": "Open the web app of Asisten Layanan Akademik (Semantic). Ask the 7 questions in the same order as Session 1: Start New chat before each one, except Q2b (ask it in the same chat as Q2). Wait at least 25 seconds between questions. Record PASS or FAIL for each on your score sheet. Score the semantic copy only if you did the steps yourself.",
+    "instruction": "Open the web app of Asisten Layanan Akademik (Semantic). Ask the 7 questions in the same order as Session 1: Start New chat before each one, except Q2b (ask it in the same chat as Q2). Wait at least 25 seconds between questions. Record PASS or FAIL for each on your score sheet. If you paired or watched, score the answers you saw on your partner's screen, and write 'paired' next to the score.",
     "screenshot": "screenshots/128w-s2-4060-semantic-webapp-q2b-answer.jpg",
     "extra_screenshots": [
       "screenshots/128x-s2-4060-semantic-webapp-q4-answer.jpg"
@@ -852,7 +852,7 @@
     "session": "S2",
     "slot": "60-85",
     "title": "Check both LLM nodes",
-    "instruction": "Check that both LLM nodes (REWRITE QUERY and ANSWER) use gpt-oss-120b. <think> text is the model's private reasoning. It must not show in the answer. If it shows, click the LLM node. In its panel, find the model box (pick gpt-oss-120b if empty). Reasoning format is in the same panel: set it to separated.",
+    "instruction": "Check that both LLM nodes (REWRITE QUERY and ANSWER) use gpt-oss-120b. <think> text is the model's private reasoning. It must not show in the answer. If it shows, click the LLM node. In its panel, find the model box (pick gpt-oss-120b if empty). Scroll down to the switch Enable Reasoning Tag Separation at the bottom of the panel (it is already on after import).",
     "screenshot": "screenshots/139-s2-6085-both-llm-nodes-gpt-oss-120b.jpg",
     "extra_screenshots": [],
     "check": null,

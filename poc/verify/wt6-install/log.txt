@@ -1,0 +1,58 @@
+== 1 docker block
+Setting up openssh-client (1:9.6p1-3ubuntu13.20) ...
+Setting up libcurl3t64-gnutls:amd64 (8.5.0-2ubuntu10.16) ...
+Setting up libxext6:amd64 (2:1.3.4-1build2) ...
+Setting up liberror-perl (0.17029-2) ...
+Setting up git (1:2.43.0-1ubuntu7.4) ...
+Setting up xauth (1:1.1.2-1build1) ...
+Setting up curl (8.5.0-2ubuntu10.16) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.9) ...
+# Executing docker install script, commit: 8ad27bd3ac871feabe62f1d926c4067800c1732f
+
+WSL DETECTED: We recommend using Docker Desktop for Windows.
+Please get Docker Desktop from https://www.docker.com/products/docker-desktop/
+
+
+You may press Ctrl+C now to abort this script.
++ sleep 20
+apt-get -qq update >/dev/null
+DEBIAN_FRONTEND=noninteractive apt-get -y -qq install ca-certificates curl >/dev/null
+install -m 0755 -d /etc/apt/keyrings
+curl -fsSL "https://download.docker.com/linux/ubuntu/gpg" -o /etc/apt/keyrings/docker.asc
+chmod a+r /etc/apt/keyrings/docker.asc
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu noble stable" > /etc/apt/sources.list.d/docker.list
+apt-get -qq update >/dev/null
+DEBIAN_FRONTEND=noninteractive apt-get -y -qq install docker-ce docker-ce-cli containerd.io docker-compose-plugin docker-ce-rootless-extras docker-buildx-plugin docker-model-plugin >/dev/null
+
+exit=0
+== 2 clone
+Cloning into 'workshop-asisten-layanan-akademik'...
+remote: Repository not found.
+fatal: repository 'https://github.com/jimmydwpio/workshop-asisten-layanan-akademik.git/' not found
+ls: cannot access 'workshop-asisten-layanan-akademik/sample-docs': No such file or directory
+ls: cannot access 'workshop-asisten-layanan-akademik/sample-docs/*.pdf': No such file or directory
+0
+ls: cannot access 'workshop-asisten-layanan-akademik/poc/asisten-akademik-chatflow.yml': No such file or directory
+== 3 dify
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Updating files:  47% (7476/15829)Updating files:  48% (7598/15829)Updating files:  49% (7757/15829)Updating files:  50% (7915/15829)Updating files:  51% (8073/15829)Updating files:  52% (8232/15829)Updating files:  53% (8390/15829)Updating files:  54% (8548/15829)Updating files:  55% (8706/15829)Updating files:  56% (8865/15829)Updating files:  57% (9023/15829)Updating files:  58% (9181/15829)Updating files:  59% (9340/15829)Updating files:  60% (9498/15829)Updating files:  61% (9656/15829)Updating files:  62% (9814/15829)Updating files:  63% (9973/15829)Updating files:  64% (10131/15829)Updating files:  65% (10289/15829)Updating files:  66% (10448/15829)Updating files:  67% (10606/15829)Updating files:  68% (10764/15829)Updating files:  69% (10923/15829)Updating files:  70% (11081/15829)Updating files:  71% (11239/15829)Updating files:  72% (11397/15829)Updating files:  73% (11556/15829)Updating files:  74% (11714/15829)Updating files:  75% (11872/15829)Updating files:  76% (12031/15829)Updating files:  77% (12189/15829)Updating files:  78% (12347/15829)Updating files:  79% (12505/15829)Updating files:  80% (12664/15829)Updating files:  81% (12822/15829)Updating files:  82% (12980/15829)Updating files:  83% (13139/15829)Updating files:  84% (13297/15829)Updating files:  85% (13455/15829)Updating files:  86% (13613/15829)Updating files:  87% (13772/15829)Updating files:  88% (13930/15829)Updating files:  89% (14088/15829)Updating files:  90% (14247/15829)Updating files:  91% (14405/15829)Updating files:  92% (14563/15829)Updating files:  93% (14721/15829)Updating files:  94% (14880/15829)Updating files:  95% (15038/15829)Updating files:  96% (15196/15829)Updating files:  97% (15355/15829)Updating files:  98% (15513/15829)Updating files:  99% (15671/15829)Updating files: 100% (15829/15829)Updating files: 100% (15829/15829), done.
+token len: 64
+DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN count=1 lines: 
+EXPOSE_NGINX_PORT count=1 lines: EXPOSE_NGINX_PORT=18080
+EXPOSE_NGINX_SSL_PORT count=1 lines: EXPOSE_NGINX_SSL_PORT=18443
+FILES_URL count=1 lines: FILES_URL=http://localhost:18080
+APP_WEB_URL count=1 lines: APP_WEB_URL=http://localhost:18080
+CONSOLE_API_URL count=1 lines: CONSOLE_API_URL=http://localhost:18080
+SERVICE_API_URL count=1 lines: SERVICE_API_URL=http://localhost:18080
+-- compose config
+exit=0
+== 2b clone via ssh remote (not guide URL)
+Cloning into 'wk'...
+Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
+Daftar-Legalisir-Ijazah.pdf
+REVISI-KALENDER-AKADEMIK-2026-2027.pdf
+SPP-Pendaftaran-Wisuda.pdf
+STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf
+4
+wk/poc/asisten-akademik-chatflow.yml
