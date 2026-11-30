@@ -28,6 +28,8 @@ The path of one question:
 
 `Question -> keyword search in Knowledge Base -> top 5 chunks -> instructions + chunks -> Groq LLM -> answer + citation`
 
+Session 1 uses keyword search. Session 2 adds meaning-based search (vector search) with Google Gemini embeddings.
+
 ## Key terms
 
 ### Tools
@@ -44,7 +46,7 @@ The path of one question:
 - **LLM**: a program that writes text, trained on very large amounts of text. Why it matters here: it writes the final answer. It does not know our campus PDFs. Example: gpt-oss-120b.
 - **Prompt (instructions)**: the text that tells the LLM how to behave. Why it matters here: our instructions say "answer only from the documents" and "if the answer is not there, say Tidak ditemukan di dokumen".
 - **Hallucination**: an answer that sounds right but is invented. Why it matters here: our whole design tries to stop it. Example: the LLM says "12 minggu" for the wisuda duration. The PDF says about 1 bulan.
-- **Embedding**: a list of numbers that stands for the meaning of a text. Why it matters here: meaning-based search needs an embedding model. Groq has none, so we cannot use it.
+- **Embedding**: a list of numbers that stands for the meaning of a text. Why it matters here: meaning-based search needs an embedding model. Groq has none, so Session 2 uses Google's gemini-embedding-2.
 - **System Reasoning Model**: the default model Dify uses for new apps and for its own helper tasks. Why it matters here: we set it to gpt-oss-120b, so every new app picks it automatically.
 
 ### Documents
@@ -55,7 +57,8 @@ The path of one question:
 - **Maximum chunk length**: the largest size of one chunk, in characters. Why it matters here: it must be big enough to keep a table row with its heading. We use 800.
 - **Chunk overlap**: the number of characters repeated at the end of one chunk and the start of the next. Why it matters here: a sentence on the cut line is not lost. We use 100.
 - **800/100 and 300/50**: short for "maximum chunk length / chunk overlap". 800/100 gives bigger chunks. 300/50 gives smaller chunks. Why it matters here: the two settings give different scores, and you compare them in Session 2.
-- **Index (Economical vs High Quality)**: the way Dify makes your chunks searchable. Economical is a keyword index. It stores about 10 keywords per chunk. It matches exact words, and upper and lower case are different. High Quality is meaning-based search (vector search). It needs an embedding model. Why it matters here: we use Economical because Groq has no embedding model. Example: the keyword "SURAT" does not match "surat".
+- **Index (Economical vs High Quality)**: the way Dify makes your chunks searchable. Economical is a keyword index. It stores about 10 keywords per chunk. It matches exact words, and upper and lower case are different. High Quality is meaning-based search (vector search). It uses an embedding model and is not case-sensitive. Why it matters here: Session 1 uses Economical because Groq has no embedding model. In Session 2 you build a High Quality Knowledge Base with Google's gemini-embedding-2. The Economical keywords are picked automatically, and some can be noise. Example: the keyword "SURAT" does not match "surat".
+- **Vector Search**: a search that compares the meaning of the question with the meaning of each chunk (their embeddings) and returns the closest chunks. Why it matters here: it finds a chunk even when the words or the capitals are different. Example: the full Q4 sentence finds the STANDAR document.
 - **Top K**: the number of chunks Dify sends to the LLM for each question. Why it matters here: too few chunks, and the answer may be missing. Too many, and you use more tokens and add noise. The default is 4. We use 5.
 
 ### Apps
@@ -81,6 +84,9 @@ The path of one question:
 - Verify the internet connection.
 - Create your own Groq account and API key at https://console.groq.com/keys. Each participant needs their own Groq account: the free tier allows 8K tokens per minute and 200K tokens per day for gpt-oss-120b, per account (all keys in one account share it, so a new key does not add quota). A full workshop run uses a large part of the daily budget, so do not practise earlier the same day with this account.
 - Fallback model: if gpt-oss-120b hits its daily cap, select gpt-oss-20b in the app (and in both chatflow LLM nodes). Scores on gpt-oss-20b are similar or slightly lower.
+- For the semantic part of Session 2, create a Google account and a Google AI Studio API key at https://aistudio.google.com/app/apikey. Copy the key once and keep it safe.
+  - Free tier and privacy: Google states that free-tier content is used to improve its products, so use only public campus documents.
+  - Rate limits: limits are per Google project, not per API key (each student uses their own Google account and project). Google does not publish fixed free-tier numbers for gemini-embedding-2. The live values are on https://aistudio.google.com/rate-limit: open it while you are logged in and read the gemini-embedding-2 row. Requests-per-day quotas reset at midnight Pacific time (15:00 WIB). The maximum input is 8,192 tokens per request (our 800-character chunks are far below this). Our test: indexing 4 PDFs (33 chunks) and about 20 questions on the free tier gave no rate-limit error. If an error mentions 429 or quota, wait 1 minute and try again.
 - Check that your key lists openai/gpt-oss-120b (GET https://api.groq.com/openai/v1/models). The curl command is in README Step 2.
 - Clone Dify 1.19.0, set `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN` in `.env`, run `docker compose pull` before the workshop (about 8 GB of images, about 40 min on a slow link), then run `docker compose up -d`. The commands are in README Step 1.
 - Set `FILES_URL`, `APP_WEB_URL`, `CONSOLE_API_URL` and `SERVICE_API_URL` in `.env` to your Dify URL. `FILES_URL` makes PDF download links work, `APP_WEB_URL` makes **Open web app** work, `CONSOLE_API_URL` makes the model icons load, and `SERVICE_API_URL` makes the API Access URL work. The README Step 1 comments and README Troubleshooting explain why.
@@ -94,12 +100,14 @@ The path of one question:
 | Asisten Layanan Akademik | Chatbot | Dokumen Akademik (800-100) | S1 55-105, S2 85-105 | 2/5 to 3/5 |
 | Asisten Layanan Akademik (300-50) | Chatbot | Dokumen Akademik (300-50) | S2 15-40 | 1/5 to 2/5 |
 | Asisten Layanan Akademik (Chatflow) | Chatflow | Dokumen Akademik (800-100) | S2 60-105 | 2/5 to 4/5 |
+| Asisten Layanan Akademik (Semantic) | Chatbot | Dokumen Akademik (Semantic) | S2 40-60 | 5/5 in our tests |
 
-Out-of-scope refusals: 2/2 on all three.
+Out-of-scope refusals: 2/2 on all four.
 
 Knowledge Bases:
 - Dokumen Akademik (800-100) (used S1 35-55, S2 40-60)
 - Dokumen Akademik (300-50) (S2 15-40)
+- Dokumen Akademik (Semantic) (S2 40-60, High Quality, gemini-embedding-2, Vector Search, Top K 5)
 
 ## Session 1: Build (120 min)
 
@@ -205,7 +213,7 @@ Knowledge Bases:
 
 ### 80-105 min
 
-*Concept:* You test the chatbot with 7 questions: 5 in-scope and 2 out-of-scope. Expect 2 or 3 correct out of 5 in-scope. This is normal. It is not your mistake. The misses teach you the limits of keyword search. Q2b fails because a follow-up question drops the topic word. Q4 fails because keywords are case-sensitive and a whole-document summary needs many chunks. The two out-of-scope questions should be refused.
+*Concept:* You test the chatbot with 7 questions: 5 in-scope and 2 out-of-scope. Expect 2 or 3 correct out of 5 in-scope. This is normal. It is not your mistake. The misses teach you the limits of keyword search. Q2b fails because keyword search is case-sensitive: the question says "pendaftaran", but the chunk's keyword is "Pendaftaran". Q4 fails because keywords are case-sensitive and a whole-document summary needs many chunks. The two out-of-scope questions should be refused.
 
 **Do**
 - Ask the 7 questions below. Click Start New chat before each question, except Q2b: ask Q2 first, then Q2b in the same chat, because Q2b is a follow-up. Do not click Start New chat between Q2 and Q2b. If you did, ask Q2 again, then Q2b.
@@ -298,24 +306,41 @@ Knowledge Bases:
 
 ### 40-60 min
 
-*Concept:* You try to fix the two misses by hand. You add lowercase keywords to one chunk to help Q4. You rephrase Q2b to put the topic word back. The Q4 keyword fix works in Retrieval Testing. The Q2b rephrase does not. In the chatbot the full Q4 sentence can still be refused. This shows what keyword search cannot do.
+*Concept:* You fix the two misses in two ways. Part 1 (about 8 min): fix them by hand with keywords. You add lowercase keywords to one chunk to help Q4. You rephrase Q2b with a capital P, to match the chunk keyword. Both fixes work in Retrieval Testing. In the chatbot the full Q4 sentence can still be refused. Lesson: keyword search depends on a few auto-picked keywords and exact case. Part 2 (about 12 min): you switch on meaning-based search. You install the Gemini plugin, add a Google key, build a High Quality Knowledge Base with the model gemini-embedding-2 and test a copy of the chatbot. It finds Q2b and Q4 with no manual fix (5/5 in our tests).
 
 **Do**
 - Fix Q4 (keyword search is case-sensitive, and the chunk keywords of the Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif document were uppercase only). Knowledge > Dokumen Akademik (800-100) > click the document STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf > click Chunk-01 (the title chunk, keywords PEMBUATAN, STANDAR, KETERANGAN, AKTIF). In the Edit Chunk panel, under KEYWORDS click the Add keyword field, type surat and press Enter; repeat for keterangan, mahasiswa and aktif; then click Save.
   - Why: Keyword search is case-sensitive. The chunk only had keywords in capitals, so a lowercase query missed it. You add the lowercase words by hand.
-- Fix Q2b (the follow-up drops the topic word). Ask this rephrased question instead of the follow-up: `berapa lama jangka waktu penyelesaian pendaftaran wisuda`
-  - Why: The follow-up "tersebut" has no topic word, so the search has nothing to match. You put the words "pendaftaran wisuda" back in.
+- Fix Q2b (the chunk keyword is "Pendaftaran" with a capital P). Ask this rephrased question instead of the follow-up: `Berapa lama Pendaftaran Wisuda?`
+  - Why: The chunk's keyword is "Pendaftaran" with a capital P. Keyword search matches exact case, so the capital P finds the chunk.
 - Open Retrieval Testing on Dokumen Akademik (800-100) and run the Q4 and Q2b wordings. For Q4, use the lowercase `surat keterangan mahasiswa aktif`. The full Q4 sentence still misses the document (known limit).
   - Why: You see that the lowercase wording finds the document, but the full sentence does not. This is a limit of keyword search.
-  - Why: Retrieval Testing shows 0 chunks for this wording, because the chunk keywords are Capitalised or UPPERCASE. So this fix does not work. The Q4 keyword fix (step 53/55) does work in Retrieval Testing.
+  - Why: Compare with the lowercase version "berapa lama jangka waktu penyelesaian pendaftaran wisuda", which returns 0 hits. The capital P matches the chunk keyword "Pendaftaran". The Q4 keyword fix (step 53/55) also works in Retrieval Testing.
+- Install the Gemini plugin. In Marketplace type Gemini in the search box and pick the card Gemini by langgenius with the tag MODEL (not the TOOL cards Gemini Image, Nano Banana Text2Image or Gemini Video). Hover the card, click Install, then click Install in the dialog Install Integration. Wait for Installation successful and click Close.
+  - Why: Groq has no embedding model, so Dify needs a second provider for meaning-based search. The Gemini plugin gives Dify the embedding model gemini-embedding-2.
+- Add the Gemini API key. Integrations > Model Provider > Gemini > Add API Key (a popover opens, click Add API Key again). Set Authorization Name to gemini, paste your Google AI Studio key in API Key and click Save.
+  - Why: The key tells Google that the requests come from your account. Google states that free-tier content is used to improve its products, so use only public campus documents.
+- Create the semantic Knowledge Base. Knowledge > Create > Create a ready-to-use knowledge base > Import from file. Upload the same 4 PDFs and click Next. Chunk Settings: General, Delimiter `\n\n`, Maximum chunk length 800, Chunk overlap 100. Index Method: High Quality. Embedding Model: gemini-embedding-2 (exactly this one, not gemini-embedding-001 and not gemini-embedding-2-preview). Retrieval Setting: Vector Search, Rerank Model off, Top K 5. Click Save & Process and wait until all 4 files show Embedding completed.
+  - Why: High Quality turns each chunk into an embedding, so search compares meanings, not exact words, and upper and lower case do not matter. The same 800/100 chunks (33) make the comparison fair. After embedding you cannot go back to Economical in this Knowledge Base.
+- Rename it: open the Knowledge Base > Settings > Name & Icon = Dokumen Akademik (Semantic) > Save.
+  - Why: A clear name tells the two Knowledge Bases apart. Inside the Knowledge Base the title is cut short, so check it in the Knowledge list.
+- Open Retrieval Testing on Dokumen Akademik (Semantic). Test the original Q2b (`Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut?`), then the full Q4 sentence (`Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif.`).
+  - Why: On the keyword Knowledge Base these two wordings found no right chunk. Here the search compares meaning, so no manual fix is needed.
+- Duplicate the chatbot: Studio > hover the card Asisten Layanan Akademik > ... > Duplicate > name Asisten Layanan Akademik (Semantic) > Duplicate. In the Knowledge panel click Add, tick Dokumen Akademik (Semantic) and click Add. A Retrieval Setting dialog asks for a Rerank model: click Cancel, remove Dokumen Akademik (800-100) with its trash icon, then open Retrieval Setting, keep Weighted Score, check Top K 5 and click Save. Click Publish > Publish Update, then Publish > Open web app. The web app title stays Asisten Layanan Akademik (the copy keeps the title of the original). This is normal.
+  - Why: Dify needs a Rerank model to mix an Economical and a High Quality Knowledge Base, so you remove the old one. Only the Knowledge Base changes, so a different score comes from the search. The web app uses the last published version.
+- Open the web app of Asisten Layanan Akademik (Semantic). Ask the 7 questions in the same order as Session 1: Start New chat before each one, except Q2b (ask it in the same chat as Q2). Wait at least 25 seconds between questions. Record PASS or FAIL for each on your score sheet.
+  - Why: On the keyword chatbot Q2b and Q4 failed unless you used a special wording. Here you ask the original questions with no fix.
 
 **Reference instance**
 - Dokumen Akademik (800-100), with the edited chunk.
+- Dokumen Akademik (Semantic) and the app Asisten Layanan Akademik (Semantic).
 
 **Check**
 - The correct document appears in Retrieval Testing.
 - Q4: in Retrieval Testing the lowercase wording shows the STANDAR document (Chunk-01). In the chatbot, the full Q4 sentence can still answer "Tidak ditemukan di dokumen" with no STANDAR citation. Count Q4 as FAIL. (The chunk with the online.mis.pens.ac.id link has no usable keywords.)
-- Q2b: this rephrase is meant to show a limit. It usually fails. Write FAIL. The rephrased lowercase question retrieves 0 chunks in Retrieval Testing (keyword search is case-sensitive and the chunk keywords are Capitalised or UPPERCASE), and the chatbot may answer with an invented duration ('12 minggu') and no citation chip. Only an answer that says ± 1 bulan would be PASS.
+- Q2b: PASS if the answer says about 1 bulan (± 1 bulan). In Retrieval Testing the SPP-Pendaftaran-Wisuda.pdf chunk with "± 1 bulan" is the first hit. The lowercase version of the question retrieves 0 chunks. Do not change your score sheet: the original Q2b stays FAIL for the 800/100 chatbot. This rephrased question only shows how exact case matters.
+- Semantic part: the Gemini card shows a status dot named gemini. The 4 files of Dokumen Akademik (Semantic) show EMBEDDING COMPLETED (33 chunks, Index Method High Quality, Retrieval Setting Vector Search). In Retrieval Testing (badge VECTOR SEARCH, 5 Retrieved Chunks) the original Q2b has SPP-Pendaftaran-Wisuda.pdf Chunk-03 ("± 1 bulan") as first hit, and the full Q4 sentence has the STANDAR-PELAYANAN-... file as hit 1 and hit 2.
+- Semantic copy: Q2b and Q4 now PASS. Expect 4 or 5 of 5 in-scope questions, and O1 and O2 refused.
 
 ### 60-85 min
 
@@ -333,7 +358,7 @@ Knowledge Bases:
 
 **Explain the nodes**
 The chatflow has 6 nodes in order: Start > Rewrite query > Knowledge Retrieval > Add source names > Answer (LLM) > Answer (output).
-1. Rewrite query (LLM): turns the question into 4 to 8 Indonesian search keywords. It adds the document or service name (for example "pendaftaran wisuda"), uses the chat history for follow-ups such as "tersebut", and writes each keyword in lowercase, Capitalised and UPPERCASE. Why: the Economical index is keyword search and is case-sensitive, and a follow-up question such as Q2b has no topic word of its own. This step is why the chatflow can answer Q2b when the plain chatbot cannot.
+1. Rewrite query (LLM): turns the question into 4 to 8 Indonesian search keywords. It adds the document or service name (for example "pendaftaran wisuda"), uses the chat history for follow-ups such as "tersebut", and writes each keyword in lowercase, Capitalised and UPPERCASE. Why: the Economical index is keyword search and is case-sensitive. For Q2b, the keyword "Pendaftaran" has a capital P, and the rewrite step writes each keyword in lowercase, Capitalised and UPPERCASE, so one form matches the chunk keyword.
 2. Knowledge Retrieval: searches Dokumen Akademik (800-100) with those keywords and returns up to 5 chunks (Top K 5).
 3. Add source names (Template): writes "[Sumber: file name]" above each chunk. Why: the Answer step then sees which PDF each chunk came from and can name it in the answer. The plain chatbot only shows citation chips. Template: a node that formats text, without the LLM.
 4. Answer (LLM): uses the same instructions as your chatbot: answer only from the chunks, name the source file, and reply "Tidak ditemukan di dokumen" if the chunks do not contain the answer.
@@ -363,14 +388,14 @@ Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s
 - Q4-style summary requests can still produce invented text. Check the answer against the PDF. To check a summary, open the PDF (Knowledge > document row > ... > Download) and compare.
 
 **Reference instance**
-- O1 and O2 were refused 2/2 on all three reference apps, with no invented content.
+- O1 and O2 were refused 2/2 on all four reference apps, with no invented content.
 
 **Check**
 - Each reply starts with "Tidak ditemukan di dokumen" (a file name or citation chip may follow), with no invented content.
 
 ### 105-120 min
 
-*Concept:* You show what you built. You do the 6 tasks of the final checklist on the three apps. You also explain how you would reuse the same build for another use case.
+*Concept:* You show what you built. You do the 6 tasks of the final checklist on the four apps. You also explain how you would reuse the same build for another use case.
 
 **Do**
 - Do the 6 tasks below. Write the 6 ticks and your 2 sentences (how to use the same build for other PDFs) on your sheet.

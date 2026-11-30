@@ -19,9 +19,10 @@ UI click path verified in a browser on three installs (2026-11-16, Dify 1.19.0);
 
 **Known limits**
 
-- Groq has NO embedding model, so Knowledge Base uses Economical (keyword) index, not semantic search.
+- Groq has NO embedding model, so the Session 1 Knowledge Base uses the Economical (keyword) index. Session 2 adds meaning-based search with Google gemini-embedding-2 (High Quality index, Vector Search). It fixed Q2b and Q4 in our tests (trial 2026-11-30: semantic 10/10 vs keyword 6/10 over 2 rounds).
+- Gemini free tier: limits are per Google project, not per key. Google does not publish fixed numbers for gemini-embedding-2 (live values: https://aistudio.google.com/rate-limit). Our test (4 PDFs, 33 chunks, about 20 questions) gave no rate-limit error.
 - Keyword search is case-sensitive.
-- Follow-up questions that drop the topic word often fail (rephrase with the topic).
+- Keyword search is case-sensitive and uses a few auto-picked keywords per chunk, so a question can miss a chunk that holds the answer (rephrase with the document's capitalisation, use the chatflow, or use the Session 2 semantic Knowledge Base).
 - "Summarize whole document" retrieves only some chunks, so summaries are partial.
 - Groq free/dev limit for gpt-oss-120b is 30 RPM, 1K RPD, 8K tokens/min and 200K tokens/day (TPD) per Groq account (organization), shared by all API keys in that account. Each student needs their own Groq account; a second key in the same account does not add quota. When a limit is hit, the chatbot web app shows an empty reply and the chatflow shows `PluginInvokeError ... 429`.
 - Fallback model: if gpt-oss-120b hits its daily cap, select gpt-oss-20b in the app (and in both chatflow LLM nodes). In the browser re-test the chatflow on gpt-oss-20b scored 3/5.
@@ -94,6 +95,7 @@ Then open http://localhost:28080/install and follow Steps 2 to 5 below.
 - Browser
 - Internet
 - Groq API key from https://console.groq.com/keys
+- Google AI Studio API key from https://aistudio.google.com/app/apikey (optional, only for the Session 2 semantic part)
 
 ## Step 1. Install Dify (instructor does this once, students repeat before workshop)
 
@@ -206,6 +208,8 @@ What this chatflow adds:
 | Plugin install fails with permission denied | This always happens on a fresh install until the Step 1 chown is run. Run `docker compose exec -u root plugin_daemon chown -R 1001:1001 /app/storage` and retry. |
 | Answer says "not found" but the document has the answer | Use the exact words from the document. Search is keyword-based and case-sensitive. Or edit KEYWORDS on the chunk (Knowledge > document > open chunk). |
 | HTTP 400 `invalid_param` (API) or empty reply (chatbot web app) or PluginInvokeError 429 (chatflow) | Groq limit reached. 8K tokens/min: wait 1 minute. 200K tokens/day per model: switch the model to openai/gpt-oss-20b (separate daily quota) or wait for the daily window to clear. A new key in the same Groq account does not help (limits are per account). |
+| Adding the Semantic Knowledge Base to the copy opens a Retrieval Setting dialog that says a Rerank model is required | Dify cannot mix an Economical and a High Quality Knowledge Base without a Rerank model. Click Cancel, remove Dokumen Akademik (800-100) from the Knowledge panel with its trash icon, then click Retrieval Setting, keep Weighted Score, set Top K 5 and click Save. Publish the copy again with Publish Update. |
+| Gemini error that mentions 429 or quota | Google free-tier limit. Wait 1 minute and try again. Limits are per Google project, not per key. A daily quota resets at midnight Pacific time (15:00 WIB). Live values: https://aistudio.google.com/rate-limit (row gemini-embedding-2). |
 | `<think>` text appears in a chatflow answer | Set reasoning format to "separated" on the LLM node. |
 | Port 80 is in use | Set `EXPOSE_NGINX_PORT` (and `EXPOSE_NGINX_SSL_PORT`) in `.env`, for example 18080, then run `docker compose up -d`. |
 | **Open web app** opens http://127.0.0.1:3000/... and fails | Set `APP_WEB_URL=http://localhost:18080` (your Dify URL) in dify/.env, then run docker compose up -d. |
@@ -233,7 +237,7 @@ Deliverable: chatbot answers from PDFs with citations.
 |---|---|
 | 0-15 | Review scores from Session 1 |
 | 15-40 | Experiment: change chunk size and Top K, re-test, compare scores |
-| 40-60 | Fix misses: edit chunk keywords, rephrase questions |
+| 40-60 | Fix misses: edit chunk keywords and rephrase questions (about 8 min), then meaning-based search with Gemini embeddings (about 12 min) |
 | 60-85 | Import the Chatflow DSL, compare inline source names |
 | 85-105 | Hallucination test: out-of-scope questions must be refused |
 | 105-120 | Demo and final checklist |
@@ -242,7 +246,7 @@ Deliverable: tested chatbot with score sheet.
 
 **Changes from original rundown**
 
-- "Semantic search" becomes keyword search (Groq has no embeddings).
+- "Semantic search" becomes keyword search in Session 1 (Groq has no embeddings). Session 2 adds it back with Google Gemini embeddings.
 - Students pre-pull images at home (8 GB, ~40 min).
 - "Find papers after 2020" style metadata queries moved to optional.
 - Sample corpus is Indonesian admin PDFs. Swap in academic PDFs if needed and re-test.

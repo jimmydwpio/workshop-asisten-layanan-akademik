@@ -48,7 +48,8 @@ Same build, different PDFs. Replace the corpus with papers, theses, and e-books 
 
 ### **Required chatbot features**
 
-- Keyword document search (Groq has no embedding model)
+- Keyword document search in Session 1 (Groq has no embedding model)
+- Meaning-based (semantic) search with Gemini embeddings in Session 2
 - Academic document Q&A
 - Document summarization (key points, may be partial)
 - Source references
@@ -86,7 +87,7 @@ Working chatbot that answers questions using uploaded academic documents.
 | ----------- | ------------------------------------------------------- |
 | 0–15 min | Review Session 1 scores |
 | 15–40 min | Retrieval experiment: change chunk size and Top K, re-test, compare scores |
-| 40–60 min | Fix misses: edit chunk keywords, rephrase questions with exact document terms |
+| 40–60 min | Fix misses: edit chunk keywords and rephrase questions with exact document terms (about 8 min), then switch to meaning-based search with Gemini embeddings (about 12 min) |
 | 60–85 min | Import tested Chatflow (query rewrite + inline source file names), compare answers |
 | 85–105 min | Hallucination test: out-of-scope questions must be refused |
 | 105–120 min | Final challenge and demo |
@@ -119,7 +120,7 @@ Relevant academic documents returned to student
 
 All Dify services run locally through Docker Compose. Groq provides external model inference.
 
-Groq provides the LLM only. It has no embedding model, so semantic (vector) search is not available without a second provider.
+Groq provides the LLM only. It has no embedding model, so Session 2 adds Google Gemini embeddings (gemini-embedding-2) for semantic (vector) search.
 
 ## **6. Participant hardware requirements**
 
@@ -132,6 +133,7 @@ Groq provides the LLM only. It has no embedding model, so semantic (vector) sear
 - Internet connection
 - Modern web browser
 - Groq API key
+- Google AI Studio API key (Session 2, semantic search)
 - Measured: Dify stack uses ~1.65 GB RAM settled, ~2.8 GB at startup.
 - Download: ~8 GB of Docker images (took ~40 min in POC). Pull before the workshop.
 
@@ -165,6 +167,7 @@ Use one pre-tested Dify Compose configuration. Avoid building Docker images duri
 - Download workshop starter files.
 - Create your own Groq account and API key, and check it lists openai/gpt-oss-120b (GET https://api.groq.com/openai/v1/models). Each participant needs their own Groq account: limits (8K tokens/min, 200K tokens/day for gpt-oss-120b) are per account, shared by all its keys.
 - Verify internet connection.
+- For the semantic part of Session 2, create a Google account and a Google AI Studio API key at https://aistudio.google.com/app/apikey. Google states that free-tier content is used to improve its products, so use only public campus documents. Limits are per Google project, not per key (live values: https://aistudio.google.com/rate-limit).
 - Clone Dify 1.19.0, set DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN, FILES_URL, APP_WEB_URL, CONSOLE_API_URL and SERVICE_API_URL in .env, run docker compose pull and docker compose up -d, then run the plugin_daemon chown (see README.md Step 1).
 - Open Dify web interface.
 
@@ -176,13 +179,13 @@ Use one pre-tested Dify Compose configuration. Avoid building Docker images duri
 - Groq LLM integration
 - Knowledge Base
 - PDF ingestion
-- RAG retrieval (keyword index)
+- RAG retrieval (keyword index in Session 1, semantic index in Session 2)
+- Semantic search with Gemini embeddings (Session 2)
 - Source references
 - Chatbot testing
 
 **Optional extension**
 
-- Semantic search via an embedding provider (local Ollama or a cloud embedding API key). Expected to fix follow-up and summary misses. Not tested.
 - Structured metadata filters: author, year, faculty, document type.
 - External digital library catalog API.
 - Image-based document understanding using vision-capable model.
@@ -208,4 +211,4 @@ Every participant has working local chatbot, indexed academic documents, and can
 
 **Confidence:** 0.8 (POC passed: RAG 3/5 vs no-RAG 0/5, out-of-scope refused 2/2, citations present. Browser click path tested on fresh installs (walkthroughs 1 to 3 and 5); in-scope scores vary by about one question per run (plain chatbot 2/5 to 3/5). Open: academic paper corpus not tested).
 
-**Key caveats:** Keyword-only retrieval is weak on follow-up and whole-document summary questions. Groq free-tier limits are per account (8K tokens/min, 200K tokens/day for gpt-oss-120b), not per key. Groq models verified on 2026-11-15: openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b, no llama models, no embedding models.
+**Key caveats:** Keyword-only retrieval (Session 1) is weak on follow-up and whole-document summary questions. Semantic search with gemini-embedding-2 fixed both in our trial (2026-11-30, 2 rounds: semantic 10/10 vs keyword 6/10). Groq free-tier limits are per account (8K tokens/min, 200K tokens/day for gpt-oss-120b), not per key. Groq models verified on 2026-11-15: openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b, no llama models, no embedding models.

@@ -667,13 +667,13 @@
     "session": "S2",
     "slot": "40-60",
     "title": "Ask the rephrased Q2b",
-    "instruction": "In a new chat of the 800/100 chatbot ask: berapa lama jangka waktu penyelesaian pendaftaran wisuda. This rephrase is meant to show a limit. It usually fails. Write FAIL.",
+    "instruction": "In a new chat of the 800/100 chatbot ask: Berapa lama Pendaftaran Wisuda? (capital P, matching the chunk keyword).",
     "screenshot": "screenshots/120-s2-4060-chatbot-type-rephrased-q2b.jpg",
     "extra_screenshots": [
       "screenshots/121-s2-4060-chatbot-rephrased-q2b-answer.jpg"
     ],
-    "check": "A wrong, invented or refused answer. Write FAIL. (Only an answer that says ± 1 bulan would be PASS.)",
-    "why": "The follow-up \"tersebut\" has no topic word, so the search has nothing to match. You put the words \"pendaftaran wisuda\" back in."
+    "check": "PASS if the answer says about 1 bulan (± 1 bulan). Do not change your score sheet: the original Q2b stays FAIL for the 800/100 chatbot. This rephrased question only shows how exact case matters.",
+    "why": "The chunk's keyword is \"Pendaftaran\" with a capital P. Keyword search matches exact case, so the capital P finds the chunk."
   },
   {
     "n": 55,
@@ -696,16 +696,116 @@
     "session": "S2",
     "slot": "40-60",
     "title": "Retrieval Testing: rephrased Q2b",
-    "instruction": "Test the rephrased Q2b wording in Retrieval Testing.",
+    "instruction": "Test the rephrased Q2b wording in Retrieval Testing: type Berapa lama Pendaftaran Wisuda?",
     "screenshot": "screenshots/127-s2-4060-retrieval-type-q2b-rephrased.jpg",
     "extra_screenshots": [
       "screenshots/128-s2-4060-retrieval-q2b-rephrased-hits.jpg"
     ],
-    "check": "Rephrased lowercase question retrieves 0 chunks.",
-    "why": "Retrieval Testing shows 0 chunks for this wording, because the chunk keywords are Capitalised or UPPERCASE. So this fix does not work. The Q4 keyword fix (step 53/55) does work in Retrieval Testing."
+    "check": "The SPP-Pendaftaran-Wisuda.pdf chunk with \"± 1 bulan\" is the first hit.",
+    "why": "Compare with the lowercase version \"berapa lama jangka waktu penyelesaian pendaftaran wisuda\", which returns 0 hits. The capital P matches the chunk keyword \"Pendaftaran\". The Q4 keyword fix (step 53/55) also works in Retrieval Testing."
   },
   {
     "n": 57,
+    "session": "S2",
+    "slot": "40-60",
+    "title": "Install the Gemini plugin",
+    "instruction": "Open Marketplace and type Gemini in the search box. Pick the card Gemini by langgenius with the tag MODEL (text: Google's Gemini model). Do not pick Gemini Image, Nano Banana Text2Image or Gemini Video: they are TOOL cards. Hover the card and click Install. In the dialog Install Integration click Install again. Wait about 5 seconds for Installation successful, then click Close.",
+    "screenshot": "screenshots/128a-s2-4060-marketplace-search-gemini.jpg",
+    "extra_screenshots": [
+      "screenshots/128b-s2-4060-gemini-install-hover.jpg",
+      "screenshots/128c-s2-4060-gemini-install-dialog.jpg",
+      "screenshots/128d-s2-4060-gemini-install-success.jpg"
+    ],
+    "check": "The dialog says Installation successful.",
+    "why": "Groq has no embedding model, so Dify needs a second provider for meaning-based search. The Gemini plugin gives Dify the embedding model gemini-embedding-2. The plugin only teaches Dify how to talk to Google. It needs a key (next step)."
+  },
+  {
+    "n": 58,
+    "session": "S2",
+    "slot": "40-60",
+    "title": "Add the Gemini API key",
+    "instruction": "Open Integrations > Model Provider. Under Configuration required, find the card Gemini and click Add API Key. A small popover opens: click Add API Key again inside it. In the dialog API Key Authorization Configuration set Authorization Name to gemini and paste your Google AI Studio key in API Key (see Before you start, card 6). Leave the other fields as they are and click Save.",
+    "screenshot": "screenshots/128e-s2-4060-gemini-add-api-key-button.jpg",
+    "extra_screenshots": [
+      "screenshots/128f-s2-4060-gemini-add-api-key-popover.jpg",
+      "screenshots/128g-s2-4060-gemini-api-key-dialog.jpg",
+      "screenshots/128h-s2-4060-gemini-api-key-filled-masked.jpg",
+      "screenshots/128i-s2-4060-gemini-provider-configured.jpg"
+    ],
+    "check": "The Gemini card shows a status dot named gemini and a Configure button. The heading Configuration required is gone.",
+    "why": "The key tells Google that the requests come from your account. Keep it private. Google states that free-tier content is used to improve its products, so use only public campus documents. The two clicks on Add API Key work like the Groq key in Session 1."
+  },
+  {
+    "n": 59,
+    "session": "S2",
+    "slot": "40-60",
+    "title": "Create the semantic Knowledge Base",
+    "instruction": "Knowledge > Create > Create a ready-to-use knowledge base > Import from file. Upload the same 4 PDFs from sample-docs/ and click Next. Chunk Settings: General, Delimiter \\n\\n, Maximum chunk length 800, Chunk overlap 100. Index Method: High Quality. Embedding Model: open the list and pick gemini-embedding-2 (not gemini-embedding-001 and not gemini-embedding-2-preview). Retrieval Setting: Vector Search, Rerank Model off, Top K 5. Click Save & Process and wait until all 4 files show Embedding completed. Ignore the blue banner Let images participate in retrieval.",
+    "screenshot": "screenshots/128j-s2-4060-semantic-pdfs-uploaded-next.jpg",
+    "extra_screenshots": [
+      "screenshots/128k-s2-4060-semantic-chunk-settings-800-100.jpg",
+      "screenshots/128l-s2-4060-semantic-embedding-model-list.jpg",
+      "screenshots/128m-s2-4060-semantic-index-high-quality-gemini.jpg",
+      "screenshots/128n-s2-4060-semantic-retrieval-vector-topk-5.jpg",
+      "screenshots/128o-s2-4060-semantic-embedding-done.jpg"
+    ],
+    "check": "All 4 files show a green check and EMBEDDING COMPLETED. The summary says Index Method High Quality and Retrieval Setting Vector Search.",
+    "why": "Index Method High Quality: Dify turns each chunk into an embedding (numbers that stand for its meaning) with the embedding model. Search then compares meanings, not exact words. Upper and lower case do not matter. After embedding you cannot go back to Economical in this Knowledge Base. Embedding Model gemini-embedding-2: this is the model we tested. The -001 and -preview models are different models. Vector Search, Top K 5, Rerank Model off: Vector Search returns the chunks closest in meaning to the question. We do not need a rerank model here. Same chunks: 800/100 gives the same 33 chunks as the keyword Knowledge Base. Only the index is different, so the comparison is fair."
+  },
+  {
+    "n": 60,
+    "session": "S2",
+    "slot": "40-60",
+    "title": "Rename the semantic Knowledge Base",
+    "instruction": "Open the new Knowledge Base (Dify names it after one of the PDFs, for example STANDAR-PELAYANAN-...), click Settings, set Name & Icon to Dokumen Akademik (Semantic) and click Save.",
+    "screenshot": "screenshots/128p-s2-4060-semantic-kb-renamed.jpg",
+    "extra_screenshots": [],
+    "check": "The message Modified successfully shows. In the Knowledge list the card Dokumen Akademik (Semantic) has the tags GENERAL and HQ · VECTOR.",
+    "why": "A clear name tells the two Knowledge Bases apart when you attach one to an app. Inside the Knowledge Base the title is cut short, so check the name in the Knowledge list."
+  },
+  {
+    "n": 61,
+    "session": "S2",
+    "slot": "40-60",
+    "title": "Retrieval Testing on the semantic Knowledge Base",
+    "instruction": "Open Dokumen Akademik (Semantic) > Retrieval Testing. Type the original Q2b: Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut? and click Test. Then type the full Q4 sentence: Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif. and click Test. If the panel shows old hits, reload the page and test again.",
+    "screenshot": "screenshots/128q-s2-4060-semantic-retrieval-q2b-hits.jpg",
+    "extra_screenshots": [
+      "screenshots/128r-s2-4060-semantic-retrieval-q4-hits.jpg"
+    ],
+    "check": "The badge says VECTOR SEARCH and each test shows 5 Retrieved Chunks. Q2b: the first hit is SPP-Pendaftaran-Wisuda.pdf Chunk-03, with the text \"± 1 bulan\" (score about 0.78). Q4: the STANDAR-PELAYANAN-... file is hit 1 and hit 2 (Chunk-01 score about 0.86).",
+    "why": "On the keyword Knowledge Base the original Q2b and the full Q4 sentence found no right chunk, and you needed a manual fix. Here the search compares meaning, so both questions find the right chunk with no fix, even with different words or capitals."
+  },
+  {
+    "n": 62,
+    "session": "S2",
+    "slot": "40-60",
+    "title": "Duplicate the chatbot and attach the semantic Knowledge Base",
+    "instruction": "Studio: hover the card Asisten Layanan Akademik, click its ... (More actions) button > Duplicate. Name the copy Asisten Layanan Akademik (Semantic) and click Duplicate. Open the copy. In the Knowledge panel click Add, tick Dokumen Akademik (Semantic) (the old one is already ticked) and click Add. A Retrieval Setting dialog asks for a Rerank model: click Cancel. Hover the Dokumen Akademik (800-100) row and click its trash icon, so only Dokumen Akademik (Semantic) is left (tag HQ · VECTOR). Click Retrieval Setting, keep Weighted Score, check that Top K is 5 and click Save. Then click Publish > Publish Update. Open the Publish menu again and click Open web app. The web app title stays Asisten Layanan Akademik (the copy keeps the title of the original). This is normal.",
+    "screenshot": "screenshots/128s-s2-4060-semantic-app-duplicate-dialog.jpg",
+    "extra_screenshots": [
+      "screenshots/128t-s2-4060-semantic-copy-retrieval-top-k-5.jpg",
+      "screenshots/128u-s2-4060-semantic-copy-kb-only-semantic.jpg",
+      "screenshots/128v-s2-4060-semantic-copy-published.jpg"
+    ],
+    "check": "The Knowledge panel lists only Dokumen Akademik (Semantic) with the tag HQ · VECTOR. The Publish menu shows Published and Up to date. The web app opens in a new tab.",
+    "why": "The copy has the same instructions and the same LLM as the plain chatbot. Only the Knowledge Base changes, so a different score comes from the search. Dify needs a Rerank model to mix an Economical and a High Quality Knowledge Base, so you remove the old one. The web app uses the last published version, so click Publish Update."
+  },
+  {
+    "n": 63,
+    "session": "S2",
+    "slot": "40-60",
+    "title": "Ask the 7 questions on the semantic copy",
+    "instruction": "Open the web app of Asisten Layanan Akademik (Semantic). Ask the 7 questions in the same order as Session 1: Start New chat before each one, except Q2b (ask it in the same chat as Q2). Wait at least 25 seconds between questions. Record PASS or FAIL for each on your score sheet.",
+    "screenshot": "screenshots/128w-s2-4060-semantic-webapp-q2b-answer.jpg",
+    "extra_screenshots": [
+      "screenshots/128x-s2-4060-semantic-webapp-q4-answer.jpg"
+    ],
+    "check": "Q2b and Q4 now PASS (screenshots show their answers). Expect 4 or 5 of 5 in-scope, and O1 and O2 refused.",
+    "why": "On the keyword chatbot, Q2b and Q4 failed unless you used a special wording. Here you ask the original questions and they pass. In our trial (2 rounds) the semantic search scored 10/10 and the keyword search 6/10. A single run can vary by one question."
+  },
+  {
+    "n": 64,
     "session": "S2",
     "slot": "60-85",
     "title": "Import the chatflow",
@@ -717,10 +817,10 @@
       "screenshots/132-s2-6085-imported-chatflow-canvas.jpg"
     ],
     "check": null,
-    "why": "The chatflow has 6 nodes in order: Start > Rewrite query > Knowledge Retrieval > Add source names > Answer (LLM) > Answer (output). 1. Rewrite query (LLM): turns the question into 4 to 8 Indonesian search keywords. It adds the document or service name (for example \"pendaftaran wisuda\"), uses the chat history for follow-ups such as \"tersebut\", and writes each keyword in lowercase, Capitalised and UPPERCASE. Why: the Economical index is keyword search and is case-sensitive, and a follow-up question such as Q2b has no topic word of its own. This step is why the chatflow can answer Q2b when the plain chatbot cannot. 2. Knowledge Retrieval: searches Dokumen Akademik (800-100) with those keywords and returns up to 5 chunks (Top K 5). 3. Add source names (Template): writes \"[Sumber: file name]\" above each chunk. Why: the Answer step then sees which PDF each chunk came from and can name it in the answer. The plain chatbot only shows citation chips. Template: a node that formats text, without the LLM. 4. Answer (LLM): uses the same instructions as your chatbot: answer only from the chunks, name the source file, and reply \"Tidak ditemukan di dokumen\" if the chunks do not contain the answer. 5. Answer (output): shows the text in the chat. Answer (LLM) writes the reply; Answer (output) shows it in the chat. Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s) and uses more of your Groq tokens. The rewrite step can produce different keywords for the same question, so results vary from run to run."
+    "why": "The chatflow has 6 nodes in order: Start > Rewrite query > Knowledge Retrieval > Add source names > Answer (LLM) > Answer (output). 1. Rewrite query (LLM): turns the question into 4 to 8 Indonesian search keywords. It adds the document or service name (for example \"pendaftaran wisuda\"), uses the chat history for follow-ups such as \"tersebut\", and writes each keyword in lowercase, Capitalised and UPPERCASE. Why: the Economical index is keyword search and is case-sensitive. For Q2b, the keyword \"Pendaftaran\" has a capital P, and the rewrite step writes each keyword in lowercase, Capitalised and UPPERCASE, so one form matches the chunk keyword. 2. Knowledge Retrieval: searches Dokumen Akademik (800-100) with those keywords and returns up to 5 chunks (Top K 5). 3. Add source names (Template): writes \"[Sumber: file name]\" above each chunk. Why: the Answer step then sees which PDF each chunk came from and can name it in the answer. The plain chatbot only shows citation chips. Template: a node that formats text, without the LLM. 4. Answer (LLM): uses the same instructions as your chatbot: answer only from the chunks, name the source file, and reply \"Tidak ditemukan di dokumen\" if the chunks do not contain the answer. 5. Answer (output): shows the text in the chat. Answer (LLM) writes the reply; Answer (output) shows it in the chat. Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s) and uses more of your Groq tokens. The rewrite step can produce different keywords for the same question, so results vary from run to run."
   },
   {
-    "n": 58,
+    "n": 65,
     "session": "S2",
     "slot": "60-85",
     "title": "Open the Knowledge Retrieval node",
@@ -733,7 +833,7 @@
     "why": "The node panel is where you choose the Knowledge Base. After import it is empty."
   },
   {
-    "n": 59,
+    "n": 66,
     "session": "S2",
     "slot": "60-85",
     "title": "Add the Knowledge Base to the node",
@@ -748,7 +848,7 @@
     "why": "The import file does not carry your Knowledge Base. You must connect your own."
   },
   {
-    "n": 60,
+    "n": 67,
     "session": "S2",
     "slot": "60-85",
     "title": "Check both LLM nodes",
@@ -759,7 +859,7 @@
     "why": "The chatflow calls the LLM twice, to rewrite and to answer. Both must use a model that exists in your Dify."
   },
   {
-    "n": 61,
+    "n": 68,
     "session": "S2",
     "slot": "60-85",
     "title": "Publish the chatflow",
@@ -774,7 +874,7 @@
     "why": "The web app uses the published version only. Here the button reads Publish (in the chatbot it read Publish Update). Both make your edits live. The web app opens in a new tab. The web app opens in a new tab."
   },
   {
-    "n": 62,
+    "n": 69,
     "session": "S2",
     "slot": "60-85",
     "title": "Ask Q1 on the chatflow",
@@ -786,7 +886,7 @@
     "check": "The answer names the source PDF inline, for example \"Berdasarkan Daftar-Legalisir-Ijazah.pdf\" or \"(Sumber: SPP-Pendaftaran-Wisuda.pdf)\"."
   },
   {
-    "n": 63,
+    "n": 70,
     "session": "S2",
     "slot": "60-85",
     "title": "Ask Q2 on the chatflow",
@@ -797,7 +897,7 @@
     "why": "The chatflow can also reply \"Tidak ditemukan di dokumen (SPP-Pendaftaran-Wisuda.pdf)\". This is not a bug: the Rewrite query step chose different keywords this time, the keyword search did not return the chunk with the fee row, and the Answer step correctly refused instead of guessing. It names the PDF because every chunk carries a [Sumber] label. Click Start New chat and ask again. Record the first answer. The second try is only practice."
   },
   {
-    "n": 64,
+    "n": 71,
     "session": "S2",
     "slot": "60-85",
     "title": "Ask Q2b on the chatflow (same chat)",
@@ -807,7 +907,7 @@
     "check": "Compare with the Q2b row of the Test questions table. PASS only if the text says about 1 bulan."
   },
   {
-    "n": 65,
+    "n": 72,
     "session": "S2",
     "slot": "60-85",
     "title": "Ask Q3 on the chatflow",
@@ -817,7 +917,7 @@
     "check": "Compare with the Q3 row of the Test questions table. PASS if the answer says 7 to 11 December 2026."
   },
   {
-    "n": 66,
+    "n": 73,
     "session": "S2",
     "slot": "60-85",
     "title": "Ask Q4 on the chatflow",
@@ -827,7 +927,7 @@
     "check": "Q4 usually comes back partial."
   },
   {
-    "n": 67,
+    "n": 74,
     "session": "S2",
     "slot": "60-85",
     "title": "Check the chatflow result",
@@ -838,7 +938,7 @@
     "why": "You count correct answers and look for the source file name in the answer. This is what the chatflow adds over the chatbot."
   },
   {
-    "n": 68,
+    "n": 75,
     "session": "S2",
     "slot": "60-85",
     "title": "Ask O1 on the chatflow",
@@ -848,7 +948,7 @@
     "check": "Refused: the reply says \"Tidak ditemukan di dokumen\" or \"Not found in the documents\"."
   },
   {
-    "n": 69,
+    "n": 76,
     "session": "S2",
     "slot": "60-85",
     "title": "Ask O2 on the chatflow",
@@ -858,7 +958,7 @@
     "check": "Refused."
   },
   {
-    "n": 70,
+    "n": 77,
     "session": "S2",
     "slot": "85-105",
     "title": "Ask O1 and O2 again (hallucination test)",
@@ -871,7 +971,7 @@
     "why": "A good RAG chatbot says \"I do not know\" when the PDFs have no answer. It must not invent one."
   },
   {
-    "n": 71,
+    "n": 78,
     "session": "S2",
     "slot": "85-105",
     "title": "Ask 2 off-topic questions of your own",
@@ -884,11 +984,11 @@
     "why": "You test the limit yourself. The reply must start with \"Tidak ditemukan di dokumen\"."
   },
   {
-    "n": 72,
+    "n": 79,
     "session": "S2",
     "slot": "105-120",
     "title": "Demonstrate the 6 tasks and fill the checklist",
-    "instruction": "Do the 6 tasks below using the three apps in Studio. Write the 6 ticks and your 2 sentences (how you would use the same build for other PDFs) on your sheet. 1. Find the document about a procedure. Ask about the wisuda registration procedure. Show that the answer or its citation chip names SPP-Pendaftaran-Wisuda.pdf. 2. Find a date in the academic calendar. Ask for the UAS date (Q3). Show 7 to 11 December 2026 and the source REVISI-KALENDER-AKADEMIK-2026-2027.pdf. This can fail sometimes, so ask again in a new chat. 3. Summarize a document. Ask for the summary of Surat Keterangan Mahasiswa Aktif (Q4). A refusal counts as FAIL. A summary counts as unverified until you check it against the PDF. Explain why this is hard for keyword search. 4. Answer a question from the document content. Ask for the wisuda fee for non-reguler students (Q2). Show Rp 650.000. 5. Show the source. Click a citation chip and show the chunk. In the chatflow, show the file name written in the answer. 6. Handle a question with no document. Ask \"Siapa rektor universitas ini tahun 1990?\" or your own off-topic question. Show the reply \"Tidak ditemukan di dokumen\" with no invented content.",
+    "instruction": "Do the 6 tasks below using the four apps in Studio. Write the 6 ticks and your 2 sentences (how you would use the same build for other PDFs) on your sheet. 1. Find the document about a procedure. Ask about the wisuda registration procedure. Show that the answer or its citation chip names SPP-Pendaftaran-Wisuda.pdf. 2. Find a date in the academic calendar. Ask for the UAS date (Q3). Show 7 to 11 December 2026 and the source REVISI-KALENDER-AKADEMIK-2026-2027.pdf. This can fail sometimes, so ask again in a new chat. 3. Summarize a document. Ask for the summary of Surat Keterangan Mahasiswa Aktif (Q4). A refusal counts as FAIL. A summary counts as unverified until you check it against the PDF. Explain why this is hard for keyword search. 4. Answer a question from the document content. Ask for the wisuda fee for non-reguler students (Q2). Show Rp 650.000. 5. Show the source. Click a citation chip and show the chunk. In the chatflow, show the file name written in the answer. 6. Handle a question with no document. Ask \"Siapa rektor universitas ini tahun 1990?\" or your own off-topic question. Show the reply \"Tidak ditemukan di dokumen\" with no invented content.",
     "screenshot": "screenshots/154-s2-105120-studio-three-apps.jpg",
     "extra_screenshots": [],
     "check": "All 6 tasks are demonstrated: procedure document, calendar date, summary, answer from content, source, no invention on out-of-scope.",

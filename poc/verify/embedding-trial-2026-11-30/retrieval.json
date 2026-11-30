@@ -1,0 +1,535 @@
+{
+ "top_k": 5,
+ "kbs": {
+  "keyword": {
+   "name": "Trial Keyword (800-100)",
+   "id": "ae7e703a-8ab4-4285-970d-4c907b6d30dd",
+   "technique": "economy",
+   "method": "keyword_search"
+  },
+  "semantic": {
+   "name": "Trial Semantic (800-100)",
+   "id": "640b0dba-d806-486e-bd47-88c001e76d3b",
+   "technique": "high_quality",
+   "method": "semantic_search",
+   "embedding_model": "gemini-embedding-2",
+   "embedding_model_provider": "langgenius/gemini/google"
+  }
+ },
+ "indexing": {
+  "keyword": [
+   {
+    "document": "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf",
+    "doc_id": "52d531be-8849-4340-8a4c-88deda1bbe54",
+    "status": "completed",
+    "chunks": 2,
+    "completed_segments": 2,
+    "error": null,
+    "error_fields": {}
+   },
+   {
+    "document": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+    "doc_id": "b81057f6-e116-4e47-8a9d-f01eef5b3f5e",
+    "status": "completed",
+    "chunks": 20,
+    "completed_segments": 20,
+    "error": null,
+    "error_fields": {}
+   },
+   {
+    "document": "SPP-Pendaftaran-Wisuda.pdf",
+    "doc_id": "21a70966-67e3-4901-8422-97d8b6c02bec",
+    "status": "completed",
+    "chunks": 7,
+    "completed_segments": 7,
+    "error": null,
+    "error_fields": {}
+   },
+   {
+    "document": "Daftar-Legalisir-Ijazah.pdf",
+    "doc_id": "4ef33df8-97a6-4172-a1b5-e75c4daaff59",
+    "status": "completed",
+    "chunks": 4,
+    "completed_segments": 4,
+    "error": null,
+    "error_fields": {}
+   }
+  ],
+  "semantic": [
+   {
+    "document": "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf",
+    "doc_id": "2657a136-e29e-4b5b-8b0b-e37b017cfc0c",
+    "status": "completed",
+    "chunks": 2,
+    "completed_segments": 2,
+    "error": null,
+    "error_fields": {}
+   },
+   {
+    "document": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+    "doc_id": "b0400f4d-a998-422b-8d9d-827b4effc8de",
+    "status": "completed",
+    "chunks": 20,
+    "completed_segments": 20,
+    "error": null,
+    "error_fields": {}
+   },
+   {
+    "document": "SPP-Pendaftaran-Wisuda.pdf",
+    "doc_id": "82a8300b-62e3-43a0-b8ff-c66301bd55b5",
+    "status": "completed",
+    "chunks": 7,
+    "completed_segments": 7,
+    "error": null,
+    "error_fields": {}
+   },
+   {
+    "document": "Daftar-Legalisir-Ijazah.pdf",
+    "doc_id": "2d30b1a0-fd43-4ce3-be09-5f759036e3af",
+    "status": "completed",
+    "chunks": 4,
+    "completed_segments": 4,
+    "error": null,
+    "error_fields": {}
+   }
+  ]
+ },
+ "queries": [
+  {
+   "id": "Q1",
+   "text": "Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?"
+  },
+  {
+   "id": "Q2",
+   "text": "Berapa biaya pendaftaran wisuda untuk mahasiswa non reguler?"
+  },
+  {
+   "id": "Q2b",
+   "text": "Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut?"
+  },
+  {
+   "id": "Q3",
+   "text": "Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan?"
+  },
+  {
+   "id": "Q4",
+   "text": "Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif."
+  },
+  {
+   "id": "Q4lc",
+   "text": "surat keterangan mahasiswa aktif"
+  }
+ ],
+ "hits": {
+  "keyword": {
+   "Q1": [
+    {
+     "rank": 1,
+     "document": "Daftar-Legalisir-Ijazah.pdf",
+     "score": 0.0,
+     "content160": "Ijazah yang telah dilegalisasi\r 2. Transkrip Nilai yang telah di legalisasi\r 6\r Penanganan  Pengaduan dan  Saran\r Pengaduan, saran, dan masukan dapat langsung  ",
+     "content_full": "Ijazah yang telah dilegalisasi\r\n2. Transkrip Nilai yang telah di legalisasi\r\n6\r\nPenanganan \nPengaduan dan \nSaran\r\nPengaduan, saran, dan masukan dapat langsung \ndisampaikan melalui:\r\n1. Telepon : 031\r\n- 5947280\r\n2. Faks : 031\r\n- 5946114\r\n3. Email : baak@div.pens.ac.id\r\n4. Laman : \nhttp://online.mis.pens.ac.id/pengaduan.php 1\r\nPemohon\r\n2\r\nMelakukan \npembayaran ke \nBagian Keuangan\r\nBAAK melakukan \nproses legalisasi \nijazah/transkrip\r\n3\n![image](http://localhost:18080/files/38c95234-13c1-445e-a090-96a102034f73/file-preview)\n![image](http://localhost:18080/files/94749e26-50a9-4ea8-a58b-79d6ad7d93c2/file-preview)\n![image](http://localhost:18080/files/1f2b2bba-0ed0-41b0-9e4e-f86a3e131214/file-preview)"
+    },
+    {
+     "rank": 2,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.0,
+     "content160": "SDM yang memiliki kemampuan kerja di bidang  akademik  4. SDM yang memiliki ketelitian, kecekatan,  kesabaran, keramahan, dan integritas yang  tinggi  4 Pengawa",
+     "content_full": "SDM yang memiliki kemampuan kerja di bidang \nakademik \n4. SDM yang memiliki ketelitian, kecekatan, \nkesabaran, keramahan, dan integritas yang \ntinggi \n4 Pengawasan \nInternal \n1. Supervisi atasan langsung \n2. Dilaksanakan secara kontinu \n3. Konsistensi dalam memberikan teguran dan \nsanksi \n5 Jumlah \nPelaksana ± 9 Orang \n6 Jaminan \nPelayanan \n1. Surat Keputusan Direktur PENS tentang \nStandar Pelayanan Publik Tahun 2017 diberikan \nsecara transparan dan dapat \ndipertanggungjawabkan. \n2. Maklumat Pelayanan yang dipublikasikan secara"
+    },
+    {
+     "rank": 3,
+     "document": "Daftar-Legalisir-Ijazah.pdf",
+     "score": 0.0,
+     "content160": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 37\r L. STANDAR PELAYANAN LEGALISASI IJAZAH L.1 Penyampaian Pelayanan (Service Deli",
+     "content_full": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 37\r\nL. STANDAR PELAYANAN LEGALISASI IJAZAH L.1 Penyampaian Pelayanan (Service Delivery)\r\nNo Komponen Uraian 1\r\nPersyaratan \nPelayanan\r\n1. Pemohon merupakan alumni PENS.\r\n2. Menunjukkan Ijazah/Transkrip asli.\r\n2\r\nSistem, \nMekanisme, \ndan prosedur\r\n1. Pemohon melakukan pembayaran ke Bagian \nKeuangan dengan menunjukkan ijazah/transkrip \nasli.\r\n2. BAAK memproses legalisasi ijazah.\r\n3. Mahasiswa menerima fotocopy ijazah /transkrip\r\nnilai akademik yang telah dilegalisasi\r\n.\r\nCatatan :\r\nLegalisasi ijazah dan transkrip nilai akademik masing\r\n-\r\nmasing dibatasi maksimal 5 lembar.\r\n3\r\nJangka Waktu \nPenyelesaian Maks 3 hari\r\n4 Biaya/Tarif\r\nT\r\ni\r\nd\r\na\r\nk\r\nd\r\ni\r\np\r\nu\r\nn\r\ng\r\nu\r\nt\r\nb\r\ni\r\nay\r\na\r\n5\r\nProduk \nPelayanan\r\n1."
+    },
+    {
+     "rank": 4,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.0,
+     "content160": "3. Menyerahkan berkas kelengkapan ke BAAK sesuai  dengan jadwal yang ditentukan untuk digunakan  sebagai pendataan dan pembuatan ijazah oleh  BAAK.  4. Mahasisw",
+     "content_full": "3. Menyerahkan berkas kelengkapan ke BAAK sesuai \ndengan jadwal yang ditentukan untuk digunakan \nsebagai pendataan dan pembuatan ijazah oleh \nBAAK. \n4. Mahasiswa melakukan verifikasi data dan \npenandatangan ijazah sesuai dengan jadwal yang \ntelah ditetapkan. \n5. Mahasiswa terdaftar sebagai peserta wisuda."
+    },
+    {
+     "rank": 5,
+     "document": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+     "score": 0.0,
+     "content160": "28 Januari 2028 Pembayaran UKT dan daftar ulang online Semester Genap 2027/2028  03 s.d. 07 Januari 2028 Ujian Tesis (S2), Progres (S2) dan Tesis Akhir (S2)  10",
+     "content_full": "28 Januari 2028 Pembayaran UKT dan daftar ulang online Semester Genap 2027/2028 \n03 s.d. 07 Januari 2028 Ujian Tesis (S2), Progres (S2) dan Tesis Akhir (S2) \n10 s.d. 14 Januari 2028 Ujian Tesis (S3), Progres (S3) dan Tesis Akhir (S3) \n03 Januari s.d. 11 Februari 2028 Perkuliahan semester antara Semester Gasal 2027/2028 dan Evaluasi Akhir \nSemester \n17 Januari 2028 Rabid 1 Yudisium Semester Gasal 2027/2028 \n21 Januari 2028 Senat : Yudisium Semester Gasal 2027/2028 \n31 Januari s.d. 04 Februari 2028 Perwalian dan Pengisian FRS Semester Genap 2027/2028 \n7 FEBRUARI2028 \n11 Februari 2028 Nilai Semester Antara ditutup pukul 23.59 WIB \n14 Februari 2028 Rabid 1 Semester Antara Gasal 2027/2028 \n14 Februari 2028 Awal Kuliah Semester Genap 2027/2028 \n14 s.d."
+    }
+   ],
+   "Q2": [
+    {
+     "rank": 1,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.0,
+     "content160": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 34\r No Komponen Uraian  4 Biaya/Tarif  - Tidak dipungut biayabagi mahasiswa yang P",
+     "content_full": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 34\r\nNo Komponen Uraian \n4 Biaya/Tarif \n- Tidak dipungut biayabagi mahasiswa yang Program \nD3/D4 Reguler dan S2. \n- Rp. 650.000,- bagi mahasiswa non reguler \n5 Produk \nPelayanan Ijazah Asli (diberikan pada saat prosesi wisuda) \n6 \nPenanganan \nPengaduan dan \nSaran \nPengaduan, saran, dan masukan dapat langsung \ndisampaikan melalui: \n1. Telepon : 031- 5947280 \n2. Faks : 031- 5946114 \n3. Email : baak@div.pens.ac.id \n4."
+    }
+   ],
+   "Q2b": [],
+   "Q3": [
+    {
+     "rank": 1,
+     "document": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+     "score": 0.0,
+     "content160": "21 Mei 2027 Kerja Praktek 5 bulan  28 Desember 2026 s.d. 30 Desember  2026  Pembayaran Biaya ,Perwalian dan pengisian FRS Semester Antara Semester  Gasa1 2026/2",
+     "content_full": "21 Mei 2027 Kerja Praktek 5 bulan \n28 Desember 2026 s.d. 30 Desember \n2026 \nPembayaran Biaya ,Perwalian dan pengisian FRS Semester Antara Semester \nGasa1 2026/2027 \n28 Desember 2026 s.d. 31 Desember \n2026 \nUjian PA, PA-1, dan SPPA \n6 JANUARI2027 \n04 s.d. 08 Januari 2027 Ujian Tesis (S2); Progress (S2); Tesis Akhir (S2) \n04 Januari s.d. 12 Februari 2027 Perkuliahan Semester Antara dan Evaluasi Akhir Semester \n11 s.d. 15 Januari 2027 Ujian Tesis (S3); Progress (S3); Tesis Akhir (S3) \n18 Januari 2027 Rabid 1 : Yudisium Semester Gasal 2026/2027 \n18 Januari s.d 05 Februari 2027 Pembayaran UKT dan daftar ulang online Semester Genap 2026/2027 \n21 Januari 2026 Senat : Yudisium Semester Gasal 2026/2027 \nSEMESTER GENAP 2026/2027 \n1 FEBRUARI2027 \n08 s.d."
+    },
+    {
+     "rank": 2,
+     "document": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+     "score": 0.0,
+     "content160": "14 Agustus 2026 Perkuliahan Semester Antara  10 s.d 14 Agustus 2026 Perwalian dan Pengisian FRS Semester Gasal 2026/2027  14 Agustus 2026 Nilai Semester Antara ",
+     "content_full": "14 Agustus 2026 Perkuliahan Semester Antara \n10 s.d 14 Agustus 2026 Perwalian dan Pengisian FRS Semester Gasal 2026/2027 \n14 Agustus 2026 Nilai Semester Antara ditutup pukul 23.59 WIB \n18 Agustus 2026 Rabid 1 : Hasil Pembelajaran Semester Antara Genap 2025/2026 \n20 Agustus 2026 Senat : Hasil Pembelajaran Semester Antara Genap 2025/2026 \n21 Agustus 2026 Penerimaan Senat untuk mahasiswa Baru \n24 Agustus 2026 Awal Kuliah Semester Gasal 2026/2027 \n25 s.d 28 Agustus 2026 Pekan 1 : Perkuliahan Semester Gasal 2026/2027 \n31 Agustus s.d 02 Oktober 2026 Pekan 2 s.d 6 : Perkuliahan Semester Gasal 2026/2027 \n2 SEPTEMBER 2026 \n31 Agustus s.d 04 September 2026 Batas Akhir perubahan Mata Kuliah \n27 September s.d 02 Oktober 2026 Drop FRS (Pembatalan Mata Kuliah) \n3 OKTOBER 2026 \n05 s.d."
+    },
+    {
+     "rank": 3,
+     "document": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+     "score": 0.0,
+     "content160": "30 Oktober 2026 Pekan 7 s.d. 10 : Perkuliahan Semester Gasal 2026/2027  17 Oktober 2026 Rencana Wisuda ke 27  12 s.d. 16 Oktober 2026 Evaluasi Tengah Semester G",
+     "content_full": "30 Oktober 2026 Pekan 7 s.d. 10 : Perkuliahan Semester Gasal 2026/2027 \n17 Oktober 2026 Rencana Wisuda ke 27 \n12 s.d. 16 Oktober 2026 Evaluasi Tengah Semester Gasal 2026/2027 \n4 NOVEMBER 2026 \n02 s.d 27 November 2026 Pekan 11 s.d. 14 : Perkuliahan Semester Gasal 2026/2027 \n5 DESEMBER 2026 \n30 November s.d 04 Desember 2026 Praktikum Minggu ke 15 \n07 s.d 11 Desember 2026 Ujian Akhir Semester (UAS) \n14 s.d. 18 Desember 2026 Pengganti Praktikum Minggu Ke 16 \n18 Desember 2026 Nilai ditutup pukul 23.59 WIB \n21 Desember 2026 Rabid 1 : Hasil Pembelajaran Gasal 2026/2027 \n21 s.d. 23 Desember 2026 Seminar Kerja Praktek 5 bulan \n23 Desember 2026 Batas Nilai Seminar Kerja Praktek 5 bulan \n23 Desember 2026 Senat : Hasil Pembelajaran Gasal 2026/2027 \n28 Desember 2026 s.d."
+    },
+    {
+     "rank": 4,
+     "document": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+     "score": 0.0,
+     "content160": "6 JULI2027  02 Juli 2027 Batas Nilai Seminar Kerja Praktek 5 bulan  02 Juli 2027 Senat : Hasil Pembelajaran Semester Genap 2026/2027  05 Juli s.d. 19 November 2",
+     "content_full": "6 JULI2027 \n02 Juli 2027 Batas Nilai Seminar Kerja Praktek 5 bulan \n02 Juli 2027 Senat : Hasil Pembelajaran Semester Genap 2026/2027 \n05 Juli s.d. 19 November 2027 Kerja Praktek 5 bulan \n05 s.d. 07 Juli 2027 Pembayaran Biaya, Perwalian dan pengisian FRS Semester Antara Semester \nGenap 2026/2027 \n05 s.d. 16 Juli 2027 Ujian PA, PA 1 dan SPPA \n05 Juli s.d. 13 Agustus 2027 Perkuliahan Semester Antara Genap 2025/2026 \n19 s.d. 23 Juli 2027 Ujian Tesis (S2) ; Progress (S2); Tesis Akhir (S2) \n12 Juli s.d. 06 Agustus 2027 Pembayaran UKT dan daftar clang online Semester Gasal 2026/2027 \n20 s.d. 23 Juli 2027 Final Project Competisi ( FPC ) \n26 s.d. 30 Juli 2027 Ujian Tesis (S3) ; Progress (S3); Tesis Akhir (S3) \n26 Juli 2027 Rabid."
+    },
+    {
+     "rank": 5,
+     "document": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+     "score": 0.0,
+     "content160": "09 April 2027 Batas Akhir Pembatalan Mata Kuliah (Pembatalan Mata Kuliah) - -\r 05 s.d 30 April 2027 Pekan 6 s.d 9 : Perkuliahan Semester Genap 2026/2027  19 s.d",
+     "content_full": "09 April 2027 Batas Akhir Pembatalan Mata Kuliah (Pembatalan Mata Kuliah) - -\r\n05 s.d 30 April 2027 Pekan 6 s.d 9 : Perkuliahan Semester Genap 2026/2027 \n19 s.d 23 April P 2027 Evaluasi Ten ah Semester Genap 2026 2027 ~O\r\n~KpN~irvc` \ng \n4 MEI 2027 P /\r\n03 s.d. 28 Mei 2026 Pekan 10 s.d. 13 : Perkuliahan Semester Genap 2026/2027 z \n5 JUNI 2027 \n31 Mei s.d. 11 Juni 2027 Pekan 14 s.d. 15 : Perkuliahan Semester Genap 2026/2027 \n14 s.d. 18 Juni 2027 Ujian Akhir Semester (UAS) o21 s.d. 25 Juni 2027 Pengganti Praktikum Minggu ke 16 c , \n25 Juni 2027 Nilai ditutup pukul 23.59 WIB r\r\n28 Juni 2027 Rabid 1 : Hasil Pembelajaran Semester Genap 2026/20 \n28 Juni s.d. 02 Juli 2027 Seminar Kerja Praktek 5 bulan\n![image](http://localhost:18080/files/42d2435a-47c4-40a7-8896-9d523a4d6d0b/file-preview)"
+    }
+   ],
+   "Q4": [
+    {
+     "rank": 1,
+     "document": "Daftar-Legalisir-Ijazah.pdf",
+     "score": 0.0,
+     "content160": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 38\r L.2 Pengelolaan Pelayanan (Manufacturing)\r No Komponen Uraian 1 Dasar Hukum\r K",
+     "content_full": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 38\r\nL.2 Pengelolaan Pelayanan (Manufacturing)\r\nNo Komponen Uraian 1 Dasar Hukum\r\nKeputusan Direktur Politeknik Elektronika Negeri \nSurabaya Nomor:.... Tentang \nStandar \nPelayanan Di \nLingkungan Politeknik Elektronika Negeri \nSurabaya.\r\n2\r\nSarana, \nPrasarana, \ndan/atau \nfasilitas\r\n1. Ruang Tunggu Administrasi\r\n2. Mesin fotocopy\r\n3\r\nKompetensi \nPelaksana\r\n1. SDM yang memiliki kewenangan dalam bidang \nakademik dan keuangan\r\n2. SDM yang memiliki kemampuan kerja di bidang \nakademik dan keuangan\r\n3. SDM yang memiliki ketelitian, kecekatan, \nkesabaran, keramahan, dan integritas yang \ntinggi\r\n4\r\nPengawasan \nInternal\r\n1. Supervisi atasan langsung\r\n2. Dilaksanakan secara kontinu\r\n3."
+    },
+    {
+     "rank": 2,
+     "document": "Daftar-Legalisir-Ijazah.pdf",
+     "score": 0.0,
+     "content160": "Supervisi atasan langsung\r 2. Dilaksanakan secara kontinu\r 3. Konsistensi dalam memberikan teguran dan  sanksi\r 5\r Jumlah  Pelaksana\r 1. Penanggung Jawab : 1 Or",
+     "content_full": "Supervisi atasan langsung\r\n2. Dilaksanakan secara kontinu\r\n3. Konsistensi dalam memberikan teguran dan \nsanksi\r\n5\r\nJumlah \nPelaksana\r\n1. Penanggung Jawab : 1 Orang\r\n2.\r\nStaff : 2 Orang\r\n6\r\nJaminan \nPelayanan\r\n1. Surat Keputusan Direktur PENS tentang \nStandar Pelayanan Publik Tahun 2017 diberikan \nsecara transparan dan dapat \ndipertanggungjawabkan.\r\n2. Maklumat Pelayanan yang dipublikasikan secara \nluas dan dapat dipertanggungjawabkan.\r\n7\r\nJaminan \nKeamanan dan \nkeselamatan \npelayanan\r\nSurat Keputusan Direktur PENS tentang Standar Pelayanan Publik Tahun 2017 yang dijamin \nkeabsahannnya.\r\n8\r\nEvaluasi Kinerja \nPelaksana\r\nEvaluasi penerapan standar pelayanan ini \ndilakukan minimal 2 kali dalam satu tahun. \nSelanjutnya dilakukan perbaikan untuk menjaga \ndan meningkatkan kinerja pelayanan."
+    },
+    {
+     "rank": 3,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.0,
+     "content160": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 35\r No Komponen Uraian  luas dan dapat dipertanggungjawabkan.  7  Jaminan  Keamana",
+     "content_full": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 35\r\nNo Komponen Uraian \nluas dan dapat dipertanggungjawabkan. \n7 \nJaminan \nKeamanan dan \nkeselamatan \npelayanan \n1. Surat Keputusan Direktur PENS tentang \nStandar Pelayanan Publik Tahun 2017 yang \ndijamin keabsahannnya. \n2. Bebas dari praktik percaloan dan gratifikasi \n8 Evaluasi Kinerja \nPelaksana \nEvaluasi penerapan standar pelayanan ini \ndilakukan minimal 2 kali dalam satu tahun. \nSelanjutnya dilakukan perbaikan untuk menjaga \ndan meningkatkan kinerja pelayanan."
+    },
+    {
+     "rank": 4,
+     "document": "Daftar-Legalisir-Ijazah.pdf",
+     "score": 0.0,
+     "content160": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 37\r L. STANDAR PELAYANAN LEGALISASI IJAZAH L.1 Penyampaian Pelayanan (Service Deli",
+     "content_full": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 37\r\nL. STANDAR PELAYANAN LEGALISASI IJAZAH L.1 Penyampaian Pelayanan (Service Delivery)\r\nNo Komponen Uraian 1\r\nPersyaratan \nPelayanan\r\n1. Pemohon merupakan alumni PENS.\r\n2. Menunjukkan Ijazah/Transkrip asli.\r\n2\r\nSistem, \nMekanisme, \ndan prosedur\r\n1. Pemohon melakukan pembayaran ke Bagian \nKeuangan dengan menunjukkan ijazah/transkrip \nasli.\r\n2. BAAK memproses legalisasi ijazah.\r\n3. Mahasiswa menerima fotocopy ijazah /transkrip\r\nnilai akademik yang telah dilegalisasi\r\n.\r\nCatatan :\r\nLegalisasi ijazah dan transkrip nilai akademik masing\r\n-\r\nmasing dibatasi maksimal 5 lembar.\r\n3\r\nJangka Waktu \nPenyelesaian Maks 3 hari\r\n4 Biaya/Tarif\r\nT\r\ni\r\nd\r\na\r\nk\r\nd\r\ni\r\np\r\nu\r\nn\r\ng\r\nu\r\nt\r\nb\r\ni\r\nay\r\na\r\n5\r\nProduk \nPelayanan\r\n1."
+    },
+    {
+     "rank": 5,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.0,
+     "content160": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 33\r J. STANDAR PELAYANAN PENDAFTARAN WISUDA\r J.1 Penyampaian Pelayanan (Service De",
+     "content_full": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 33\r\nJ. STANDAR PELAYANAN PENDAFTARAN WISUDA\r\nJ.1 Penyampaian Pelayanan (Service Delivery) \nNo Komponen Uraian \n1 Persyaratan \nPelayanan \nMahasiswa D3/D4 dan S2 yang tercatat pada \npentapan kelulusan di SK Yudisium. \n2 \nSistem, \nMekanisme, \ndan prosedur \nKeterangan: \n1. Mahasiswa mengambil form Pendaftaran Wisuda di \nBAAK atau mengunduh Form Pendaftaran Wisuda \ndi http://www.pens.ac.id/layanan \n2. Mahasiswa melakukan langkah-langkah berikut: \na. Mengisi Form Pendaftaran Wisuda \nb. Melengkapi berkas wisuda meliputi: - Fotocopy Ijazah terakhir - Foto Hitam Putih 3x4 sebanyak 6 lembar \nc. Mengisi data wisudawan di \nhttps://online.mis.pens.ac.id/ untuk digunakan \nsebagai dataBuku Wisuda. \n3."
+    }
+   ],
+   "Q4lc": [
+    {
+     "rank": 1,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.0,
+     "content160": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 34\r No Komponen Uraian  4 Biaya/Tarif  - Tidak dipungut biayabagi mahasiswa yang P",
+     "content_full": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 34\r\nNo Komponen Uraian \n4 Biaya/Tarif \n- Tidak dipungut biayabagi mahasiswa yang Program \nD3/D4 Reguler dan S2. \n- Rp. 650.000,- bagi mahasiswa non reguler \n5 Produk \nPelayanan Ijazah Asli (diberikan pada saat prosesi wisuda) \n6 \nPenanganan \nPengaduan dan \nSaran \nPengaduan, saran, dan masukan dapat langsung \ndisampaikan melalui: \n1. Telepon : 031- 5947280 \n2. Faks : 031- 5946114 \n3. Email : baak@div.pens.ac.id \n4."
+    }
+   ]
+  },
+  "semantic": {
+   "Q1": [
+    {
+     "rank": 1,
+     "document": "Daftar-Legalisir-Ijazah.pdf",
+     "score": 0.7472307085990906,
+     "content160": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 37\r L. STANDAR PELAYANAN LEGALISASI IJAZAH L.1 Penyampaian Pelayanan (Service Deli",
+     "content_full": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 37\r\nL. STANDAR PELAYANAN LEGALISASI IJAZAH L.1 Penyampaian Pelayanan (Service Delivery)\r\nNo Komponen Uraian 1\r\nPersyaratan \nPelayanan\r\n1. Pemohon merupakan alumni PENS.\r\n2. Menunjukkan Ijazah/Transkrip asli.\r\n2\r\nSistem, \nMekanisme, \ndan prosedur\r\n1. Pemohon melakukan pembayaran ke Bagian \nKeuangan dengan menunjukkan ijazah/transkrip \nasli.\r\n2. BAAK memproses legalisasi ijazah.\r\n3. Mahasiswa menerima fotocopy ijazah /transkrip\r\nnilai akademik yang telah dilegalisasi\r\n.\r\nCatatan :\r\nLegalisasi ijazah dan transkrip nilai akademik masing\r\n-\r\nmasing dibatasi maksimal 5 lembar.\r\n3\r\nJangka Waktu \nPenyelesaian Maks 3 hari\r\n4 Biaya/Tarif\r\nT\r\ni\r\nd\r\na\r\nk\r\nd\r\ni\r\np\r\nu\r\nn\r\ng\r\nu\r\nt\r\nb\r\ni\r\nay\r\na\r\n5\r\nProduk \nPelayanan\r\n1."
+    },
+    {
+     "rank": 2,
+     "document": "Daftar-Legalisir-Ijazah.pdf",
+     "score": 0.732603132724762,
+     "content160": "Ijazah yang telah dilegalisasi\r 2. Transkrip Nilai yang telah di legalisasi\r 6\r Penanganan  Pengaduan dan  Saran\r Pengaduan, saran, dan masukan dapat langsung  ",
+     "content_full": "Ijazah yang telah dilegalisasi\r\n2. Transkrip Nilai yang telah di legalisasi\r\n6\r\nPenanganan \nPengaduan dan \nSaran\r\nPengaduan, saran, dan masukan dapat langsung \ndisampaikan melalui:\r\n1. Telepon : 031\r\n- 5947280\r\n2. Faks : 031\r\n- 5946114\r\n3. Email : baak@div.pens.ac.id\r\n4. Laman : \nhttp://online.mis.pens.ac.id/pengaduan.php 1\r\nPemohon\r\n2\r\nMelakukan \npembayaran ke \nBagian Keuangan\r\nBAAK melakukan \nproses legalisasi \nijazah/transkrip\r\n3\n![image](http://localhost:18080/files/67742857-895a-4fd4-8905-37c9cb723a90/file-preview)\n![image](http://localhost:18080/files/faf2e4e5-6432-48e8-9650-af38990d7595/file-preview)\n![image](http://localhost:18080/files/9053e0ab-fab1-485b-9dcd-1fda5d6c5551/file-preview)"
+    },
+    {
+     "rank": 3,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.6953743696212769,
+     "content160": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 34\r No Komponen Uraian  4 Biaya/Tarif  - Tidak dipungut biayabagi mahasiswa yang P",
+     "content_full": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 34\r\nNo Komponen Uraian \n4 Biaya/Tarif \n- Tidak dipungut biayabagi mahasiswa yang Program \nD3/D4 Reguler dan S2. \n- Rp. 650.000,- bagi mahasiswa non reguler \n5 Produk \nPelayanan Ijazah Asli (diberikan pada saat prosesi wisuda) \n6 \nPenanganan \nPengaduan dan \nSaran \nPengaduan, saran, dan masukan dapat langsung \ndisampaikan melalui: \n1. Telepon : 031- 5947280 \n2. Faks : 031- 5946114 \n3. Email : baak@div.pens.ac.id \n4."
+    },
+    {
+     "rank": 4,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.6796144247055054,
+     "content160": "5. Mahasiswa terdaftar sebagai peserta wisuda.  3 Jangka Waktu  Penyelesaian ± 1 bulan  1\r 3\r Mahasiswa\r 2\r 4\r Mengambil atau\r mengunduh Form  Pendaftaran Wisud",
+     "content_full": "5. Mahasiswa terdaftar sebagai peserta wisuda. \n3 Jangka Waktu \nPenyelesaian ± 1 bulan \n1\r\n3\r\nMahasiswa\r\n2\r\n4\r\nMengambil atau\r\nmengunduh Form \nPendaftaran Wisuda \nMengisi Form Pendaftaran, \nmelengkapi berkas, dan \nmengisi data wisudawan \nMenyerahkan\r\nberkas kelengkapan \nke BAAK \n3\r\n5\r\nVerifikasi data & \npenandatangan \nijazah \n![image](http://localhost:18080/files/0130f991-e152-4f08-b8d6-5dafe56d71c3/file-preview)\n![image](http://localhost:18080/files/5f430381-ab5f-4a86-9aeb-321931fc718d/file-preview)\n![image](http://localhost:18080/files/1fc850f5-49ed-4fbd-86f0-5c870e780432/file-preview)\n![image](http://localhost:18080/files/f8540db1-2799-4603-886c-4f9c1c17b20e/file-preview)\n![image](http://localhost:18080/files/9438eee9-1ac3-44fc-85af-eb9d304bea3f/file-preview)"
+    },
+    {
+     "rank": 5,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.6516648530960083,
+     "content160": "Telepon : 031- 5947280  2. Faks : 031- 5946114  3. Email : baak@div.pens.ac.id  4. Laman : https://lapor.go.id/ atau  http://online.mis.pens.ac.id/pengaduan.php",
+     "content_full": "Telepon : 031- 5947280 \n2. Faks : 031- 5946114 \n3. Email : baak@div.pens.ac.id \n4. Laman : https://lapor.go.id/ atau \nhttp://online.mis.pens.ac.id/pengaduan.php\r\nJ.2 Pengelolaan Pelayanan (Manufacturing) \nNo Komponen Uraian \n1 Dasar Hukum \nKeputusan Direktur Politeknik Elektronika Negeri \nSurabaya Nomor 4418/PL14/HM/2017 Tentang \nStandar Pelayanan Di Lingkungan Politeknik \nElektronika Negeri Surabaya \n2 \nSarana, \nPrasarana, \ndan/atau \nfasilitas \n1. Ruang Tunggu \n2. Komputer \n3. Printer \n4. Scanner \n3 Kompetensi \nPelaksana \n1. SDM yang memiliki kewenangan dalam \npelaksanaan wisuda \n2. SDM yang memilikikewenangan dalam bidang \nakademik \n3. SDM yang memiliki kemampuan kerja di bidang \nakademik \n4."
+    }
+   ],
+   "Q2": [
+    {
+     "rank": 1,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.6978808641433716,
+     "content160": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 34\r No Komponen Uraian  4 Biaya/Tarif  - Tidak dipungut biayabagi mahasiswa yang P",
+     "content_full": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 34\r\nNo Komponen Uraian \n4 Biaya/Tarif \n- Tidak dipungut biayabagi mahasiswa yang Program \nD3/D4 Reguler dan S2. \n- Rp. 650.000,- bagi mahasiswa non reguler \n5 Produk \nPelayanan Ijazah Asli (diberikan pada saat prosesi wisuda) \n6 \nPenanganan \nPengaduan dan \nSaran \nPengaduan, saran, dan masukan dapat langsung \ndisampaikan melalui: \n1. Telepon : 031- 5947280 \n2. Faks : 031- 5946114 \n3. Email : baak@div.pens.ac.id \n4."
+    },
+    {
+     "rank": 2,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.6878798007965088,
+     "content160": "5. Mahasiswa terdaftar sebagai peserta wisuda.  3 Jangka Waktu  Penyelesaian ± 1 bulan  1\r 3\r Mahasiswa\r 2\r 4\r Mengambil atau\r mengunduh Form  Pendaftaran Wisud",
+     "content_full": "5. Mahasiswa terdaftar sebagai peserta wisuda. \n3 Jangka Waktu \nPenyelesaian ± 1 bulan \n1\r\n3\r\nMahasiswa\r\n2\r\n4\r\nMengambil atau\r\nmengunduh Form \nPendaftaran Wisuda \nMengisi Form Pendaftaran, \nmelengkapi berkas, dan \nmengisi data wisudawan \nMenyerahkan\r\nberkas kelengkapan \nke BAAK \n3\r\n5\r\nVerifikasi data & \npenandatangan \nijazah \n![image](http://localhost:18080/files/0130f991-e152-4f08-b8d6-5dafe56d71c3/file-preview)\n![image](http://localhost:18080/files/5f430381-ab5f-4a86-9aeb-321931fc718d/file-preview)\n![image](http://localhost:18080/files/1fc850f5-49ed-4fbd-86f0-5c870e780432/file-preview)\n![image](http://localhost:18080/files/f8540db1-2799-4603-886c-4f9c1c17b20e/file-preview)\n![image](http://localhost:18080/files/9438eee9-1ac3-44fc-85af-eb9d304bea3f/file-preview)"
+    },
+    {
+     "rank": 3,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.683708906173706,
+     "content160": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 33\r J. STANDAR PELAYANAN PENDAFTARAN WISUDA\r J.1 Penyampaian Pelayanan (Service De",
+     "content_full": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 33\r\nJ. STANDAR PELAYANAN PENDAFTARAN WISUDA\r\nJ.1 Penyampaian Pelayanan (Service Delivery) \nNo Komponen Uraian \n1 Persyaratan \nPelayanan \nMahasiswa D3/D4 dan S2 yang tercatat pada \npentapan kelulusan di SK Yudisium. \n2 \nSistem, \nMekanisme, \ndan prosedur \nKeterangan: \n1. Mahasiswa mengambil form Pendaftaran Wisuda di \nBAAK atau mengunduh Form Pendaftaran Wisuda \ndi http://www.pens.ac.id/layanan \n2. Mahasiswa melakukan langkah-langkah berikut: \na. Mengisi Form Pendaftaran Wisuda \nb. Melengkapi berkas wisuda meliputi: - Fotocopy Ijazah terakhir - Foto Hitam Putih 3x4 sebanyak 6 lembar \nc. Mengisi data wisudawan di \nhttps://online.mis.pens.ac.id/ untuk digunakan \nsebagai dataBuku Wisuda. \n3."
+    },
+    {
+     "rank": 4,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.6598560810089111,
+     "content160": "3. Menyerahkan berkas kelengkapan ke BAAK sesuai  dengan jadwal yang ditentukan untuk digunakan  sebagai pendataan dan pembuatan ijazah oleh  BAAK.  4. Mahasisw",
+     "content_full": "3. Menyerahkan berkas kelengkapan ke BAAK sesuai \ndengan jadwal yang ditentukan untuk digunakan \nsebagai pendataan dan pembuatan ijazah oleh \nBAAK. \n4. Mahasiswa melakukan verifikasi data dan \npenandatangan ijazah sesuai dengan jadwal yang \ntelah ditetapkan. \n5. Mahasiswa terdaftar sebagai peserta wisuda."
+    },
+    {
+     "rank": 5,
+     "document": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+     "score": 0.6277440786361694,
+     "content160": "28 Januari 2028 Pembayaran UKT dan daftar ulang online Semester Genap 2027/2028  03 s.d. 07 Januari 2028 Ujian Tesis (S2), Progres (S2) dan Tesis Akhir (S2)  10",
+     "content_full": "28 Januari 2028 Pembayaran UKT dan daftar ulang online Semester Genap 2027/2028 \n03 s.d. 07 Januari 2028 Ujian Tesis (S2), Progres (S2) dan Tesis Akhir (S2) \n10 s.d. 14 Januari 2028 Ujian Tesis (S3), Progres (S3) dan Tesis Akhir (S3) \n03 Januari s.d. 11 Februari 2028 Perkuliahan semester antara Semester Gasal 2027/2028 dan Evaluasi Akhir \nSemester \n17 Januari 2028 Rabid 1 Yudisium Semester Gasal 2027/2028 \n21 Januari 2028 Senat : Yudisium Semester Gasal 2027/2028 \n31 Januari s.d. 04 Februari 2028 Perwalian dan Pengisian FRS Semester Genap 2027/2028 \n7 FEBRUARI2028 \n11 Februari 2028 Nilai Semester Antara ditutup pukul 23.59 WIB \n14 Februari 2028 Rabid 1 Semester Antara Gasal 2027/2028 \n14 Februari 2028 Awal Kuliah Semester Genap 2027/2028 \n14 s.d."
+    }
+   ],
+   "Q2b": [
+    {
+     "rank": 1,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.7797450423240662,
+     "content160": "5. Mahasiswa terdaftar sebagai peserta wisuda.  3 Jangka Waktu  Penyelesaian ± 1 bulan  1\r 3\r Mahasiswa\r 2\r 4\r Mengambil atau\r mengunduh Form  Pendaftaran Wisud",
+     "content_full": "5. Mahasiswa terdaftar sebagai peserta wisuda. \n3 Jangka Waktu \nPenyelesaian ± 1 bulan \n1\r\n3\r\nMahasiswa\r\n2\r\n4\r\nMengambil atau\r\nmengunduh Form \nPendaftaran Wisuda \nMengisi Form Pendaftaran, \nmelengkapi berkas, dan \nmengisi data wisudawan \nMenyerahkan\r\nberkas kelengkapan \nke BAAK \n3\r\n5\r\nVerifikasi data & \npenandatangan \nijazah \n![image](http://localhost:18080/files/0130f991-e152-4f08-b8d6-5dafe56d71c3/file-preview)\n![image](http://localhost:18080/files/5f430381-ab5f-4a86-9aeb-321931fc718d/file-preview)\n![image](http://localhost:18080/files/1fc850f5-49ed-4fbd-86f0-5c870e780432/file-preview)\n![image](http://localhost:18080/files/f8540db1-2799-4603-886c-4f9c1c17b20e/file-preview)\n![image](http://localhost:18080/files/9438eee9-1ac3-44fc-85af-eb9d304bea3f/file-preview)"
+    },
+    {
+     "rank": 2,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.7354974746704102,
+     "content160": "3. Menyerahkan berkas kelengkapan ke BAAK sesuai  dengan jadwal yang ditentukan untuk digunakan  sebagai pendataan dan pembuatan ijazah oleh  BAAK.  4. Mahasisw",
+     "content_full": "3. Menyerahkan berkas kelengkapan ke BAAK sesuai \ndengan jadwal yang ditentukan untuk digunakan \nsebagai pendataan dan pembuatan ijazah oleh \nBAAK. \n4. Mahasiswa melakukan verifikasi data dan \npenandatangan ijazah sesuai dengan jadwal yang \ntelah ditetapkan. \n5. Mahasiswa terdaftar sebagai peserta wisuda."
+    },
+    {
+     "rank": 3,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.7042471170425415,
+     "content160": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 33\r J. STANDAR PELAYANAN PENDAFTARAN WISUDA\r J.1 Penyampaian Pelayanan (Service De",
+     "content_full": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 33\r\nJ. STANDAR PELAYANAN PENDAFTARAN WISUDA\r\nJ.1 Penyampaian Pelayanan (Service Delivery) \nNo Komponen Uraian \n1 Persyaratan \nPelayanan \nMahasiswa D3/D4 dan S2 yang tercatat pada \npentapan kelulusan di SK Yudisium. \n2 \nSistem, \nMekanisme, \ndan prosedur \nKeterangan: \n1. Mahasiswa mengambil form Pendaftaran Wisuda di \nBAAK atau mengunduh Form Pendaftaran Wisuda \ndi http://www.pens.ac.id/layanan \n2. Mahasiswa melakukan langkah-langkah berikut: \na. Mengisi Form Pendaftaran Wisuda \nb. Melengkapi berkas wisuda meliputi: - Fotocopy Ijazah terakhir - Foto Hitam Putih 3x4 sebanyak 6 lembar \nc. Mengisi data wisudawan di \nhttps://online.mis.pens.ac.id/ untuk digunakan \nsebagai dataBuku Wisuda. \n3."
+    },
+    {
+     "rank": 4,
+     "document": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+     "score": 0.658033013343811,
+     "content160": "21 Mei 2027 Kerja Praktek 5 bulan  28 Desember 2026 s.d. 30 Desember  2026  Pembayaran Biaya ,Perwalian dan pengisian FRS Semester Antara Semester  Gasa1 2026/2",
+     "content_full": "21 Mei 2027 Kerja Praktek 5 bulan \n28 Desember 2026 s.d. 30 Desember \n2026 \nPembayaran Biaya ,Perwalian dan pengisian FRS Semester Antara Semester \nGasa1 2026/2027 \n28 Desember 2026 s.d. 31 Desember \n2026 \nUjian PA, PA-1, dan SPPA \n6 JANUARI2027 \n04 s.d. 08 Januari 2027 Ujian Tesis (S2); Progress (S2); Tesis Akhir (S2) \n04 Januari s.d. 12 Februari 2027 Perkuliahan Semester Antara dan Evaluasi Akhir Semester \n11 s.d. 15 Januari 2027 Ujian Tesis (S3); Progress (S3); Tesis Akhir (S3) \n18 Januari 2027 Rabid 1 : Yudisium Semester Gasal 2026/2027 \n18 Januari s.d 05 Februari 2027 Pembayaran UKT dan daftar ulang online Semester Genap 2026/2027 \n21 Januari 2026 Senat : Yudisium Semester Gasal 2026/2027 \nSEMESTER GENAP 2026/2027 \n1 FEBRUARI2027 \n08 s.d."
+    },
+    {
+     "rank": 5,
+     "document": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+     "score": 0.6575788855552673,
+     "content160": "12 Februari 2027 Perwalian dan Pengisian FRS Semester Genap 2026/2027  12 Februari 2027 Nilai Semester Antara ditutup pukul 23.59 WIB  15 Februari 2027 Rabid 1 ",
+     "content_full": "12 Februari 2027 Perwalian dan Pengisian FRS Semester Genap 2026/2027 \n12 Februari 2027 Nilai Semester Antara ditutup pukul 23.59 WIB \n15 Februari 2027 Rabid 1 : Hasil Pembelajaran Semester Antara Gasal 2026/2027 \n18 Februari 2027 Senat : Hasil Pembelajaran Semester Antara Gasal 2026/2027 \n22 Februari 2027 Awal Perkuliahan Semester Genap 2026/2027 \n22 s.d. 26 Februari 2027 Pekan 1 : Perkuliahan Semester Genap 2026/2027 \n2 MARET 2027 \n01 s.d 05 Maret 2027 Pekan 2 : Perkuliahan Semester Genap 2026/2027 \n01 s.d 05 Maret 2027 Batas Akhir Perubahan Mata Kuliah \n08 s.d 14 Maret 2027 \n15 Maret s.d 02 April 2027 \nPrakiraan Libur Akademik (Hari Raya Idul Fitri) \nPekan 3 s.d 5 Perkuliahan Semester Genap 2026/2027 \n3 APRIL 2027 \n03 April 2027 Rencana Wisuda ke 28 \n05 s.d."
+    }
+   ],
+   "Q3": [
+    {
+     "rank": 1,
+     "document": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+     "score": 0.8309357166290283,
+     "content160": "30 Oktober 2026 Pekan 7 s.d. 10 : Perkuliahan Semester Gasal 2026/2027  17 Oktober 2026 Rencana Wisuda ke 27  12 s.d. 16 Oktober 2026 Evaluasi Tengah Semester G",
+     "content_full": "30 Oktober 2026 Pekan 7 s.d. 10 : Perkuliahan Semester Gasal 2026/2027 \n17 Oktober 2026 Rencana Wisuda ke 27 \n12 s.d. 16 Oktober 2026 Evaluasi Tengah Semester Gasal 2026/2027 \n4 NOVEMBER 2026 \n02 s.d 27 November 2026 Pekan 11 s.d. 14 : Perkuliahan Semester Gasal 2026/2027 \n5 DESEMBER 2026 \n30 November s.d 04 Desember 2026 Praktikum Minggu ke 15 \n07 s.d 11 Desember 2026 Ujian Akhir Semester (UAS) \n14 s.d. 18 Desember 2026 Pengganti Praktikum Minggu Ke 16 \n18 Desember 2026 Nilai ditutup pukul 23.59 WIB \n21 Desember 2026 Rabid 1 : Hasil Pembelajaran Gasal 2026/2027 \n21 s.d. 23 Desember 2026 Seminar Kerja Praktek 5 bulan \n23 Desember 2026 Batas Nilai Seminar Kerja Praktek 5 bulan \n23 Desember 2026 Senat : Hasil Pembelajaran Gasal 2026/2027 \n28 Desember 2026 s.d."
+    },
+    {
+     "rank": 2,
+     "document": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+     "score": 0.7981120347976685,
+     "content160": "14 Agustus 2026 Perkuliahan Semester Antara  10 s.d 14 Agustus 2026 Perwalian dan Pengisian FRS Semester Gasal 2026/2027  14 Agustus 2026 Nilai Semester Antara ",
+     "content_full": "14 Agustus 2026 Perkuliahan Semester Antara \n10 s.d 14 Agustus 2026 Perwalian dan Pengisian FRS Semester Gasal 2026/2027 \n14 Agustus 2026 Nilai Semester Antara ditutup pukul 23.59 WIB \n18 Agustus 2026 Rabid 1 : Hasil Pembelajaran Semester Antara Genap 2025/2026 \n20 Agustus 2026 Senat : Hasil Pembelajaran Semester Antara Genap 2025/2026 \n21 Agustus 2026 Penerimaan Senat untuk mahasiswa Baru \n24 Agustus 2026 Awal Kuliah Semester Gasal 2026/2027 \n25 s.d 28 Agustus 2026 Pekan 1 : Perkuliahan Semester Gasal 2026/2027 \n31 Agustus s.d 02 Oktober 2026 Pekan 2 s.d 6 : Perkuliahan Semester Gasal 2026/2027 \n2 SEPTEMBER 2026 \n31 Agustus s.d 04 September 2026 Batas Akhir perubahan Mata Kuliah \n27 September s.d 02 Oktober 2026 Drop FRS (Pembatalan Mata Kuliah) \n3 OKTOBER 2026 \n05 s.d."
+    },
+    {
+     "rank": 3,
+     "document": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+     "score": 0.7882674932479858,
+     "content160": "21 Mei 2027 Kerja Praktek 5 bulan  28 Desember 2026 s.d. 30 Desember  2026  Pembayaran Biaya ,Perwalian dan pengisian FRS Semester Antara Semester  Gasa1 2026/2",
+     "content_full": "21 Mei 2027 Kerja Praktek 5 bulan \n28 Desember 2026 s.d. 30 Desember \n2026 \nPembayaran Biaya ,Perwalian dan pengisian FRS Semester Antara Semester \nGasa1 2026/2027 \n28 Desember 2026 s.d. 31 Desember \n2026 \nUjian PA, PA-1, dan SPPA \n6 JANUARI2027 \n04 s.d. 08 Januari 2027 Ujian Tesis (S2); Progress (S2); Tesis Akhir (S2) \n04 Januari s.d. 12 Februari 2027 Perkuliahan Semester Antara dan Evaluasi Akhir Semester \n11 s.d. 15 Januari 2027 Ujian Tesis (S3); Progress (S3); Tesis Akhir (S3) \n18 Januari 2027 Rabid 1 : Yudisium Semester Gasal 2026/2027 \n18 Januari s.d 05 Februari 2027 Pembayaran UKT dan daftar ulang online Semester Genap 2026/2027 \n21 Januari 2026 Senat : Yudisium Semester Gasal 2026/2027 \nSEMESTER GENAP 2026/2027 \n1 FEBRUARI2027 \n08 s.d."
+    },
+    {
+     "rank": 4,
+     "document": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+     "score": 0.7877799868583679,
+     "content160": "12 Februari 2027 Perwalian dan Pengisian FRS Semester Genap 2026/2027  12 Februari 2027 Nilai Semester Antara ditutup pukul 23.59 WIB  15 Februari 2027 Rabid 1 ",
+     "content_full": "12 Februari 2027 Perwalian dan Pengisian FRS Semester Genap 2026/2027 \n12 Februari 2027 Nilai Semester Antara ditutup pukul 23.59 WIB \n15 Februari 2027 Rabid 1 : Hasil Pembelajaran Semester Antara Gasal 2026/2027 \n18 Februari 2027 Senat : Hasil Pembelajaran Semester Antara Gasal 2026/2027 \n22 Februari 2027 Awal Perkuliahan Semester Genap 2026/2027 \n22 s.d. 26 Februari 2027 Pekan 1 : Perkuliahan Semester Genap 2026/2027 \n2 MARET 2027 \n01 s.d 05 Maret 2027 Pekan 2 : Perkuliahan Semester Genap 2026/2027 \n01 s.d 05 Maret 2027 Batas Akhir Perubahan Mata Kuliah \n08 s.d 14 Maret 2027 \n15 Maret s.d 02 April 2027 \nPrakiraan Libur Akademik (Hari Raya Idul Fitri) \nPekan 3 s.d 5 Perkuliahan Semester Genap 2026/2027 \n3 APRIL 2027 \n03 April 2027 Rencana Wisuda ke 28 \n05 s.d."
+    },
+    {
+     "rank": 5,
+     "document": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+     "score": 0.7804759740829468,
+     "content160": "30 Juli 2027 Ujian Tesis (S3) ; Progress (S3); Tesis Akhir (S3)  26 Juli 2027 Rabid. 1 Yudisium Semester Genap 2026/2027  30 Juli 2027 Batas Nilai PA, PA1, SPPA",
+     "content_full": "30 Juli 2027 Ujian Tesis (S3) ; Progress (S3); Tesis Akhir (S3) \n26 Juli 2027 Rabid. 1 Yudisium Semester Genap 2026/2027 \n30 Juli 2027 Batas Nilai PA, PA1, SPPA, dan Tesis \n30 Juli 2027 Senat : Yudisium Semester Genap 2026/2027 \nSEMESTER GASAL 2027/2028 \n1 AGUSTUS 2027 \n09 s.d. 13 Agustus 2027 Perwalian dan Pengisian FRS Semester Gasal 2027/2028 \n13 Agustus 2027 Nilai Semester Antara ditutup pukul 23.59 WIB \n16 Agustus 2027 Rabid 1 : Semester Antara Genap 2026/2027 \n19 Agustus 2027 Senat Semester Antara Genap 2025/2026 \n20 Agustus 2027 Penerimaan Senat untuk mahasiswa Baru \n23 Agustus 2027 Awal Kuliah Semester Gasal 2027/2028 \n23 Agustus s.d. 03 September 2027 Pekan 1 dan 2 : Perkuliahan Semester Gasal 2027/2028 \n30 Agustus s.d."
+    }
+   ],
+   "Q4": [
+    {
+     "rank": 1,
+     "document": "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf",
+     "score": 0.8614854216575623,
+     "content160": "STANDAR PELAYANAN PEMBUATAN SURAT KETERANGAN MAHASISWA AKTIF\r No. Komponen Uraian\r 1. Persyaratan Pelayanan Terdaftar dan aktif sebagai mahasiswa\r 2.",
+     "content_full": "STANDAR PELAYANAN PEMBUATAN SURAT KETERANGAN MAHASISWA AKTIF\r\nNo. Komponen Uraian\r\n1. Persyaratan Pelayanan Terdaftar dan aktif sebagai mahasiswa\r\n2."
+    },
+    {
+     "rank": 2,
+     "document": "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf",
+     "score": 0.7155065536499023,
+     "content160": "Sistem, mekanisme dan  prosedur\r Pelayanan melalui Online.mis.pens.ac.id\r Mahasiswa entry data di  Online.mis.pens.ac.id\r Mhs mencetak dan menyerahkan  hasil en",
+     "content_full": "Sistem, mekanisme dan \nprosedur\r\nPelayanan melalui Online.mis.pens.ac.id\r\nMahasiswa entry data di \nOnline.mis.pens.ac.id\r\nMhs mencetak dan menyerahkan \nhasil entry Data di \nonline.mis.pens.ac.id\r\nAtau mhs mengirimkan file PDF\r\nKe staff BAK\r\nProses Tanda Tangan Pejabat\r\nYang berwenang\r\nDiserahkan/Dikirim Kembali ke\r\nmahasiswa\n![image](http://localhost:18080/files/a5896d1e-cad6-4bf5-aafd-62343c900cf6/file-preview)\n![image](http://localhost:18080/files/c0679d4b-cd26-46e4-9f8d-30f86de53885/file-preview)\n![image](http://localhost:18080/files/b763d968-b9a7-4fd5-8b7c-3fc25551a1e1/file-preview)\n![image](http://localhost:18080/files/064b64b5-db16-46c9-baad-46623c4ea3ef/file-preview)\n![image](http://localhost:18080/files/598281c8-091b-4d67-84ec-a11eec70ccdf/file-preview)"
+    },
+    {
+     "rank": 3,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.6959967017173767,
+     "content160": "SDM yang memiliki kemampuan kerja di bidang  akademik  4. SDM yang memiliki ketelitian, kecekatan,  kesabaran, keramahan, dan integritas yang  tinggi  4 Pengawa",
+     "content_full": "SDM yang memiliki kemampuan kerja di bidang \nakademik \n4. SDM yang memiliki ketelitian, kecekatan, \nkesabaran, keramahan, dan integritas yang \ntinggi \n4 Pengawasan \nInternal \n1. Supervisi atasan langsung \n2. Dilaksanakan secara kontinu \n3. Konsistensi dalam memberikan teguran dan \nsanksi \n5 Jumlah \nPelaksana ± 9 Orang \n6 Jaminan \nPelayanan \n1. Surat Keputusan Direktur PENS tentang \nStandar Pelayanan Publik Tahun 2017 diberikan \nsecara transparan dan dapat \ndipertanggungjawabkan. \n2. Maklumat Pelayanan yang dipublikasikan secara"
+    },
+    {
+     "rank": 4,
+     "document": "Daftar-Legalisir-Ijazah.pdf",
+     "score": 0.6826045513153076,
+     "content160": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 37\r L. STANDAR PELAYANAN LEGALISASI IJAZAH L.1 Penyampaian Pelayanan (Service Deli",
+     "content_full": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 37\r\nL. STANDAR PELAYANAN LEGALISASI IJAZAH L.1 Penyampaian Pelayanan (Service Delivery)\r\nNo Komponen Uraian 1\r\nPersyaratan \nPelayanan\r\n1. Pemohon merupakan alumni PENS.\r\n2. Menunjukkan Ijazah/Transkrip asli.\r\n2\r\nSistem, \nMekanisme, \ndan prosedur\r\n1. Pemohon melakukan pembayaran ke Bagian \nKeuangan dengan menunjukkan ijazah/transkrip \nasli.\r\n2. BAAK memproses legalisasi ijazah.\r\n3. Mahasiswa menerima fotocopy ijazah /transkrip\r\nnilai akademik yang telah dilegalisasi\r\n.\r\nCatatan :\r\nLegalisasi ijazah dan transkrip nilai akademik masing\r\n-\r\nmasing dibatasi maksimal 5 lembar.\r\n3\r\nJangka Waktu \nPenyelesaian Maks 3 hari\r\n4 Biaya/Tarif\r\nT\r\ni\r\nd\r\na\r\nk\r\nd\r\ni\r\np\r\nu\r\nn\r\ng\r\nu\r\nt\r\nb\r\ni\r\nay\r\na\r\n5\r\nProduk \nPelayanan\r\n1."
+    },
+    {
+     "rank": 5,
+     "document": "Daftar-Legalisir-Ijazah.pdf",
+     "score": 0.6715492010116577,
+     "content160": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 38\r L.2 Pengelolaan Pelayanan (Manufacturing)\r No Komponen Uraian 1 Dasar Hukum\r K",
+     "content_full": "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 38\r\nL.2 Pengelolaan Pelayanan (Manufacturing)\r\nNo Komponen Uraian 1 Dasar Hukum\r\nKeputusan Direktur Politeknik Elektronika Negeri \nSurabaya Nomor:.... Tentang \nStandar \nPelayanan Di \nLingkungan Politeknik Elektronika Negeri \nSurabaya.\r\n2\r\nSarana, \nPrasarana, \ndan/atau \nfasilitas\r\n1. Ruang Tunggu Administrasi\r\n2. Mesin fotocopy\r\n3\r\nKompetensi \nPelaksana\r\n1. SDM yang memiliki kewenangan dalam bidang \nakademik dan keuangan\r\n2. SDM yang memiliki kemampuan kerja di bidang \nakademik dan keuangan\r\n3. SDM yang memiliki ketelitian, kecekatan, \nkesabaran, keramahan, dan integritas yang \ntinggi\r\n4\r\nPengawasan \nInternal\r\n1. Supervisi atasan langsung\r\n2. Dilaksanakan secara kontinu\r\n3."
+    }
+   ],
+   "Q4lc": [
+    {
+     "rank": 1,
+     "document": "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf",
+     "score": 0.7966721057891846,
+     "content160": "STANDAR PELAYANAN PEMBUATAN SURAT KETERANGAN MAHASISWA AKTIF\r No. Komponen Uraian\r 1. Persyaratan Pelayanan Terdaftar dan aktif sebagai mahasiswa\r 2.",
+     "content_full": "STANDAR PELAYANAN PEMBUATAN SURAT KETERANGAN MAHASISWA AKTIF\r\nNo. Komponen Uraian\r\n1. Persyaratan Pelayanan Terdaftar dan aktif sebagai mahasiswa\r\n2."
+    },
+    {
+     "rank": 2,
+     "document": "STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf",
+     "score": 0.7120051383972168,
+     "content160": "Sistem, mekanisme dan  prosedur\r Pelayanan melalui Online.mis.pens.ac.id\r Mahasiswa entry data di  Online.mis.pens.ac.id\r Mhs mencetak dan menyerahkan  hasil en",
+     "content_full": "Sistem, mekanisme dan \nprosedur\r\nPelayanan melalui Online.mis.pens.ac.id\r\nMahasiswa entry data di \nOnline.mis.pens.ac.id\r\nMhs mencetak dan menyerahkan \nhasil entry Data di \nonline.mis.pens.ac.id\r\nAtau mhs mengirimkan file PDF\r\nKe staff BAK\r\nProses Tanda Tangan Pejabat\r\nYang berwenang\r\nDiserahkan/Dikirim Kembali ke\r\nmahasiswa\n![image](http://localhost:18080/files/a5896d1e-cad6-4bf5-aafd-62343c900cf6/file-preview)\n![image](http://localhost:18080/files/c0679d4b-cd26-46e4-9f8d-30f86de53885/file-preview)\n![image](http://localhost:18080/files/b763d968-b9a7-4fd5-8b7c-3fc25551a1e1/file-preview)\n![image](http://localhost:18080/files/064b64b5-db16-46c9-baad-46623c4ea3ef/file-preview)\n![image](http://localhost:18080/files/598281c8-091b-4d67-84ec-a11eec70ccdf/file-preview)"
+    },
+    {
+     "rank": 3,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.6665566563606262,
+     "content160": "3. Menyerahkan berkas kelengkapan ke BAAK sesuai  dengan jadwal yang ditentukan untuk digunakan  sebagai pendataan dan pembuatan ijazah oleh  BAAK.  4. Mahasisw",
+     "content_full": "3. Menyerahkan berkas kelengkapan ke BAAK sesuai \ndengan jadwal yang ditentukan untuk digunakan \nsebagai pendataan dan pembuatan ijazah oleh \nBAAK. \n4. Mahasiswa melakukan verifikasi data dan \npenandatangan ijazah sesuai dengan jadwal yang \ntelah ditetapkan. \n5. Mahasiswa terdaftar sebagai peserta wisuda."
+    },
+    {
+     "rank": 4,
+     "document": "SPP-Pendaftaran-Wisuda.pdf",
+     "score": 0.6541550159454346,
+     "content160": "5. Mahasiswa terdaftar sebagai peserta wisuda.  3 Jangka Waktu  Penyelesaian ± 1 bulan  1\r 3\r Mahasiswa\r 2\r 4\r Mengambil atau\r mengunduh Form  Pendaftaran Wisud",
+     "content_full": "5. Mahasiswa terdaftar sebagai peserta wisuda. \n3 Jangka Waktu \nPenyelesaian ± 1 bulan \n1\r\n3\r\nMahasiswa\r\n2\r\n4\r\nMengambil atau\r\nmengunduh Form \nPendaftaran Wisuda \nMengisi Form Pendaftaran, \nmelengkapi berkas, dan \nmengisi data wisudawan \nMenyerahkan\r\nberkas kelengkapan \nke BAAK \n3\r\n5\r\nVerifikasi data & \npenandatangan \nijazah \n![image](http://localhost:18080/files/0130f991-e152-4f08-b8d6-5dafe56d71c3/file-preview)\n![image](http://localhost:18080/files/5f430381-ab5f-4a86-9aeb-321931fc718d/file-preview)\n![image](http://localhost:18080/files/1fc850f5-49ed-4fbd-86f0-5c870e780432/file-preview)\n![image](http://localhost:18080/files/f8540db1-2799-4603-886c-4f9c1c17b20e/file-preview)\n![image](http://localhost:18080/files/9438eee9-1ac3-44fc-85af-eb9d304bea3f/file-preview)"
+    },
+    {
+     "rank": 5,
+     "document": "REVISI-KALENDER-AKADEMIK-2026-2027.pdf",
+     "score": 0.6522801518440247,
+     "content160": "KEDUA : Keputusan ini berlaku mulai tanggal ditetapkan dengan  ketentuan apabila dikemudian hari terdapat kekeliruan akan  diadakan pembetulan sebagaimana mesti",
+     "content_full": "KEDUA : Keputusan ini berlaku mulai tanggal ditetapkan dengan \nketentuan apabila dikemudian hari terdapat kekeliruan akan \ndiadakan pembetulan sebagaimana mestinya. \nDitet- ' Surabaya \nP.r (~ €. Oktober 026 \nKNIK EJ EKTRONIKA NEGERI SURABAYA, \nIRWANSYAH, S.T., M.Engc \nNIP. 197703182001121002 \n![image](http://localhost:18080/files/f6f4e54c-c150-4297-a3cf-54bd5aab74c3/file-preview)"
+    }
+   ]
+  }
+ },
+ "grades": {
+  "keyword": {
+   "Q1": {
+    "found": true,
+    "rank": 3
+   },
+   "Q2": {
+    "found": true,
+    "rank": 1
+   },
+   "Q2b": {
+    "found": false,
+    "rank": null
+   },
+   "Q3": {
+    "found": true,
+    "rank": 1
+   },
+   "Q4": {
+    "found": false,
+    "rank": null
+   },
+   "Q4lc": {
+    "found": false,
+    "rank": null
+   }
+  },
+  "semantic": {
+   "Q1": {
+    "found": true,
+    "rank": 1
+   },
+   "Q2": {
+    "found": true,
+    "rank": 1
+   },
+   "Q2b": {
+    "found": true,
+    "rank": 1
+   },
+   "Q3": {
+    "found": true,
+    "rank": 1
+   },
+   "Q4": {
+    "found": true,
+    "rank": 1
+   },
+   "Q4lc": {
+    "found": true,
+    "rank": 1
+   }
+  }
+ }
+}
