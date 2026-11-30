@@ -134,7 +134,9 @@ Tick Yes or No for each item.
 |---|---|---|
 | Docker is installed and `docker version` works | [ ] | [ ] |
 | Dify opens at http://localhost:18080 | [ ] | [ ] |
-| I have my own Groq account and API key | [ ] | [ ] |
-| I have a Google account and an AI Studio API key (for Session 2) | [ ] | [ ] |
+| I am 18 or older and have my own Groq account and API key | [ ] | [ ] |
+| I am 18 or older and have a Google AI Studio API key (optional, for Session 2) | [ ] | [ ] |
 | I cloned the workshop folder | [ ] | [ ] |
 | My laptop has 4 GB RAM or more | [ ] | [ ] |
+
+Under 18: tick No and tell the instructor. You will pair with a classmate.

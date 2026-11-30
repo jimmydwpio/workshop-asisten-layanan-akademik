@@ -94,8 +94,9 @@ Then open http://localhost:28080/install and follow Steps 2 to 5 below.
 - 15 GB free disk
 - Browser
 - Internet
-- Groq API key from https://console.groq.com/keys
-- Google AI Studio API key from https://aistudio.google.com/app/apikey (optional, only for the Session 2 semantic part)
+- Groq account and API key from https://console.groq.com/keys (18+, Groq terms)
+- Under 18: do not create Groq or Google accounts. Pair with a classmate aged 18 or older and use their Dify, Groq key and Google key for the whole workshop
+- Google AI Studio API key from https://aistudio.google.com/app/apikey (optional, 18+ only (Google terms), only for the Session 2 semantic part)
 
 ## Step 1. Install Dify (instructor does this once, students repeat before workshop)
 

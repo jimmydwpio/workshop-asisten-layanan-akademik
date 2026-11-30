@@ -4,7 +4,7 @@
 **Platform:** Dify Community Edition 1.19.0 + Groq API (openai/gpt-oss-120b) + Docker Compose\
 **Duration:** 2 sessions × 2 hours\
 **Method:** 100% hands-on, guided implementation\
-**Target:** University students, beginners welcome\
+**Target:** University students, beginners welcome. 18+ (Groq and Google terms); under-18 participants pair with an 18+ classmate\
 **Status:** Verified: POC on 2026-11-15, TUTORIAL.md followed in a browser three times (2026-11-16), then a blind rerun on a fresh install (2026-11-20, walkthrough-5: 0 blockers, fixes applied). See README.md and poc/verify/.
 
 ## **1. Workshop goals**
@@ -49,7 +49,7 @@ Same build, different PDFs. Replace the corpus with papers, theses, and e-books 
 ### **Required chatbot features**
 
 - Keyword document search in Session 1 (Groq has no embedding model)
-- Meaning-based (semantic) search with Gemini embeddings in Session 2
+- Meaning-based (semantic) search with Gemini embeddings in Session 2 (demonstrated; Google key, 18+ only)
 - Academic document Q&A
 - Document summarization (key points, may be partial)
 - Source references
@@ -132,8 +132,8 @@ Groq provides the LLM only. It has no embedding model, so Session 2 adds Google 
 - Docker Engine + Docker Compose
 - Internet connection
 - Modern web browser
-- Groq API key
-- Google AI Studio API key (Session 2, semantic search)
+- Groq API key (account holder 18+)
+- Google AI Studio API key (optional, 18+ only; Session 2, semantic search)
 - Measured: Dify stack uses ~1.65 GB RAM settled, ~2.8 GB at startup.
 - Download: ~8 GB of Docker images (took ~40 min in POC). Pull before the workshop.
 
@@ -152,6 +152,7 @@ Use one pre-tested Dify Compose configuration. Avoid building Docker images duri
 - Prepare tested Dify Docker Compose configuration.
 - Verify installation on 4-core / 4-GB Linux device.
 - Prepare Groq API setup instructions.
+- Check ages at registration. Form pairs for under-18 participants before Session 1.
 - Prepare sample academic PDFs.
 - Prepare sample theses and electronic documents.
 - Prepare expected chatbot questions and answers.
@@ -165,9 +166,9 @@ Use one pre-tested Dify Compose configuration. Avoid building Docker images duri
 - Install Docker Engine and Docker Compose.
 - Verify Docker daemon works.
 - Download workshop starter files.
-- Create your own Groq account and API key, and check it lists openai/gpt-oss-120b (GET https://api.groq.com/openai/v1/models). Each participant needs their own Groq account: limits (8K tokens/min, 200K tokens/day for gpt-oss-120b) are per account, shared by all its keys.
+- Create your own Groq account (18+) and API key, and check it lists openai/gpt-oss-120b (GET https://api.groq.com/openai/v1/models). Each participant needs their own Groq account: limits (8K tokens/min, 200K tokens/day for gpt-oss-120b) are per account, shared by all its keys.
 - Verify internet connection.
-- For the semantic part of Session 2, create a Google account and a Google AI Studio API key at https://aistudio.google.com/app/apikey. Google states that free-tier content is used to improve its products, so use only public campus documents. Limits are per Google project, not per key (live values: https://aistudio.google.com/rate-limit).
+- The Google AI Studio API key is optional and only for participants aged 18 or older (Google's Gemini API terms require 18+). Participants under 18 do not create a key: they pair with a classmate aged 18 or older, or watch the instructor demonstrate steps 57 to 63. Check ages at registration. For the semantic part of Session 2, create a Google account and a Google AI Studio API key at https://aistudio.google.com/app/apikey. Google states that free-tier content is used to improve its products, so use only public campus documents. Limits are per Google project, not per key (live values: https://aistudio.google.com/rate-limit).
 - Clone Dify 1.19.0, set DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN, FILES_URL, APP_WEB_URL, CONSOLE_API_URL and SERVICE_API_URL in .env, run docker compose pull and docker compose up -d, then run the plugin_daemon chown (see README.md Step 1).
 - Open Dify web interface.
 
@@ -180,9 +181,12 @@ Use one pre-tested Dify Compose configuration. Avoid building Docker images duri
 - Knowledge Base
 - PDF ingestion
 - RAG retrieval (keyword index in Session 1, semantic index in Session 2)
-- Semantic search with Gemini embeddings (Session 2)
 - Source references
 - Chatbot testing
+
+**Demonstrated in Session 2 (Google key, 18+ only)**
+
+- Semantic search with Gemini embeddings (steps 57 to 63)
 
 **Optional extension**
 
@@ -211,4 +215,4 @@ Every participant has working local chatbot, indexed academic documents, and can
 
 **Confidence:** 0.8 (POC passed: RAG 3/5 vs no-RAG 0/5, out-of-scope refused 2/2, citations present. Browser click path tested on fresh installs (walkthroughs 1 to 3 and 5); in-scope scores vary by about one question per run (plain chatbot 2/5 to 3/5). Open: academic paper corpus not tested).
 
-**Key caveats:** Keyword-only retrieval (Session 1) is weak on follow-up and whole-document summary questions. Semantic search with gemini-embedding-2 fixed both in our trial (2026-11-30, 2 rounds: semantic 10/10 vs keyword 6/10). Groq free-tier limits are per account (8K tokens/min, 200K tokens/day for gpt-oss-120b), not per key. Groq models verified on 2026-11-15: openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b, no llama models, no embedding models.
+**Key caveats:** Groq's Services Agreement requires users to be 18 or older, so under-18 participants use an 18+ classmate's account. Google's Gemini API terms require users to be 18 or older, with no school exception, so only participants aged 18+ create a Google key. Keyword-only retrieval (Session 1) is weak on follow-up and whole-document summary questions. Semantic search with gemini-embedding-2 fixed both in our trial (2026-11-30, 2 rounds: semantic 10/10 vs keyword 6/10). Groq free-tier limits are per account (8K tokens/min, 200K tokens/day for gpt-oss-120b), not per key. Groq models verified on 2026-11-15: openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b, no llama models, no embedding models.

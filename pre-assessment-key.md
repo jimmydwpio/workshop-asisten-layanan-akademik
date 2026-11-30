@@ -34,7 +34,8 @@ Key and scoring guide for pre-assessment.md. Do not hand this file to students.
 
 - Mostly 1 or 2 in Part A and Part B under 4: pair with a stronger student.
 - Mostly 3 or 4 in Part A and Part B 7 or higher: let them work alone. Ask them to help others after their own steps.
-- Part D has any "No": help with setup first, before Session 1 starts.
+- A "No" on the Groq row because of age: form a pair with a classmate aged 18 or older before Session 1.
+- Part D has any other "No": help with setup first, before Session 1 starts. Exception: a "No" on the Google row means pair the student with a classmate aged 18 or older for steps 57 to 63.
 - Others: work alone, and check progress at each step.
 
 ## Reuse after Session 2

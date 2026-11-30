@@ -709,7 +709,7 @@
     "session": "S2",
     "slot": "40-60",
     "title": "Install the Gemini plugin",
-    "instruction": "Open Marketplace and type Gemini in the search box. Pick the card Gemini by langgenius with the tag MODEL (text: Google's Gemini model). Do not pick Gemini Image, Nano Banana Text2Image or Gemini Video: they are TOOL cards. Hover the card and click Install. In the dialog Install Integration click Install again. Wait about 5 seconds for Installation successful, then click Close.",
+    "instruction": "If you are under 18 or have no Google key, pair with a classmate aged 18 or older, or watch the instructor do steps 57 to 63. Open Marketplace and type Gemini in the search box. Pick the card Gemini by langgenius with the tag MODEL (text: Google's Gemini model). Do not pick Gemini Image, Nano Banana Text2Image or Gemini Video: they are TOOL cards. Hover the card and click Install. In the dialog Install Integration click Install again. Wait about 5 seconds for Installation successful, then click Close.",
     "screenshot": "screenshots/128a-s2-4060-marketplace-search-gemini.jpg",
     "extra_screenshots": [
       "screenshots/128b-s2-4060-gemini-install-hover.jpg",
@@ -796,12 +796,12 @@
     "session": "S2",
     "slot": "40-60",
     "title": "Ask the 7 questions on the semantic copy",
-    "instruction": "Open the web app of Asisten Layanan Akademik (Semantic). Ask the 7 questions in the same order as Session 1: Start New chat before each one, except Q2b (ask it in the same chat as Q2). Wait at least 25 seconds between questions. Record PASS or FAIL for each on your score sheet.",
+    "instruction": "Open the web app of Asisten Layanan Akademik (Semantic). Ask the 7 questions in the same order as Session 1: Start New chat before each one, except Q2b (ask it in the same chat as Q2). Wait at least 25 seconds between questions. Record PASS or FAIL for each on your score sheet. Score the semantic copy only if you did the steps yourself.",
     "screenshot": "screenshots/128w-s2-4060-semantic-webapp-q2b-answer.jpg",
     "extra_screenshots": [
       "screenshots/128x-s2-4060-semantic-webapp-q4-answer.jpg"
     ],
-    "check": "Q2b and Q4 now PASS (screenshots show their answers). Expect 4 or 5 of 5 in-scope, and O1 and O2 refused.",
+    "check": "Q2b and Q4 now PASS (screenshots show their answers). Expect 4 or 5 of 5 in-scope, and O1 and O2 refused. A full summary still counts as PASS even if its last line says 'Tidak ditemukan di dokumen' about the file name.",
     "why": "On the keyword chatbot, Q2b and Q4 failed unless you used a special wording. Here you ask the original questions and they pass. In our trial (2 rounds) the semantic search scored 10/10 and the keyword search 6/10. A single run can vary by one question."
   },
   {
