@@ -307,7 +307,7 @@
     "session": "S1",
     "slot": "55-80",
     "title": "Check the citation chip",
-    "instruction": "Type Q1 (Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?) and press Enter. A citation chip must appear. Click the chip to see the source chunk text. This is a practice question. You record your score from step 26 on.",
+    "instruction": "Type Q1 (Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?) and press Enter. A citation chip must appear. Click the chip to see the source chunk text. This is a practice question. You record your score from step 26 on. A collapsed line Thought (...) shows above the answer. Ignore it. Judge the answer text below it.",
     "screenshot": "screenshots/060-s1-5580-web-app-type-question.jpg",
     "extra_screenshots": [
       "screenshots/061-s1-5580-check-answer-citation-chip.jpg",
@@ -322,7 +322,7 @@
     "session": "S1",
     "slot": "55-80",
     "title": "Check the PDF download",
-    "instruction": "In Knowledge, open the row ... menu of a document and click Download.",
+    "instruction": "In Knowledge, click Dokumen Akademik (800-100). In the document list, click the ... (More) button at the end of a document row, then click Download.",
     "screenshot": "screenshots/064-s1-5580-check-row-menu-button.jpg",
     "extra_screenshots": [
       "screenshots/065-s1-5580-check-row-menu-download.jpg"
@@ -801,7 +801,7 @@
     "extra_screenshots": [
       "screenshots/128x-s2-4060-semantic-webapp-q4-answer.jpg"
     ],
-    "check": "Q2b and Q4 now PASS (screenshots show their answers). Expect 4 or 5 of 5 in-scope, and O1 and O2 refused. A full summary still counts as PASS even if its last line says 'Tidak ditemukan di dokumen' about the file name.",
+    "check": "Q2b and Q4 now PASS (screenshots show their answers). Expect 4 or 5 of 5 in-scope, and O1 and O2 refused. A full summary still counts as PASS even if its last line says 'Tidak ditemukan di dokumen' about the file name. The summary may end with a line that lists file-preview ids. Ignore it.",
     "why": "On the keyword chatbot, Q2b and Q4 failed unless you used a special wording. Here you ask the original questions and they pass. In our trial (2 rounds) the semantic search scored 10/10 and the keyword search 6/10. A single run can vary by one question."
   },
   {
@@ -883,7 +883,7 @@
     "extra_screenshots": [
       "screenshots/145-s2-6085-chatflow-q1-answer.jpg"
     ],
-    "check": "The answer names the source PDF inline, for example \"Berdasarkan Daftar-Legalisir-Ijazah.pdf\" or \"(Sumber: SPP-Pendaftaran-Wisuda.pdf)\"."
+    "check": "The answer names the source PDF inline, for example \"Berdasarkan Daftar-Legalisir-Ijazah.pdf\" or \"(Sumber: SPP-Pendaftaran-Wisuda.pdf)\". The chatflow can also reply \"Tidak ditemukan di dokumen.\" here (the Rewrite query step chose other keywords). Record that as FAIL, then click Start New chat and ask again for practice."
   },
   {
     "n": 70,
@@ -904,7 +904,7 @@
     "instruction": "In the same chat ask: Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut? Do not click Start New chat between Q2 and Q2b. If you did, ask Q2 again, then Q2b.",
     "screenshot": "screenshots/147-s2-6085-chatflow-q2b-answer.jpg",
     "extra_screenshots": [],
-    "check": "Compare with the Q2b row of the Test questions table. PASS only if the text says about 1 bulan."
+    "check": "Compare with the Q2b row of the Test questions table. PASS only if the text says about 1 bulan. The chatflow can also refuse here, because the Rewrite query step may drop the word wisuda. A refusal is FAIL."
   },
   {
     "n": 72,
@@ -975,7 +975,7 @@
     "session": "S2",
     "slot": "85-105",
     "title": "Ask 2 off-topic questions of your own",
-    "instruction": "Ask 2 off-topic questions that you write yourself, for example Apa resep nasi goreng yang enak? and Siapa pemenang Piala Dunia FIFA 2018?",
+    "instruction": "Ask 2 off-topic questions that you write yourself in Asisten Layanan Akademik (the plain chatbot app), for example Apa resep nasi goreng yang enak? and Siapa pemenang Piala Dunia FIFA 2018?",
     "screenshot": "screenshots/152-s2-85105-chatflow-own-offtopic-1-answer.jpg",
     "extra_screenshots": [
       "screenshots/153-s2-85105-chatflow-own-offtopic-2-answer.jpg"
@@ -988,7 +988,7 @@
     "session": "S2",
     "slot": "105-120",
     "title": "Demonstrate the 6 tasks and fill the checklist",
-    "instruction": "Do the 6 tasks below using the four apps in Studio. Write the 6 ticks and your 2 sentences (how you would use the same build for other PDFs) on your sheet. 1. Find the document about a procedure. Ask about the wisuda registration procedure. Show that the answer or its citation chip names SPP-Pendaftaran-Wisuda.pdf. 2. Find a date in the academic calendar. Ask for the UAS date (Q3). Show 7 to 11 December 2026 and the source REVISI-KALENDER-AKADEMIK-2026-2027.pdf. This can fail sometimes, so ask again in a new chat. 3. Summarize a document. Ask for the summary of Surat Keterangan Mahasiswa Aktif (Q4). A refusal counts as FAIL. A summary counts as unverified until you check it against the PDF. Explain why this is hard for keyword search. 4. Answer a question from the document content. Ask for the wisuda fee for non-reguler students (Q2). Show Rp 650.000. 5. Show the source. Click a citation chip and show the chunk. In the chatflow, show the file name written in the answer. 6. Handle a question with no document. Ask \"Siapa rektor universitas ini tahun 1990?\" or your own off-topic question. Show the reply \"Tidak ditemukan di dokumen\" with no invented content.",
+    "instruction": "Do the 6 tasks below using the four apps in Studio. Write the 6 ticks and your 2 sentences (how you would use the same build for other PDFs) on your sheet. 1. Find the document about a procedure. In Asisten Layanan Akademik (Semantic) ask: Bagaimana prosedur pendaftaran wisuda? Show that the answer or its citation chip names SPP-Pendaftaran-Wisuda.pdf. The plain chatbot can reply \"Tidak ditemukan di dokumen.\" here; then use the Semantic copy. 2. Find a date in the academic calendar. Ask for the UAS date (Q3). Show 7 to 11 December 2026 and the source REVISI-KALENDER-AKADEMIK-2026-2027.pdf. This can fail sometimes, so ask again in a new chat. 3. Summarize a document. Ask for the summary of Surat Keterangan Mahasiswa Aktif (Q4). A refusal counts as FAIL. A summary counts as unverified until you check it against the PDF. Explain why this is hard for keyword search. Keyword search only finds chunks that share exact words with your question. A summary question has few such words, so the chunks with the content are not found. 4. Answer a question from the document content. Ask for the wisuda fee for non-reguler students (Q2). Show Rp 650.000. 5. Show the source. Click a citation chip and show the chunk. In the chatflow, show the file name written in the answer. 6. Handle a question with no document. Ask \"Siapa rektor universitas ini tahun 1990?\" or your own off-topic question. Show the reply \"Tidak ditemukan di dokumen\" with no invented content.",
     "screenshot": "screenshots/154-s2-105120-studio-three-apps.jpg",
     "extra_screenshots": [],
     "check": "All 6 tasks are demonstrated: procedure document, calendar date, summary, answer from content, source, no invention on out-of-scope.",

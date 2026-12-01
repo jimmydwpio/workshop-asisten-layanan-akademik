@@ -175,7 +175,7 @@ Note: the POC used this exact text, including the `{{#context#}}` line. Keep it 
 
 ## Step 5. Test
 
-Ask each question in the chatbot and record PASS or FAIL. Wait at least 25 seconds between questions. Chips in the CITATIONS block also appear on refusals, so judge the answer text. Clicking a chip shows the chunk text; to download the PDF use Knowledge > document row ... menu > Download (needs `FILES_URL`). Ask Q2 first, then Q2b in the same chat, because Q2b is a follow-up. The last column shows the result of the tuned chatbot in the POC (from `poc/results.md`).
+Ask each question in the chatbot and record PASS or FAIL. Wait at least 25 seconds between questions. Chips in the CITATIONS block also appear on refusals, so judge the answer text. Clicking a chip shows the chunk text; to download the PDF use Knowledge > Dokumen Akademik (800-100) > the ... (More) button at the end of a document row > Download (needs `FILES_URL`). Ask Q2 first, then Q2b in the same chat, because Q2b is a follow-up. The last column shows the result of the tuned chatbot in the POC (from `poc/results.md`).
 
 | Question | Expected answer | Source doc | POC result (tuned chat) |
 |---|---|---|---|

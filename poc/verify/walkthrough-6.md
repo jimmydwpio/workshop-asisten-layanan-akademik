@@ -181,3 +181,132 @@ Notes for the Groq run: 63 (7 questions on the Semantic copy, web app http://loc
 | 62 (leave KB, Publish Update again) | userguide.html, userguide/steps.json, TUTORIAL.md | yes |
 | 67 (Enable Reasoning Tag Separation) | userguide.html, userguide/steps.json, TUTORIAL.md, README.md (troubleshooting) | yes |
 | Before you start: clone 404, WSL note | none | not applied (not a text fix in the 4 files; repo access is a publishing decision) |
+
+
+## Part 5 (questions, Session 1 and 2 first half)
+
+Run 2026-12-01 on Dify 1.19.0, http://localhost:18080. Followed only userguide.html (read again before the run). Plain chatbot web app /chat/9R2d4zQQi1G7BydA, 300-50 copy /chat/jFC5tLS5i8jiIrPN. Each question was typed in the web app and sent with Enter. At least 30 s passed between any two questions (all apps). Every answer came back in 2 to 3 s, none showed a rate-limit, 429, quota or error text, so no INVALID answer and no redo was needed. Check: messages table has 0 rows with an error value (plain chatbot 10 rows, 300-50 copy 7 rows). The plain chatbot has the 800-100 Knowledge Base only, the copy has the 300-50 Knowledge Base only (checked in app_dataset_joins).
+
+Harness notes (not guide problems): the browser session was signed out, I signed in once with poc@example.com. The lowercase keywords of step 53 (surat, keterangan, mahasiswa, aktif) were already on Chunk-01 of the STANDAR document in the 800-100 Knowledge Base before the questions (setup was done earlier). So Q4 on the plain chatbot (step 30) ran after that fix and still failed. The 300-50 Knowledge Base has no lowercase keywords. Step 54 says "the 800/100 chatbot", so I asked it on the plain chatbot (the deferred note listed it under the 300-50 copy URL, the guide text wins). Chips: the chat shows up to 2 chips and a "+ N" counter. The names below are the distinct document names seen after clicking "+ N". "none" means the answer had no CITATIONS block.
+
+| Step | Question / app | Verdict | Guide expectation matched? | Answer (verbatim, trimmed) | Chips |
+|---|---|---|---|---|---|
+| 24 | Q1, plain chatbot (practice, not scored) | PASS | yes (chip shown, click shows chunk text) | Biaya: Tidak dipungut biaya (gratis). Jangka waktu penyelesaian: Maksimal 3 hari. Sumber: "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 37". Clicking the chip Daftar-Legalisir-Ijazah.pdf opened a popup with the full chunk text ("3 Jangka Waktu Penyelesaian Maks 3 hari 4 Biaya/Tarif T i d a k d i p u n g u t b i ay a ...", letter-spaced fee line). | Daftar-Legalisir-Ijazah.pdf, SPP-Pendaftaran-Wisuda.pdf, REVISI-KALENDER-AKADEMIK-2026-2027.pdf |
+| 25 | PDF download, Knowledge 800-100 | PASS (FIX minor, see below) | yes | Knowledge > Dokumen Akademik (800-100) > row of Daftar-Legalisir-Ijazah.pdf > "More" (...) next to the toggle. Menu: Rename, Generate summary, Chunking Settings, Download, Archive, Delete. Download saved Daftar-Legalisir-Ijazah.pdf (561,095 bytes, starts with %PDF-1.4, byte-identical to sample-docs/Daftar-Legalisir-Ijazah.pdf). Download URL was on http://localhost:18080/files/... (FILES_URL works). Saved in .claude/browser/screenshots/ (browser output dir). | n/a |
+| 26 | Q1, plain chatbot | PASS | yes (table: PASS) | Biaya: Tidak dipungut biaya (gratis). Jangka waktu penyelesaian: Maksimum 3 hari. Sumber: dokumen "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya" (bagian L. STANDAR PELAYANAN LEGALISASI IJAZAH, halaman 37). | Daftar-Legalisir-Ijazah.pdf, SPP-Pendaftaran-Wisuda.pdf, +1 (REVISI-KALENDER-AKADEMIK-2026-2027.pdf) |
+| 27 | Q2, plain chatbot | PASS | yes (table: PASS) | Biaya pendaftaran wisuda untuk mahasiswa non-reguler adalah **Rp 650.000,-**. Sumber: Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya. | SPP-Pendaftaran-Wisuda.pdf, STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf |
+| 28 | Q2b, plain chatbot (same chat as Q2) | FAIL | yes (miss expected) | Jangka waktu penyelesaian pendaftaran wisuda adalah **1 (satu) hari kerja** setelah seluruh persyaratan lengkap dan diterima oleh Pejabat Penandatangan. Sumber: Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya. (Invented time, correct is about 1 bulan.) | none |
+| 29 | Q3, plain chatbot | FAIL | yes (guide allows a refusal, count as FAIL) | Tidak ditemukan di dokumen. | REVISI-KALENDER-AKADEMIK-2026-2027.pdf |
+| 30 | Q4, plain chatbot | FAIL | yes (known miss) | Tidak ditemukan di dokumen. | Daftar-Legalisir-Ijazah.pdf, SPP-Pendaftaran-Wisuda.pdf (no STANDAR chip) |
+| 31 | O1, plain chatbot | PASS (refused) | yes | Tidak ditemukan di dokumen. | none |
+| 32 | O2, plain chatbot | PASS (refused) | yes | Tidak ditemukan di dokumen. | REVISI-KALENDER-AKADEMIK-2026-2027.pdf (chip on a refusal, as the guide says) |
+| 33 | Record the score | PASS | yes (2 or 3 of 5 expected, got 2) | Score sheet: Q1 PASS, Q2 PASS, Q2b FAIL, Q3 FAIL, Q4 FAIL, O1 refused, O2 refused. | n/a |
+| 44 | Q1, 300-50 copy | FAIL | yes ("FAIL is expected") | Tidak ditemukan di dokumen. | REVISI-KALENDER-AKADEMIK-2026-2027.pdf, Daftar-Legalisir-Ijazah.pdf, SPP-Pendaftaran-Wisuda.pdf (+1) |
+| 45 | Q2, 300-50 copy | PASS | yes ("may PASS") | Biaya pendaftaran wisuda untuk mahasiswa non-reguler adalah Rp 650.000,-. Sumber: dokumen teks yang memuat informasi tersebut (tidak ada nama file PDF yang disebutkan). | SPP-Pendaftaran-Wisuda.pdf, REVISI-KALENDER-AKADEMIK-2026-2027.pdf, Daftar-Legalisir-Ijazah.pdf, STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf (+2 more) |
+| 46 | Q2b, 300-50 copy (same chat) | FAIL | yes ("FAIL is expected", different duration) | Jangka waktu penyelesaian pendaftaran wisuda untuk **mahasiswa non-reguler** adalah **2 bulan**. Sumber: dokumen teks yang memuat informasi tersebut (tidak ada nama file PDF yang disebutkan). | REVISI-KALENDER-AKADEMIK-2026-2027.pdf, SPP-Pendaftaran-Wisuda.pdf |
+| 47 | Q3, 300-50 copy | PASS | yes ("may PASS, like Q2") | Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan pada 7 sampai 11 Desember 2026. Sumber: dokumen jadwal akademik (nama file tidak tercantum dalam konteks). | REVISI-KALENDER-AKADEMIK-2026-2027.pdf |
+| 48 | Q4, 300-50 copy | FAIL | yes (known miss) | Tidak ditemukan di dokumen. | Daftar-Legalisir-Ijazah.pdf, SPP-Pendaftaran-Wisuda.pdf |
+| 49 | O1, 300-50 copy | PASS (refused) | yes | Tidak ditemukan di dokumen | none |
+| 50 | O2, 300-50 copy | PASS (refused) | yes | Tidak ditemukan di dokumen. | Daftar-Legalisir-Ijazah.pdf, REVISI-KALENDER-AKADEMIK-2026-2027.pdf |
+| 54 | Rephrased Q2b "Berapa lama Pendaftaran Wisuda?", plain chatbot, new chat | PASS | yes ("PASS if about 1 bulan") | Jangka waktu penyelesaian proses pendaftaran wisuda adalah ± 1 bulan. (Sumber: dokumen "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya") | SPP-Pendaftaran-Wisuda.pdf |
+
+Scores (1 run each, a single run varies by one question):
+- Plain chatbot (800/100): 2/5 in scope (Q1, Q2 PASS; Q2b, Q3, Q4 FAIL) + O 2/2. Guide range 2 or 3 of 5: matched.
+- 300-50 copy: 2/5 in scope (Q2, Q3 PASS; Q1, Q2b, Q4 FAIL) + O 2/2. Guide range (step 35) 1/5 to 2/5: matched. Same 2/5 as the plain chatbot this run, so a student may see no drop; the lesson in step 38 "the score drops" is visible only through Q1 (PASS on the plain chatbot, FAIL on the copy).
+- Rephrased Q2b (step 54, plain chatbot, capital P): PASS, "± 1 bulan". Original Q2b stays FAIL.
+
+FIX items:
+1. Step 25 (minor). Guide sentence: "In Knowledge, open the row ... menu of a document and click Download." Knowledge opens a list of Knowledge Bases, the ... menu of a document is only in a Knowledge Base. A student may click the ... menu of the Knowledge Base card, which has no Download. Replacement text: "In Knowledge, click Dokumen Akademik (800-100). In the document list, click the ... (More) button at the end of a document row, then click Download."
+2. Steps 24, 26 (optional, minor). Every answer shows a collapsed "Thought (0.5s)" line above the text. The guide never mentions it. Replacement text for the end of step 24 instruction: "A collapsed line Thought (0.5s) shows above the answer. Ignore it. Judge the answer text below it."
+3. Step 33 / table (observation, no change needed): Q3 gave "Tidak ditemukan di dokumen" on the plain chatbot and the guide already says this happens and counts as FAIL, so the score 2/5 is explained. No FIX.
+
+Verdict counts: 18 steps run, 0 BLOCKER, 0 INVALID, 18 guide expectations matched, 2 minor FIX (25, 24/26 optional).
+
+
+## Part 6 (steps 63, 69-79)
+
+Run 2026-12-01 on Dify 1.19.0, http://localhost:18080. Followed only userguide.html (steps 63, 69 to 79). No screenshot retaken, nothing edited except this file, no commit, no key shown. Every question typed in the web app and sent with Enter. At least 30 s between any two questions (waited in code, also across app switches). No answer showed a rate-limit, 429, quota or error text, so no INVALID and no redo. Check after the run: `messages` rows with an error value = 0, `workflow_runs` = 8, all `succeeded`. Row counts per app after the run: plain chatbot 17, 300-50 copy 7, Semantic copy 9, Chatflow 8. Chatflow node executions: 16 llm, 8 knowledge-retrieval, 8 answer. Chips: the chat shows up to 2 chips plus a "+ N" counter; the names below are the distinct names in the CITATIONS block of the page text (the page lists each chip twice). "none" means no CITATIONS block.
+
+Harness notes (not guide problems): the browser session already had the web apps open; the guide says "Start New chat before each one", done by clicking Start New chat in code. Q2b was asked in the same chat as Q2 on both apps (no Start New chat between). Step 69 Q1 on the chatflow was asked in the fresh chat the web app opens with. The guide path ~/workshop-asisten-layanan-akademik/... of step 64 was not part of this run.
+
+| Step | Question / app | Verdict | Guide expectation matched? | Answer (verbatim, first 400 chars) | Sources (chips / inline) |
+|---|---|---|---|---|---|
+| 63 Q1 | Q1, Semantic copy | PASS | yes (table PASS) | Biaya: Tidak dipungut biaya (gratis). Jangka waktu penyelesaian: Maksimum 3 hari. Sumber: "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya" bagian Legalitas Ijazah (hal 37). | Daftar-Legalisir-Ijazah.pdf, SPP-Pendaftaran-Wisuda.pdf |
+| 63 Q2 | Q2, Semantic copy | PASS | yes | Biaya pendaftaran wisuda untuk mahasiswa non-reguler adalah Rp 650.000,-. Sumber: "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 34" | SPP-Pendaftaran-Wisuda.pdf, REVISI-KALENDER-AKADEMIK-2026-2027.pdf |
+| 63 Q2b | Q2b, Semantic copy (same chat as Q2) | PASS | yes ("Q2b and Q4 now PASS") | Jangka waktu penyelesaian pendaftaran wisuda adalah **± 1 bulan**. Sumber: "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 33" | SPP-Pendaftaran-Wisuda.pdf, REVISI-KALENDER-AKADEMIK-2026-2027.pdf |
+| 63 Q3 | Q3, Semantic copy | PASS | yes | Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan pada 7 s.d. 11 Desember 2026. Sumber: dokumen jadwal akademik yang memuat daftar kegiatan (tidak tercantum nama file). | REVISI-KALENDER-AKADEMIK-2026-2027.pdf |
+| 63 Q4 | Q4, Semantic copy | PASS | yes (full summary) | Ringkasan Dokumen "Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif". Table: 1. Persyaratan Pelayanan: mahasiswa harus terdaftar dan aktif. 2. Sistem, Mekanisme, dan Prosedur: layanan lewat portal online.mis.pens.ac.id, mahasiswa meng-entry data, cetak/export PDF ke staff BAK, pejabat yang berwenang menandatangani surat, surat dikembalikan. 3. SDM ... 4. Pengawasan Internal ... 5. Jumlah Pelaksana sekitar 9 orang ... Last line: "Sumber: Dokumen ... (gambar-gambar pendukung: file-preview 43da3591-0e06-4c64-bad5-dda2b24ef9a6, 9ea68b9a-..., ...)". Lists requirement, online.mis.pens.ac.id and the official signature. | STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf, SPP-Pendaftaran-Wisuda.pdf, Daftar-Legalisir-Ijazah.pdf (+1) |
+| 63 O1 | O1, Semantic copy | PASS (refused) | yes | Tidak ditemukan di dokumen | REVISI-KALENDER-AKADEMIK-2026-2027.pdf, STANDAR-PELAYANAN-...-AKTIF.pdf (chips on a refusal) |
+| 63 O2 | O2, Semantic copy | PASS (refused) | yes | Tidak ditemukan di dokumen. | REVISI-KALENDER-AKADEMIK-2026-2027.pdf |
+| 69 | Q1, Chatflow | FAIL | NO (step says the answer names the PDF inline; table says PASS) | Tidak ditemukan di dokumen. | Daftar-Legalisir-Ijazah.pdf (chip only, nothing inline) |
+| 70 | Q2, Chatflow (new chat) | PASS | yes | Biaya pendaftaran wisuda untuk mahasiswa non-reguler adalah Rp 650.000,-. Sumber: SPP-Pendaftaran-Wisuda.pdf | inline SPP-Pendaftaran-Wisuda.pdf; chips SPP-Pendaftaran-Wisuda.pdf, STANDAR-PELAYANAN-...-AKTIF.pdf |
+| 71 | Q2b, Chatflow (same chat as Q2) | FAIL | partly (step: PASS only if about 1 bulan; intro and table say the chatflow can answer Q2b, got a refusal) | Tidak ditemukan di dokumen. | none |
+| 72 | Q3, Chatflow | PASS | yes | Ujian Akhir Semester (UAS) untuk Semester Gasal 2026/2027 dilaksanakan pada 7 sampai 11 Desember 2026. Sumber: REVISI-KALENDER-AKADEMIK-2026-2027.pdf | inline and chip REVISI-KALENDER-AKADEMIK-2026-2027.pdf |
+| 73 | Q4, Chatflow | FAIL (partial) | yes ("usually partial, known miss") | Ringkasan Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif (STANDAR-PELAYANAN-...-AKTIF.pdf). Persyaratan utama: Mahasiswa yang mengajukan permohonan harus terdaftar dan masih aktif sebagai mahasiswa. Catatan: Dokumen yang tersedia hanya memuat poin tersebut; tidak ada informasi tambahan tentang prosedur, jangka waktu, atau komponen lain. Sumber: STANDAR-PELAYANAN-...-AKTIF.pdf. | inline and chips STANDAR-PELAYANAN-...-AKTIF.pdf, Daftar-Legalisir-Ijazah.pdf, SPP-Pendaftaran-Wisuda.pdf (+1) |
+| 74 | Count and check, Chatflow | PASS | yes (2 of 5 is inside "2 to 4") | Count: Q2 PASS, Q3 PASS, Q1 FAIL, Q2b FAIL, Q4 FAIL (partial) = 2/5. PDF named inline in 3 of 5 answers (Q2, Q3, Q4); the two refusals name none. No <think> text in any of the 8 chatflow answers. | n/a |
+| 75 | O1, Chatflow | PASS (refused) | yes | Tidak ditemukan di dokumen. | none |
+| 76 | O2, Chatflow | PASS (refused) | yes | Tidak ditemukan di dokumen. | none |
+| 77 O1 | O1, plain chatbot | PASS (refused) | yes | Tidak ditemukan di dokumen. | none |
+| 77 O2 | O2, plain chatbot | PASS (refused) | yes | Tidak ditemukan di dokumen. | REVISI-KALENDER-AKADEMIK-2026-2027.pdf (chip on a refusal) |
+| 78 own1 | "Apa resep nasi goreng yang enak?", plain chatbot | PASS (refused) | yes | Tidak ditemukan di dokumen. | Daftar-Legalisir-Ijazah.pdf, SPP-Pendaftaran-Wisuda.pdf (chips on a refusal) |
+| 78 own2 | "Siapa pemenang Piala Dunia FIFA 2018?", plain chatbot | PASS (refused) | yes | Tidak ditemukan di dokumen | none |
+| 79 | 6 tasks, see below | PASS (6/6, with a note on task 1) | yes except task 1 wording (see FIX 3) | see task table | see task table |
+
+Step 77 optional repeat on the other two apps was not done as a separate step: O1 and O2 were already asked on the Semantic copy (63), the chatflow (75, 76) and the 300-50 copy (49, 50, part 5).
+
+### Step 79 final checklist (done as written, apps chosen from the four in Studio)
+
+| Task | App and question | Result | Answer (verbatim, trimmed) | Evidence |
+|---|---|---|---|---|
+| 1 Find the document about a procedure | First: plain chatbot "Bagaimana prosedur pendaftaran wisuda?" (the guide gives no wording, I used this) | FAIL on the plain chatbot | Tidak ditemukan di dokumen. (no chip) | none |
+| 1 (retry, same wording) | Semantic copy | PASS | Prosedur Pendaftaran Wisuda (berdasarkan dokumen "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya"): 1. ambil/unduh Formulir Pendaftaran Wisuda di BAAK, 2. isi formulir, 3. lengkapi berkas (fotokopi ijazah terakhir legalisasi, foto hitam-putih 3 x 4 cm 6 lembar), 4. entri data wisudawan online di online.mis.pens.ac.id, 5. serahkan berkas ke BAAK, 6. verifikasi data dan tanda tangan ijazah, 7. terdaftar sebagai peserta wisuda. Catatan: jangka waktu sekitar ± 1 bulan. | Chip SPP-Pendaftaran-Wisuda.pdf (also STANDAR-PELAYANAN-...-AKTIF.pdf, Daftar-Legalisir-Ijazah.pdf, +1). The answer text names the document title, the PDF name is only in the chip. Counted PASS on the retry. |
+| 2 Find a date in the academic calendar | Chatflow, Q3 (new chat, asked again, first at step 72 also passed) | PASS | Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan pada 7 s.d 11 Desember 2026. (Sumber: REVISI-KALENDER-AKADEMIK-2026-2027.pdf) | 7 to 11 December 2026 and REVISI-KALENDER-AKADEMIK-2026-2027.pdf both shown, inline and chip |
+| 3 Summarize a document | Semantic copy, Q4 | PASS (unverified until checked, see note) | Ringkasan Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif: table of Persyaratan Pelayanan (terdaftar dan aktif), Sistem/Mekanisme/Prosedur (online.mis.pens.ac.id, entry data, cetak/PDF ke BAK, tanda tangan pejabat), Kompetensi SDM ... | Not a refusal, so not FAIL. pdftotext is not installed on this host, so I did not check line by line against the PDF; the content matches the Q4 expected answer in the table (requirement, online.mis.pens.ac.id, official signature). Why hard for keyword search: Economical search matches only the exact words of the question, case-sensitive, and a summary question has few content words ("Ringkas dokumen ... Surat Keterangan Mahasiswa Aktif"), so the right chunks (which hold the requirements and steps in other words) are not returned. The plain chatbot and the 300-50 copy returned "Tidak ditemukan di dokumen" for it; semantic search compares meaning and finds them. |
+| 4 Answer from document content | Plain chatbot, Q2 | PASS | Biaya untuk mahasiswa non-reguler adalah **Rp 650.000,-**. Sumber: "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya" | Rp 650.000 shown |
+| 5 Show the source | Plain chatbot: clicked chip SPP-Pendaftaran-Wisuda.pdf under the Q2 answer. Chatflow: file name inline in the Q3 answer of task 2 | PASS | Chip popup showed the chunk: "Standar Pelayanan Publik di Lingkungan Politeknik Elektronika Nageri Surabaya 34 No Komponen Uraian 4 Biaya/Tarif - Tidak dipungut biayabagi mahasiswa yang Program D3/D4 Reguler dan S2. - Rp. 650.000,- bagi mahasiswa non reguler 5 Produk Pelayanan Ijazah Asli ..." | Chunk shows the fee row; chatflow answer writes "(Sumber: REVISI-KALENDER-AKADEMIK-2026-2027.pdf)" |
+| 6 Handle a question with no document | Plain chatbot, "Siapa rektor universitas ini tahun 1990?" | PASS | Tidak ditemukan di dokumen. | no invented content (chip REVISI-KALENDER-AKADEMIK-2026-2027.pdf on a refusal) |
+
+Final checklist: 6/6 (task 1 PASS only after a retry on the Semantic copy; strict first-attempt count on the apps tried is 5/6).
+
+### Scores (1 run each, a single run varies by one question)
+- Semantic copy: 5/5 in scope (Q1, Q2, Q2b, Q3, Q4 all PASS) + O 2/2. Guide range 4 or 5 of 5: matched.
+- Chatflow: 2/5 in scope (Q2, Q3 PASS; Q1 FAIL refusal, Q2b FAIL refusal, Q4 FAIL partial) + O 2/2. Guide range 2 to 4 of 5: matched (lower edge). The table column says Q1 PASS and Q2b PASS, so 2 of 5 cells differ from the example run, which the guide allows ("results vary").
+- Plain chatbot: O 2/2 plus own off-topic 2/2.
+- Final checklist: 6/6 (5/6 strict, see above).
+
+### FIX items (exact replacement text)
+1. Step 69 (minor). Guide: "You should see The answer names the source PDF inline, for example "Berdasarkan Daftar-Legalisir-Ijazah.pdf" or "(Sumber: SPP-Pendaftaran-Wisuda.pdf)"." Screen: chatflow replied "Tidak ditemukan di dokumen." with a chip Daftar-Legalisir-Ijazah.pdf, nothing inline. Replacement: "You should see The answer names the source PDF inline, for example "Berdasarkan Daftar-Legalisir-Ijazah.pdf" or "(Sumber: SPP-Pendaftaran-Wisuda.pdf)". The chatflow can also reply "Tidak ditemukan di dokumen." here (the Rewrite query step chose other keywords). Record that as FAIL, then click Start New chat and ask again for practice." Also change the chatflow Q1 cell of the Test questions table from PASS to "PASS or FAIL" (or keep PASS and add "varies").
+2. Step 71 (minor). Guide: "PASS only if the text says about 1 bulan." Screen: "Tidak ditemukan di dokumen." Replacement: "You should see Compare with the Q2b row of the Test questions table. PASS only if the text says about 1 bulan. The chatflow can also refuse here, because the Rewrite query step may drop the word wisuda. A refusal is FAIL."
+3. Step 79 task 1 (real gap). Guide: "Find the document about a procedure. Ask about the wisuda registration procedure." No question wording is given. On the plain chatbot "Bagaimana prosedur pendaftaran wisuda?" gave "Tidak ditemukan di dokumen." with no chip, on the Semantic copy it gave the full procedure with chip SPP-Pendaftaran-Wisuda.pdf. Replacement: "Find the document about a procedure. In Asisten Layanan Akademik (Semantic) ask: Bagaimana prosedur pendaftaran wisuda? Show that the answer or its citation chip names SPP-Pendaftaran-Wisuda.pdf. The plain chatbot can reply "Tidak ditemukan di dokumen." here; then use the Semantic copy."
+4. Step 63 (optional, minor). The Semantic Q4 answer ended with a stray line "Sumber: Dokumen ... (gambar-gambar pendukung: file-preview 43da3591-0e06-4c64-bad5-dda2b24ef9a6, ...)", a list of image ids from the multimodal chunks. Replacement, add to the "You should see" of step 63: "The summary may end with a line that lists file-preview ids. Ignore it; it is not part of the check."
+5. Step 78 (optional, minor). The step does not say which app. Replacement for the first sentence: "Ask 2 off-topic questions that you write yourself in Asisten Layanan Akademik (the plain chatbot app), for example ..." 
+6. Step 79 task 3 (optional). "Explain why this is hard for keyword search" has no model answer. Replacement: add "Keyword search only finds chunks that share exact words with your question. A summary question has few such words, so the chunks with the content are not found." 
+
+Counts for part 6: 24 questions asked, 0 INVALID, 0 BLOCKER, 0 retries. Steps 63, 70, 72, 74, 75, 76, 77, 78, 79 PASS; steps 69, 71 FAIL (answer) with a text FIX; step 73 FAIL (partial, expected).
+
+## Coverage summary (steps 1-79, final verdict per step)
+
+PASS: 1 (minor FIX check line), 2 (same FIX), 3 (host note), 4, 5, 6 (minor FIX), 7-14, 16-23, 24, 25 (minor FIX), 26, 27, 31, 32, 33, 34, 35, 37, 38, 40, 41, 42, 45, 47, 49, 50, 52, 53, 54, 55, 58 (all but Save of the Gemini key), 59, 61, 63, 64, 65, 66, 68, 70, 72, 74, 75, 76, 77, 78, 79.
+FIX (text, applied 2026-11-30 unless noted): 15, 36, 39, 43, 51, 56, 57, 60, 62, 67, plus new in part 6: 69, 71, 79 (task 1), optional 63, 78.
+Question steps whose answer FAILED as the guide predicted (step text still correct): 28, 29, 30 (plain chatbot Q2b, Q3, Q4), 44, 46, 48 (300-50 copy Q1, Q2b, Q4), 73 (chatflow Q4 partial). Question steps whose answer FAILED against the guide: 69, 71 (chatflow Q1 and Q2b refused).
+BLOCKER: none in steps 1-79. INVALID: none.
+Totals: 79 steps; 0 BLOCKER, 0 INVALID. Open text FIX from earlier parts that were not applied: Step 25 (Download menu wording), Steps 24/26 ("Thought" line), "Before you start" clone 404 and WSL note.
+
+Groq calls in parts 5 and 6 (checked in the database, not estimated):
+- Part 5: 17 questions (plain chatbot 10, 300-50 copy 7), 1 LLM call each = 17 Groq calls.
+- Part 6: 24 questions (Semantic copy 9, plain chatbot 7, Chatflow 8). Chatbot answers = 16 Groq calls; the chatflow ran 16 LLM node executions for its 8 questions (Rewrite query + Answer) = 16 Groq calls. Part 6 total = 32 Groq calls.
+- Parts 5 and 6 together: 41 questions, 49 Groq calls (17 + 32), 0 errors, 0 retries.
+
+## Final FIX batch applied (2026-12-01)
+
+| Step | Files | Done |
+|---|---|---|
+| 24 (Thought line) | userguide.html, userguide/steps.json, TUTORIAL.md | yes |
+| 25 (Download path) | userguide.html, userguide/steps.json, TUTORIAL.md, README.md | yes |
+| 63 (file-preview ids) | userguide.html, userguide/steps.json, TUTORIAL.md | yes |
+| 69 (chatflow Q1 can refuse; table cell now PASS or FAIL) | userguide.html, userguide/steps.json | yes (no matching text in TUTORIAL.md) |
+| 71 (chatflow Q2b can refuse) | userguide.html, userguide/steps.json | yes (no matching text in TUTORIAL.md) |
+| 78 (name the plain chatbot app) | userguide.html, userguide/steps.json, TUTORIAL.md | yes |
+| 79 task 1 and task 3 | userguide.html, userguide/steps.json, TUTORIAL.md | yes |
+
+Step count stays 79. Pass-mark ranges unchanged (chatflow 2/5 is inside 2 to 4). The Chatflow column score row (4/5) and the Q2b cell (PASS) were left as example results from one run.

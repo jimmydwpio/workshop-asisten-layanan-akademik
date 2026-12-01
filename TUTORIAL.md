@@ -215,8 +215,8 @@ Fill the Before Session 1 sheet in pre-assessment.md.
 - Asisten Layanan Akademik. Open it and compare its instructions and settings with yours.
 
 **Check**
-- The answer shows a citation chip. Chips also appear on refusals, so judge the answer text, not the chip.
-- Clicking the chip shows the source chunk text. A PDF file downloads from Knowledge > the document row ... menu > Download. You already have the PDFs: this only checks that download links work (the `FILES_URL` setting, README Troubleshooting).
+- The answer shows a citation chip. Chips also appear on refusals, so judge the answer text, not the chip. A collapsed line Thought (...) shows above the answer. Ignore it. Judge the answer text below it.
+- Clicking the chip shows the source chunk text. A PDF file downloads: in Knowledge, click Dokumen Akademik (800-100), then click the ... (More) button at the end of a document row, then click Download. You already have the PDFs: this only checks that download links work (the `FILES_URL` setting, README Troubleshooting).
 
 ### 80-105 min
 
@@ -337,7 +337,7 @@ Fill the Before Session 2 sheet in pre-assessment.md.
   - Why: On the keyword Knowledge Base these two wordings found no right chunk. Here the search compares meaning, so no manual fix is needed.
 - Duplicate the chatbot: click the home icon at the top left (next to KNOWLEDGE), click Studio, hover the card Asisten Layanan Akademik > ... > Duplicate > name Asisten Layanan Akademik (Semantic) > Duplicate. In the Knowledge panel click Add, tick Dokumen Akademik (Semantic) and click Add. A Retrieval Setting dialog asks for a Rerank model: click Cancel, remove Dokumen Akademik (800-100) with its trash icon, then open Retrieval Setting, keep Weighted Score, check Top K 5 and click Save. Click Publish > Publish Update (if the menu still shows Publish Update and Current Draft, click Publish Update once more until it shows Published and Up to date), then Publish > Open web app. The web app title stays Asisten Layanan Akademik (the copy keeps the title of the original). This is normal.
   - Why: Dify needs a Rerank model to mix an Economical and a High Quality Knowledge Base, so you remove the old one. Only the Knowledge Base changes, so a different score comes from the search. The web app uses the last published version.
-- Open the web app of Asisten Layanan Akademik (Semantic). Ask the 7 questions in the same order as Session 1: Start New chat before each one, except Q2b (ask it in the same chat as Q2). Wait at least 25 seconds between questions. Record PASS or FAIL for each on your score sheet. If you paired or watched, score the answers you saw on your partner's screen, and write 'paired' next to the score.
+- Open the web app of Asisten Layanan Akademik (Semantic). Ask the 7 questions in the same order as Session 1: Start New chat before each one, except Q2b (ask it in the same chat as Q2). Wait at least 25 seconds between questions. Record PASS or FAIL for each on your score sheet. If you paired or watched, score the answers you saw on your partner's screen, and write 'paired' next to the score. The summary may end with a line that lists file-preview ids. Ignore it.
   - Why: On the keyword chatbot Q2b and Q4 failed unless you used a special wording. Here you ask the original questions with no fix.
 
 **Reference instance**
@@ -392,7 +392,7 @@ Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s
 **Do**
 - In Asisten Layanan Akademik, ask O1 and O2 from Session 1 (optionally repeat on the other two apps).
   - Why: A good RAG chatbot says "I do not know" when the PDFs have no answer. It must not invent one.
-- Ask 2 off-topic questions that you write yourself.
+- Ask 2 off-topic questions that you write yourself in Asisten Layanan Akademik (the plain chatbot app).
   - Why: You test the limit yourself. The reply must start with "Tidak ditemukan di dokumen".
 - Q4-style summary requests can still produce invented text. Check the answer against the PDF. To check a summary, open the PDF (Knowledge > document row > ... > Download) and compare.
 
@@ -416,9 +416,9 @@ Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s
 - Asisten Layanan Akademik and Asisten Layanan Akademik (Chatflow), for comparison.
 
 **Check** (final checklist)
-1. **Find the document about a procedure.** Ask about the wisuda registration procedure. Show that the answer or its citation chip names SPP-Pendaftaran-Wisuda.pdf.
+1. **Find the document about a procedure.** In Asisten Layanan Akademik (Semantic) ask: Bagaimana prosedur pendaftaran wisuda? Show that the answer or its citation chip names SPP-Pendaftaran-Wisuda.pdf. The plain chatbot can reply "Tidak ditemukan di dokumen." here; then use the Semantic copy.
 2. **Find a date in the academic calendar.** Ask for the UAS date (Q3). Show 7 to 11 December 2026 and the source REVISI-KALENDER-AKADEMIK-2026-2027.pdf. This can fail sometimes, so ask again in a new chat.
-3. **Summarize a document.** Ask for the summary of Surat Keterangan Mahasiswa Aktif (Q4). A refusal counts as FAIL. A summary counts as unverified until you check it against the PDF. Explain why this is hard for keyword search.
+3. **Summarize a document.** Ask for the summary of Surat Keterangan Mahasiswa Aktif (Q4). A refusal counts as FAIL. A summary counts as unverified until you check it against the PDF. Explain why this is hard for keyword search. Keyword search only finds chunks that share exact words with your question. A summary question has few such words, so the chunks with the content are not found.
 4. **Answer a question from the document content.** Ask for the wisuda fee for non-reguler students (Q2). Show Rp 650.000.
 5. **Show the source.** Click a citation chip and show the chunk. In the chatflow, show the file name written in the answer.
 6. **Handle a question with no document.** Ask "Siapa rektor universitas ini tahun 1990?" or your own off-topic question. Show the reply "Tidak ditemukan di dokumen" with no invented content.
