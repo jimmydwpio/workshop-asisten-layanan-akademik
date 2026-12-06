@@ -1,7 +1,7 @@
 # Workshop Tutorial: Asisten Layanan Akademik (Dify 1.19.0 + Groq)
 
 This tutorial follows the time slots in rundown.md (two sessions, 120 minutes each).
-Each step lists **Do** (UI actions, with labels as written in README.md), **Reference instance** (a finished app or Knowledge Base at http://localhost:18080 to compare against), and **Check** (what success looks like).
+Each step lists **Do** (UI actions, with labels as written in README.md). It also lists **Reference instance** (a finished app or Knowledge Base at http://localhost:18080 to compare against) and **Check** (what success looks like).
 Login for the reference instance: poc@example.com / Poc12345! (change the password before sharing the machine).
 
 **Reference instance** lines point to the instructor's instance built by following this tutorial (poc/verify/reference-inventory.md). On a student machine, your own apps are the reference.
@@ -74,19 +74,19 @@ Session 1 uses keyword search. Session 2 adds meaning-based search (vector searc
 - **In-scope / out-of-scope**: an in-scope question has its answer in the PDFs. An out-of-scope question does not. Why it matters here: for out-of-scope questions the chatbot must say "Tidak ditemukan di dokumen". Example: "Siapa rektor universitas ini tahun 1990?" is out-of-scope.
 - **Citation**: the small chip under an answer that shows which chunk was used. Why it matters here: it lets you check the answer. Chips can also show under a refusal, so judge the answer text.
 - **Retrieval Testing**: a Dify page where you type a question and see which chunks the search returns, without the LLM. Why it matters here: it shows if a wrong answer comes from the search or from the LLM.
-- **Score x/5**: the number of correct answers out of the 5 in-scope questions (Q1, Q2, Q2b, Q3, Q4). Example: 3/5 means 3 correct.
+- **Score x/5**: the number of right answers out of the 5 in-scope questions (Q1, Q2, Q2b, Q3, Q4). Example: 3/5 means 3 right.
 
 ## Before the workshop
 
-- Age rule: Groq and Google require account holders to be 18 or older. If you are under 18, do not create these accounts. Pair with a classmate aged 18 or older and work at their laptop for the whole workshop. Do not ask for their keys and do not copy them. Under 18: skip cards 1 to 6 (you do not install anything); you only need your partner's laptop. Tell the instructor before Session 1.
+- Age rule: Groq and Google require account holders to be 18 or older. If you are under 18, do not create these accounts. Pair with a classmate aged 18 or older and work at their laptop for the whole workshop. Do not ask for their keys and do not copy them. Under 18: skip cards 1 to 6. You do not install anything. You only need your partner's laptop. Tell the instructor before Session 1.
 - This guide uses Linux. Windows: open PowerShell as Administrator, run `wsl --install`, restart, then open Ubuntu from the Start menu. Run every command in the Ubuntu window. macOS is not covered by this guide. On Linux open the Terminal app. Run all commands in that terminal.
 - Install Docker Engine and Docker Compose, then run `docker version && docker compose version`. It works if both commands print a version number. Install guide: https://docs.docker.com/engine/install/.
 - Download the workshop starter files: `git clone git@github.com:jimmydwpio/workshop-asisten-layanan-akademik.git` (or the https form `git clone https://github.com/jimmydwpio/workshop-asisten-layanan-akademik.git`).
 - Verify the internet connection.
-- Create your own Groq account and API key at https://console.groq.com/keys. Each participant aged 18 or older needs their own Groq account (18+, Groq terms): the free tier allows 8K tokens per minute and 200K tokens per day for gpt-oss-120b, per account (all keys in one account share it, so a new key does not add quota). A full workshop run uses a large part of the daily budget, so do not practise earlier the same day with this account.
+- Create your own Groq account and API key at https://console.groq.com/keys. Each participant aged 18 or older needs their own Groq account (18+, Groq terms). The free tier allows 8K tokens per minute and 200K tokens per day for gpt-oss-120b, per account. All keys in one account share this limit, so a new key does not add quota. A full workshop run uses a large part of the daily budget, so do not practise earlier the same day with this account.
 - Fallback model: if gpt-oss-120b hits its daily cap, select gpt-oss-20b in the app (and in both chatflow LLM nodes). Scores on gpt-oss-20b are similar or slightly lower.
-- Optional, and only if you are 18 or older (Google's Gemini API terms require 18+). If you are under 18, do not create this key: in Session 2 you pair with a classmate aged 18 or older, or watch the instructor. For the semantic part of Session 2, create a Google account and a Google AI Studio API key at https://aistudio.google.com/app/apikey. Copy the key once and keep it safe.
-  - Free tier and privacy: Google states that free-tier content is used to improve its products, so use only public campus documents.
+- Optional, and only if you are 18 or older (Google's Gemini API terms require 18+). If you are under 18, do not create this key. In Session 2 you pair with a classmate aged 18 or older, or watch the instructor. For the semantic part of Session 2, create a Google account and a Google AI Studio API key at https://aistudio.google.com/app/apikey. Copy the key once and keep it safe.
+  - Free tier and privacy: Google states that it uses free-tier content to improve its products, so use only public campus documents.
   - Rate limits: limits are per Google project, not per API key (each student uses their own Google account and project). Google does not publish fixed free-tier numbers for gemini-embedding-2. The live values are on https://aistudio.google.com/rate-limit: open it while you are logged in and read the gemini-embedding-2 row. Requests-per-day quotas reset at midnight Pacific time (15:00 WIB). The maximum input is 8,192 tokens per request (our 800-character chunks are far below this). Our test: indexing 4 PDFs (33 chunks) and about 20 questions on the free tier gave no rate-limit error. If an error mentions 429 or quota, wait 1 minute and try again.
 - Check that your key lists openai/gpt-oss-120b (GET https://api.groq.com/openai/v1/models). The curl command is in README Step 2.
 - Clone Dify 1.19.0, set `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN` in `.env`, run `docker compose pull` before the workshop (about 8 GB of images, about 40 min on a slow link), then run `docker compose up -d`. The commands are in README Step 1.
@@ -98,7 +98,7 @@ Session 1 uses keyword search. Session 2 adds meaning-based search (vector searc
 
 Students fill the Before Session 1 sheet in pre-assessment.md before Session 1, and the Before Session 2 sheet before Session 2.
 
-Age rule for the workshop: Groq and Google require account holders to be 18 or older. Check ages at registration and form pairs for under-18 participants before Session 1. Age rule for Session 2 40-60: Google's Gemini API terms require 18+. Check ages at registration. Prepare a projected demo of steps 57 to 63 for participants under 18 or without a Google key, who pair with a classmate aged 18 or older or watch the demo.
+Age rule for the workshop: Groq and Google require account holders to be 18 or older. Check ages at registration and form pairs for under-18 participants before Session 1. Age rule for Session 2 40-60: Google's Gemini API terms require 18+. Check ages at registration. Prepare a projected demo of steps 57 to 63 for participants under 18 or without a Google key. These participants pair with a classmate aged 18 or older, or watch the demo.
 
 | App | Mode | Knowledge Base | Tutorial slot | In-scope score |
 |---|---|---|---|---|
@@ -125,7 +125,7 @@ Fill the Before Session 1 sheet in pre-assessment.md.
 **Do**
 - Open http://localhost:18080/signin (or http://localhost/signin if your install uses port 80). On a fresh install, open /install and create the admin account (Email address, Username, Password, then Set up).
   - Why: The first account is the owner of your Dify. You need it to log in and build apps.
-- Log in (the button is **Sign in**). On a fresh install you are already logged in after **Set up**; use /signin only after signing out.
+- Log in (the button is **Sign in**). On a fresh install you are already logged in after **Set up**. Use /signin only after signing out.
 
 **Reference instance**
 - http://localhost:18080/signin (the reference instance).
@@ -164,7 +164,7 @@ Fill the Before Session 1 sheet in pre-assessment.md.
   - Why these settings:
     - Delimiter `\n\n` (blank line): Dify cuts only at paragraph breaks, so a paragraph or a table row stays in one chunk. The default `\n` cuts at every line, so each chunk is one short line without its heading. `\n\n` keeps a table row together with its heading, so the chunks make sense on their own. Use `\n\n` because it keeps rows with headings.
     - Maximum chunk length 800: big enough to keep a table row together with its heading (for example "4 Biaya/Tarif" with the fee lines). Smaller chunks (300, in Session 2) cut rows away from their headings and score 1/5 to 2/5.
-    - Chunk overlap 100: the last 100 characters of one chunk are repeated at the start of the next, so a sentence on the boundary is not lost.
+    - Chunk overlap 100: the last 100 characters of one chunk repeat at the start of the next chunk. A sentence on the boundary is not lost this way.
     - Size check: with Top K 5, one question sends about 1,700 tokens to Groq (poc/results.md), well below the 8K tokens per minute limit.
 - Index Method: Economical. Groq has no embedding model, so keyword search is the only option.
   - Why: The index decides how Dify searches. Groq has no embedding model, so only the keyword index (Economical) works.
@@ -206,9 +206,9 @@ Fill the Before Session 1 sheet in pre-assessment.md.
   - Why: This links the chatbot to your PDFs. Without it, the LLM would guess.
 - Knowledge panel > Retrieval Setting > Top K 5 > Save (the default is 4).
   - Why: The default is 4. With 5 chunks, the answer is less likely to miss a needed chunk, and the cost stays under the Groq limit. The chatbot uses its own Top K setting when it answers. The Knowledge Base value is only its default, so set 5 here too.
-- Under the Debug & Preview chat box, click Manage next to Features Enabled: confirm Citations and Attributions is ON (it is on by default once a Knowledge Base is attached).
+- Under the Debug & Preview chat box, click Manage next to Features Enabled: check that Citations and Attributions is ON. It is on by default once a Knowledge Base is attached.
   - Why: Citations show which chunk was used. They let you check the answer.
-- Click **Publish** (toolbar), then **Publish Update** in the menu (a new chatbot is already published when it is created, so the menu reads Publish Update the first time). Do this before reloading: the instructions, Knowledge Base and Top K are saved only on Publish Update. Then Publish menu > Open web app (a new tab at your Dify URL, for example http://localhost:18080/chat/...). If it opens 127.0.0.1:3000, set `APP_WEB_URL` as in README Step 1.
+- Click **Publish** (toolbar), then **Publish Update** in the menu. A new chatbot is already published when it is created, so the menu reads Publish Update the first time. Do this before reloading: the instructions, Knowledge Base and Top K are saved only on Publish Update. Then Publish menu > Open web app (a new tab at your Dify URL, for example http://localhost:18080/chat/...). If it opens 127.0.0.1:3000, set `APP_WEB_URL` as in README Step 1.
   - Why: Your edits are only a draft until you publish. The web app uses the last published version.
 
 **Reference instance**
@@ -220,7 +220,7 @@ Fill the Before Session 1 sheet in pre-assessment.md.
 
 ### 80-105 min
 
-*Concept:* You test the chatbot with 7 questions: 5 in-scope and 2 out-of-scope. Expect 2 or 3 correct out of 5 in-scope. This is normal. It is not your mistake. The misses teach you the limits of keyword search. Q2b fails because keyword search is case-sensitive: the question says "pendaftaran", but the chunk's keyword is "Pendaftaran". Q4 fails because keywords are case-sensitive and a whole-document summary needs many chunks. The two out-of-scope questions should be refused.
+*Concept:* You test the chatbot with 7 questions: 5 in-scope and 2 out-of-scope. Expect 2 or 3 right out of 5 in-scope. This is normal. It is not your mistake. The misses teach you the limits of keyword search. Q2b fails because keyword search is case-sensitive: the question says "pendaftaran", but the chunk's keyword is "Pendaftaran". Q4 fails because keywords are case-sensitive and a whole-document summary needs many chunks. The two out-of-scope questions should be refused.
 
 **Do**
 - Ask the 7 questions below. Click Start New chat before each question, except Q2b: ask Q2 first, then Q2b in the same chat, because Q2b is a follow-up. Do not click Start New chat between Q2 and Q2b. If you did, ask Q2 again, then Q2b.
@@ -281,7 +281,7 @@ Fill the Before Session 2 sheet in pre-assessment.md.
 
 ### 15-40 min
 
-*Concept:* You change the chunk size to 300/50. You also raise Top K to 8, so the LLM gets more chunks to make up for the smaller size (2,400 characters instead of 4,000: 8 x 300 vs 5 x 800). You build a second Knowledge Base with these smaller chunks. Then you ask the same 7 questions. You will see that smaller chunks cut table rows away from their headings, and the score drops to 1/5 or 2/5. You also use Retrieval Testing to see the chunks yourself.
+*Concept:* You change the chunk size to 300/50. You also raise Top K to 8. The LLM then receives more chunks to offset the smaller size (2,400 characters instead of 4,000: 8 x 300 vs 5 x 800). You build a second Knowledge Base with these smaller chunks. Then you ask the same 7 questions. You will see that smaller chunks cut table rows away from their headings, and the score drops to 1/5 or 2/5. You also use Retrieval Testing to see the chunks yourself.
 
 **Do**
 - Click the back arrow at the top left (next to STUDIO) to leave the app, then Knowledge in the left menu. Create > Create a ready-to-use knowledge base > Import from file: upload the same 4 sample PDFs > Next.
@@ -290,24 +290,24 @@ Fill the Before Session 2 sheet in pre-assessment.md.
   - Why: Small chunks test one idea. Do they keep table rows with their headings? They do not, and the score drops.
 - Index Method: Economical. Retrieval: Inverted Index. Top K 8. Save & Process.
   - Why Top K 8:
-    - Each 300-character chunk holds less than half the text of an 800-character chunk. Raising Top K from 5 to 8 sends more chunks, so the LLM gets more chunks to make up for the smaller size (2,400 characters instead of 4,000: 8 x 300 vs 5 x 800).
+    - Each 300-character chunk holds less than half the text of an 800-character chunk. Raising Top K from 5 to 8 sends more chunks. This offsets the smaller size (2,400 characters instead of 4,000: 8 x 300 vs 5 x 800).
     - Even so, the score drops (from 3/5 to 1/5 or 2/5). Lesson: small chunks lose the link between a row and its heading.
-- Open the new Knowledge Base (the one that is not named Dokumen Akademik (800-100); Dify auto-names it after one of the PDFs, for example Daftar-Legalisir-I..., SPP-Pendaftaran-Wi... or STANDAR-PELAYANAN-...) > Settings > Name & Icon (the first field at the top), set the name to Dokumen Akademik (300-50), scroll down, Save.
+- Open the new Knowledge Base (the one that is not named Dokumen Akademik (800-100)). Dify auto-names it after one of the PDFs (for example Daftar-Legalisir-I..., SPP-Pendaftaran-Wi... or STANDAR-PELAYANAN-...). Go to Settings > Name & Icon (the first field at the top). Set the name to Dokumen Akademik (300-50), scroll down and click Save.
   - Why: You will have two Knowledge Bases. Clear names stop you from attaching the wrong one.
-- Duplicate your chatbot (in Studio, hover the app card, click its ... (More actions) button > Duplicate; name the copy Asisten Layanan Akademik (300-50) in the Duplicate dialog; the copy opens). In the copy's Knowledge panel, click Add. The old Knowledge Base is already ticked: also tick Dokumen Akademik (300-50) and click Add. Then hover the Dokumen Akademik (800-100) row and click its trash icon. Retrieval Setting > Top K 8 > Save > Publish Update. (Removing the old one first can bring it back.)
+- Duplicate your chatbot. In Studio, hover the app card and click its ... (More actions) button > Duplicate. In the Duplicate dialog, name the copy Asisten Layanan Akademik (300-50). The copy opens. In the copy's Knowledge panel, click Add. The old Knowledge Base is already ticked: also tick Dokumen Akademik (300-50) and click Add. Then hover the Dokumen Akademik (800-100) row and click its trash icon. Retrieval Setting > Top K 8 > Save > Publish Update. (Removing the old one first can bring it back.)
   - Why: The copy has the same instructions and model. Only the Knowledge Base and Top K change, so you can see their effect on the score.
   - Why: The copy must use the 300/50 Knowledge Base. Add the new one first, then remove the old one.
   - Why: Smaller chunks hold less text, so we send 8 of them. The copy uses the new setting only after Publish Update.
 - Ask the 7 questions again, in the same order as Session 1. With small chunks FAIL is expected on Q1, Q2b and Q4. Q2 and Q3 may PASS. Record what you see.
-- Open **Retrieval Testing** (left menu inside the Knowledge Base) on Dokumen Akademik (800-100) and on Dokumen Akademik (300-50), type Q1 in each, click Test, and compare the hits. Click a hit to open the full chunk text (the fee line may look letter-spaced: that is how the PDF was read).
+- Open **Retrieval Testing** (left menu inside the Knowledge Base) on Dokumen Akademik (800-100) and on Dokumen Akademik (300-50). Type Q1 in each, click Test and compare the hits. Click a hit to open the full chunk text (the fee line may look letter-spaced: that is how the PDF was read).
   - Why: You see which chunks the search returns for Q1, without the LLM. If the right chunk is not in the hits, the LLM cannot answer, whatever the instructions say.
-  - Why: You compare the hits with step 51. You see smaller hits. The fee row is in its own small chunk, apart from its heading chunk, and the search does not return it, so the LLM has nothing to answer from.
+  - Why: You compare the hits with step 51. You see smaller hits. The fee row is in its own small chunk, apart from its heading chunk. The search does not return it, so the LLM has nothing to answer from.
 
 **Reference instance**
 - Asisten Layanan Akademik (300-50) (1/5 to 2/5) and Knowledge Base Dokumen Akademik (300-50).
 
 **Lesson**
-- Smaller chunks cut table rows apart from their headers, so in-scope accuracy drops. Expected: 800/100 scores about 3/5; 300/50 scores 1/5 to 2/5 (Q1 is the clearest loss). See poc/results.md.
+- Smaller chunks cut table rows apart from their headers, so in-scope accuracy drops. Expected: 800/100 scores about 3/5. 300/50 scores 1/5 to 2/5 (Q1 is the clearest loss). See poc/results.md.
 
 **Check**
 - Both scores are recorded side by side.
@@ -315,29 +315,29 @@ Fill the Before Session 2 sheet in pre-assessment.md.
 
 ### 40-60 min
 
-*Concept:* You fix the two misses in two ways. Part 1 (about 8 min): fix them by hand with keywords. You add lowercase keywords to one chunk to help Q4. You rephrase Q2b with a capital P, to match the chunk keyword. Both fixes work in Retrieval Testing. In the chatbot the full Q4 sentence can still be refused. Lesson: keyword search depends on a few auto-picked keywords and exact case. Part 2 (about 12 min): you switch on meaning-based search. You install the Gemini plugin, add a Google key, build a High Quality Knowledge Base with the model gemini-embedding-2 and test a copy of the chatbot. It finds Q2b and Q4 with no manual fix (5/5 in our tests). If you are under 18 or have no Google key, pair with a classmate aged 18 or older, or watch the instructor do steps 57 to 63.
+*Concept:* You fix the two misses in two ways. Part 1 (about 8 min): fix them by hand with keywords. You add lowercase keywords to one chunk to help Q4. You rephrase Q2b with a capital P, to match the chunk keyword. Both fixes work in Retrieval Testing. In the chatbot the full Q4 sentence can still be refused. Lesson: keyword search depends on a few auto-picked keywords and exact case. Part 2 (about 12 min): you switch on meaning-based search. You install the Gemini plugin and add a Google key. You build a High Quality Knowledge Base with the model gemini-embedding-2 and test a copy of the chatbot. It finds Q2b and Q4 with no manual fix (5/5 in our tests). If you are under 18 or have no Google key, pair with a classmate aged 18 or older. You can also watch the instructor do steps 57 to 63.
 
 **Do**
-- Fix Q4 (keyword search is case-sensitive, and the chunk keywords of the Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif document were uppercase only). Knowledge > Dokumen Akademik (800-100) > click the document STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf > click Chunk-01 (the title chunk, keywords PEMBUATAN, STANDAR, KETERANGAN, AKTIF). In the Edit Chunk panel, under KEYWORDS click the Add keyword field, type surat and press Enter; repeat for keterangan, mahasiswa and aktif; then click Save.
+- Fix Q4 (keyword search is case-sensitive, and the chunk keywords of the Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif document were uppercase only). Knowledge > Dokumen Akademik (800-100) > click the document STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf > click Chunk-01 (the title chunk, keywords PEMBUATAN, STANDAR, KETERANGAN, AKTIF). In the Edit Chunk panel, under KEYWORDS click the Add keyword field, type surat and press Enter. Repeat for keterangan, mahasiswa and aktif. Then click Save.
   - Why: Keyword search is case-sensitive. The chunk only had keywords in capitals, so a lowercase query missed it. You add the lowercase words by hand.
 - Fix Q2b (the chunk keyword is "Pendaftaran" with a capital P). Ask this rephrased question instead of the follow-up: `Berapa lama Pendaftaran Wisuda?`
   - Why: The chunk's keyword is "Pendaftaran" with a capital P. Keyword search matches exact case, so the capital P finds the chunk.
 - Open Retrieval Testing on Dokumen Akademik (800-100) and run the Q4 and Q2b wordings. For Q4, use the lowercase `surat keterangan mahasiswa aktif`. The full Q4 sentence still misses the document (known limit).
   - Why: You see that the lowercase wording finds the document, but the full sentence does not. This is a limit of keyword search.
   - Why: Compare with the lowercase version "berapa lama jangka waktu penyelesaian pendaftaran wisuda", which returns 0 hits. The capital P matches the chunk keyword "Pendaftaran". The Q4 keyword fix (step 53/55) also works in Retrieval Testing.
-- Install the Gemini plugin. If you are under 18 or have no Google key, pair with a classmate aged 18 or older, or watch the instructor do steps 57 to 63. In Marketplace type Gemini in the search box and pick the card Gemini by langgenius with the tag MODEL (not the TOOL cards Gemini Image, Nano Banana Text2Image or Gemini Video). Hover the card, click Install, then click Install in the dialog Install Integration. Wait about 15 seconds for Installation successful and click Close. If the Gemini card is still under Install model providers, reload the page (F5).
+- Install the Gemini plugin. If you are under 18 or have no Google key, pair with a classmate aged 18 or older. You can also watch the instructor do steps 57 to 63. In Marketplace type Gemini in the search box. Pick the card Gemini by langgenius with the tag MODEL (not the TOOL cards Gemini Image, Nano Banana Text2Image or Gemini Video). Hover the card, click Install, then click Install in the dialog Install Integration. Wait about 15 seconds for Installation successful and click Close. If the Gemini card is still under Install model providers, reload the page (F5).
   - Why: Groq has no embedding model, so Dify needs a second provider for meaning-based search. The Gemini plugin gives Dify the embedding model gemini-embedding-2.
 - Add the Gemini API key. Integrations > Model Provider > Gemini > Add API Key (a popover opens, click Add API Key again). Set Authorization Name to gemini, paste your Google AI Studio key in API Key and click Save.
-  - Why: The key tells Google that the requests come from your account. Google states that free-tier content is used to improve its products, so use only public campus documents.
+  - Why: The key tells Google that the requests come from your account. Google states that it uses free-tier content to improve its products, so use only public campus documents.
 - Create the semantic Knowledge Base. Knowledge > Create > Create a ready-to-use knowledge base > Import from file. Upload the same 4 PDFs and click Next. Chunk Settings: General, Delimiter `\n\n`, Maximum chunk length 800, Chunk overlap 100. Index Method: High Quality. Embedding Model: gemini-embedding-2 (exactly this one, not gemini-embedding-001 and not gemini-embedding-2-preview). Retrieval Setting: Vector Search, Rerank Model off, Top K 5. Click Save & Process and wait until all 4 files show Embedding completed.
   - Why: High Quality turns each chunk into an embedding, so search compares meanings, not exact words, and upper and lower case do not matter. The same 800/100 chunks (33) make the comparison fair. After embedding you cannot go back to Economical in this Knowledge Base.
-- Rename it: open the Knowledge Base > Settings > Name & Icon = Dokumen Akademik (Semantic) > Save. In the Knowledge list the card has the tags GENERAL and HQ · VECTOR (a third tag MULTIMODAL may also show; ignore it).
+- Rename it: open the Knowledge Base > Settings > Name & Icon = Dokumen Akademik (Semantic) > Save. In the Knowledge list the card has the tags GENERAL and HQ · VECTOR. A third tag MULTIMODAL may also show. Ignore it.
   - Why: A clear name tells the two Knowledge Bases apart. Inside the Knowledge Base the title is cut short, so check it in the Knowledge list.
 - Open Retrieval Testing on Dokumen Akademik (Semantic). Test the original Q2b (`Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut?`), then the full Q4 sentence (`Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif.`).
   - Why: On the keyword Knowledge Base these two wordings found no right chunk. Here the search compares meaning, so no manual fix is needed.
-- Duplicate the chatbot: click the home icon at the top left (next to KNOWLEDGE), click Studio, hover the card Asisten Layanan Akademik > ... > Duplicate > name Asisten Layanan Akademik (Semantic) > Duplicate. In the Knowledge panel click Add, tick Dokumen Akademik (Semantic) and click Add. A Retrieval Setting dialog asks for a Rerank model: click Cancel, remove Dokumen Akademik (800-100) with its trash icon, then open Retrieval Setting, keep Weighted Score, check Top K 5 and click Save. Click Publish > Publish Update (if the menu still shows Publish Update and Current Draft, click Publish Update once more until it shows Published and Up to date), then Publish > Open web app. The web app title stays Asisten Layanan Akademik (the copy keeps the title of the original). This is normal.
+- Duplicate the chatbot: click the home icon at the top left (next to KNOWLEDGE) and click Studio. Hover the card Asisten Layanan Akademik > ... > Duplicate > name Asisten Layanan Akademik (Semantic) > Duplicate. In the Knowledge panel click Add, tick Dokumen Akademik (Semantic) and click Add. A Retrieval Setting dialog asks for a Rerank model. Click Cancel and remove Dokumen Akademik (800-100) with its trash icon. Then open Retrieval Setting, keep Weighted Score, check Top K 5 and click Save. Click Publish > Publish Update. If the menu still shows Publish Update and Current Draft, click Publish Update once more. Do this until it shows Published and Up to date. Then click Publish > Open web app. The web app title stays Asisten Layanan Akademik (the copy keeps the title of the original). This is normal.
   - Why: Dify needs a Rerank model to mix an Economical and a High Quality Knowledge Base, so you remove the old one. Only the Knowledge Base changes, so a different score comes from the search. The web app uses the last published version.
-- Open the web app of Asisten Layanan Akademik (Semantic). Ask the 7 questions in the same order as Session 1: Start New chat before each one, except Q2b (ask it in the same chat as Q2). Wait at least 25 seconds between questions. Record PASS or FAIL for each on your score sheet. If you paired or watched, score the answers you saw on your partner's screen, and write 'paired' next to the score. The summary may end with a line that lists file-preview ids. Ignore it.
+- Open the web app of Asisten Layanan Akademik (Semantic). Ask the 7 questions in the same order as Session 1. Start New chat before each one, except Q2b. Ask Q2b in the same chat as Q2. Wait at least 25 seconds between questions. Record PASS or FAIL for each on your score sheet. If you paired or watched, score the answers you saw on your partner's screen. Write 'paired' next to the score. The summary may end with a line that lists file-preview ids. Ignore it.
   - Why: On the keyword chatbot Q2b and Q4 failed unless you used a special wording. Here you ask the original questions with no fix.
 
 **Reference instance**
@@ -345,10 +345,10 @@ Fill the Before Session 2 sheet in pre-assessment.md.
 - Dokumen Akademik (Semantic) and the app Asisten Layanan Akademik (Semantic).
 
 **Check**
-- The correct document appears in Retrieval Testing.
+- The right document appears in Retrieval Testing.
 - Q4: in Retrieval Testing the lowercase wording shows the STANDAR document (Chunk-01). In the chatbot, the full Q4 sentence can still answer "Tidak ditemukan di dokumen" with no STANDAR citation. Count Q4 as FAIL. (The chunk with the online.mis.pens.ac.id link has no usable keywords.)
-- Q2b: PASS if the answer says about 1 bulan (± 1 bulan). In Retrieval Testing the SPP-Pendaftaran-Wisuda.pdf chunks include Chunk-03 (Jangka Waktu), which holds "± 1 bulan" (hit order varies; click the hit to read the full text). The lowercase version of the question retrieves 0 chunks. Do not change your score sheet: the original Q2b stays FAIL for the 800/100 chatbot. This rephrased question only shows how exact case matters.
-- Semantic part: the Gemini card shows a status dot named gemini. The 4 files of Dokumen Akademik (Semantic) show EMBEDDING COMPLETED (33 chunks, Index Method High Quality, Retrieval Setting Vector Search). In Retrieval Testing (badge VECTOR SEARCH, 5 Retrieved Chunks) the original Q2b has SPP-Pendaftaran-Wisuda.pdf Chunk-03 ("± 1 bulan") as first hit, and the full Q4 sentence has the STANDAR-PELAYANAN-... file as hit 1 and hit 2.
+- Q2b: PASS if the answer says about 1 bulan (± 1 bulan). In Retrieval Testing the SPP-Pendaftaran-Wisuda.pdf chunks include Chunk-03 (Jangka Waktu), which holds "± 1 bulan". Hit order varies. Click the hit to read the full text. The lowercase version of the question returns 0 chunks. Do not change your score sheet: the original Q2b stays FAIL for the 800/100 chatbot. This rephrased question only shows how exact case matters.
+- Semantic part: the Gemini card shows a status dot named gemini. The 4 files of Dokumen Akademik (Semantic) show EMBEDDING COMPLETED (33 chunks, Index Method High Quality, Retrieval Setting Vector Search). In Retrieval Testing (badge VECTOR SEARCH, 5 Retrieved Chunks) the original Q2b has SPP-Pendaftaran-Wisuda.pdf Chunk-03 ("± 1 bulan") as first hit. The full Q4 sentence has the STANDAR-PELAYANAN-... file as hit 1 and hit 2.
 - Semantic copy: Q2b and Q4 now PASS. Expect 4 or 5 of 5 in-scope questions, and O1 and O2 refused.
 
 ### 60-85 min
@@ -357,21 +357,21 @@ Fill the Before Session 2 sheet in pre-assessment.md.
 
 **Do**
 - Studio > Create > Import App > From file. Choose asisten-akademik-chatflow.yml in workshop-asisten-layanan-akademik/poc/ (.yml is a settings file that Dify can import) > Create. The app is imported as Asisten Layanan Akademik (Chatflow). (Chatflow: see Key terms)
-- Click the title of the Knowledge Retrieval node (nodes overlap after import; a click on its left edge only selects it). Its Knowledge Base list is empty after import: click +. The dialog Select reference Knowledge opens. Tick your Knowledge Base (Dokumen Akademik (800-100)), Add.
+- Click the title of the Knowledge Retrieval node. Nodes overlap after import, and a click on its left edge only selects it. Its Knowledge Base list is empty after import: click +. The dialog Select reference Knowledge opens. Tick your Knowledge Base (Dokumen Akademik (800-100)), Add.
   - Why: The node panel is where you choose the Knowledge Base. After import it is empty.
   - Why: The import file does not carry your Knowledge Base. You must connect your own.
-- Check that both LLM nodes use your Groq model (gpt-oss-120b). <think> text is the model's private reasoning. It must not show in the answer. If it shows, click the LLM node. In its panel, find the model box (pick gpt-oss-120b if empty). Scroll down to the switch Enable Reasoning Tag Separation at the bottom of the panel (it is already on after import).
+- Check that both LLM nodes use your Groq model (gpt-oss-120b). <think> text is the model's private reasoning. It must not show in the answer. If it shows, click the LLM node. In its panel, find the model box (pick gpt-oss-120b if empty). Scroll down to the switch Enable Reasoning Tag Separation at the bottom of the panel. It is already on after import.
   - Why: The chatflow calls the LLM twice, to rewrite and to answer. Both must use a model that exists in your Dify.
-- Click Publish (toolbar), then Publish in the menu. Here the button reads Publish (in the chatbot it read Publish Update). Both make your edits live. A green Action succeeded message shows for a few seconds. Then the menu shows # 1 Published. Then Publish menu > Open web app (it opens in a new tab; use that tab) and ask the 7 questions as in Session 1 (Start New chat before each, Q2b in the same chat as Q2, 25 seconds apart).
+- Click Publish (toolbar), then Publish in the menu. Here the button reads Publish (in the chatbot it read Publish Update). Both make your edits live. A green Action succeeded message shows for a few seconds. Then the menu shows # 1 Published. Then open Publish menu > Open web app. It opens in a new tab. Use that tab. Ask the 7 questions as in Session 1. Start New chat before each. Ask Q2b in the same chat as Q2. Ask the questions 25 seconds apart.
   - Why: The web app uses the published version only. Here the button reads Publish (in the chatbot it read Publish Update). Both make your edits live.
 
 **Explain the nodes**
 The chatflow has 6 nodes in order: Start > Rewrite query > Knowledge Retrieval > Add source names > Answer (LLM) > Answer (output).
-1. Rewrite query (LLM): turns the question into 4 to 8 Indonesian search keywords. It adds the document or service name (for example "pendaftaran wisuda"), uses the chat history for follow-ups such as "tersebut", and writes each keyword in lowercase, Capitalised and UPPERCASE. Why: the Economical index is keyword search and is case-sensitive. For Q2b, the keyword "Pendaftaran" has a capital P, and the rewrite step writes each keyword in lowercase, Capitalised and UPPERCASE, so one form matches the chunk keyword.
+1. Rewrite query (LLM): turns the question into 4 to 8 Indonesian search keywords. It adds the document or service name (for example "pendaftaran wisuda") and uses the chat history for follow-ups such as "tersebut". It writes each keyword in lowercase, Capitalised and UPPERCASE. Why: the Economical index is keyword search and is case-sensitive. For Q2b, the keyword "Pendaftaran" has a capital P. The rewrite step writes each keyword in lowercase, Capitalised and UPPERCASE, so one form matches the chunk keyword.
 2. Knowledge Retrieval: searches Dokumen Akademik (800-100) with those keywords and returns up to 5 chunks (Top K 5).
 3. Add source names (Template): writes "[Sumber: file name]" above each chunk. Why: the Answer step then sees which PDF each chunk came from and can name it in the answer. The plain chatbot only shows citation chips. Template: a node that formats text, without the LLM.
-4. Answer (LLM): uses the same instructions as your chatbot: answer only from the chunks, name the source file, and reply "Tidak ditemukan di dokumen" if the chunks do not contain the answer.
-5. Answer (output): shows the text in the chat. Answer (LLM) writes the reply; Answer (output) shows it in the chat.
+4. Answer (LLM): uses the same instructions as your chatbot. It answers only from the chunks and names the source file. It replies "Tidak ditemukan di dokumen" if the chunks do not contain the answer.
+5. Answer (output): shows the text in the chat. Answer (LLM) writes the reply. Answer (output) shows it in the chat.
 
 Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s) and uses more of your Groq tokens. The rewrite step can produce different keywords for the same question, so results vary from run to run.
 
@@ -380,7 +380,7 @@ Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s
 
 **Check**
 - Make sure your Knowledge Base was built with Delimiter `\n\n` (Session 1, 35-55 min).
-- Answers name the source PDF inline (for example "Berdasarkan Daftar-Legalisir-Ijazah.pdf" or "(Sumber: SPP-Pendaftaran-Wisuda.pdf)"). Usually 2 to 4 of 5 in-scope answers are correct; Q4 stays partial. Results vary from run to run. Out-of-scope refusals work, and no <think> text is shown.
+- Answers name the source PDF inline (for example "Berdasarkan Daftar-Legalisir-Ijazah.pdf" or "(Sumber: SPP-Pendaftaran-Wisuda.pdf)"). Usually 2 to 4 of 5 in-scope answers are right. Q4 stays partial. Results vary from run to run. Out-of-scope refusals work, and no <think> text is shown.
 - Q2 can come back as "Tidak ditemukan di dokumen (SPP-Pendaftaran-Wisuda.pdf)". The Rewrite query step chose different keywords, the search missed the fee chunk, and the Answer step refused instead of guessing. Ask again in a new chat as practice, and record the first answer.
 - Lesson: the chatflow adds inline source names and can match or beat the plain chatbot, but results vary run to run.
 - If `<think>` text appears in an answer, turn on the switch Enable Reasoning Tag Separation at the bottom of the LLM node panel (README Troubleshooting).
@@ -416,7 +416,7 @@ Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s
 - Asisten Layanan Akademik and Asisten Layanan Akademik (Chatflow), for comparison.
 
 **Check** (final checklist)
-1. **Find the document about a procedure.** In Asisten Layanan Akademik (Semantic) ask: Bagaimana prosedur pendaftaran wisuda? Show that the answer or its citation chip names SPP-Pendaftaran-Wisuda.pdf. The plain chatbot can reply "Tidak ditemukan di dokumen." here; then use the Semantic copy.
+1. **Find the document about a procedure.** In Asisten Layanan Akademik (Semantic) ask: Bagaimana prosedur pendaftaran wisuda? Show that the answer or its citation chip names SPP-Pendaftaran-Wisuda.pdf. The plain chatbot can reply "Tidak ditemukan di dokumen." here. Then use the Semantic copy.
 2. **Find a date in the academic calendar.** Ask for the UAS date (Q3). Show 7 to 11 December 2026 and the source REVISI-KALENDER-AKADEMIK-2026-2027.pdf. This can fail sometimes, so ask again in a new chat.
 3. **Summarize a document.** Ask for the summary of Surat Keterangan Mahasiswa Aktif (Q4). A refusal counts as FAIL. A summary counts as unverified until you check it against the PDF. Explain why this is hard for keyword search. Keyword search only finds chunks that share exact words with your question. A summary question has few such words, so the chunks with the content are not found.
 4. **Answer a question from the document content.** Ask for the wisuda fee for non-reguler students (Q2). Show Rp 650.000.

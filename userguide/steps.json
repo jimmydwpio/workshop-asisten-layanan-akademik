@@ -14,8 +14,8 @@
     "n": 2,
     "session": "S1",
     "slot": "0-20",
-    "title": "Confirm you are logged in",
-    "instruction": "After Set up you are already logged in and land on the Dify home page (use /signin and Sign in only after signing out).",
+    "title": "Check that you are logged in",
+    "instruction": "After Set up you are already logged in and land on the Dify home page. Use /signin and Sign in only after signing out.",
     "screenshot": "screenshots/002-s1-0020-logged-in-home.jpg",
     "extra_screenshots": [],
     "check": "the Dify home page. Studio is in the left menu."
@@ -48,7 +48,7 @@
     "session": "S1",
     "slot": "20-35",
     "title": "Install the GroqCloud plugin",
-    "instruction": "Hover the GroqCloud card, click Install, confirm langgenius/groq 0.0.20 (a newer version is fine) and click Install again. Wait for Installation successful, then click Close.",
+    "instruction": "Hover the GroqCloud card, click Install, check langgenius/groq 0.0.20 (a newer version is fine) and click Install again. Wait for Installation successful, then click Close.",
     "screenshot": "screenshots/005-s1-2035-groqcloud-install-hover.jpg",
     "extra_screenshots": [
       "screenshots/006-s1-2035-install-dialog.jpg",
@@ -95,7 +95,7 @@
     "session": "S1",
     "slot": "20-35",
     "title": "Check the model list",
-    "instruction": "Click Show Models under GroqCloud and confirm gpt-oss-120b is listed.",
+    "instruction": "Click Show Models under GroqCloud and check that gpt-oss-120b is listed.",
     "screenshot": "screenshots/019-s1-2035-show-models-gpt-oss-120b.jpg",
     "extra_screenshots": [],
     "check": "The model list (Show Models) shows gpt-oss-120b.",
@@ -119,7 +119,7 @@
     "session": "S1",
     "slot": "35-55",
     "title": "Upload the 4 sample PDFs",
-    "instruction": "With Import from file selected, upload the 4 PDFs from sample-docs/ and click Next. The PDFs are in ~/workshop-asisten-layanan-akademik/sample-docs/ (~ means your home folder). On Windows the file picker can open \\\\wsl$\\Ubuntu\\home\\<you>\\workshop-asisten-layanan-akademik\\sample-docs (<you> is your Ubuntu user name; run `whoami` to see it).",
+    "instruction": "With Import from file selected, upload the 4 PDFs from sample-docs/ and click Next. The PDFs are in ~/workshop-asisten-layanan-akademik/sample-docs/ (~ means your home folder). On Windows the file picker can open \\\\wsl$\\Ubuntu\\home\\<you>\\workshop-asisten-layanan-akademik\\sample-docs (<you> is your Ubuntu user name). To see it, run `whoami`.",
     "screenshot": "screenshots/022-s1-3555-import-from-file.jpg",
     "extra_screenshots": [
       "screenshots/023-s1-3555-pdfs-uploaded-next.jpg"
@@ -132,13 +132,13 @@
     "session": "S1",
     "slot": "35-55",
     "title": "Set the chunk settings",
-    "instruction": "Chunk Settings: General. Replace the Delimiter \\n with \\n\\n, set Maximum chunk length 800 and Chunk overlap 100. In the Delimiter box, delete `\\n` and type the four characters `\\n\\n` (backslash, n, backslash, n). Leave Text Pre-processing Rules as they are.",
+    "instruction": "Chunk Settings: General. Replace the Delimiter \\n with \\n\\n, set Maximum chunk length 800 and Chunk overlap 100. In the Delimiter box, remove `\\n` and type the four characters `\\n\\n` (backslash, n, backslash, n). Leave Text Pre-processing Rules as they are.",
     "screenshot": "screenshots/024-s1-3555-chunk-settings-default.jpg",
     "extra_screenshots": [
       "screenshots/025-s1-3555-chunk-settings-800-100.jpg"
     ],
     "check": null,
-    "why": "Delimiter `\\n\\n` (blank line): Dify cuts only at paragraph breaks, so a paragraph or a table row stays in one chunk. The default `\\n` cuts at every line, so each chunk is one short line without its heading. `\\n\\n` keeps a table row together with its heading, so the chunks make sense on their own. Use `\\n\\n` because it keeps rows with headings. Maximum chunk length 800: big enough to keep a table row together with its heading (for example \"4 Biaya/Tarif\" with the fee lines). Smaller chunks (300, in Session 2) cut rows away from their headings and score 1/5 to 2/5. Chunk overlap 100: the last 100 characters of one chunk are repeated at the start of the next, so a sentence on the boundary is not lost. Size check: with Top K 5, one question sends about 1,700 tokens to Groq (poc/results.md), well below the 8K tokens per minute limit."
+    "why": "Delimiter `\\n\\n` (blank line): Dify cuts only at paragraph breaks, so a paragraph or a table row stays in one chunk. The default `\\n` cuts at every line, so each chunk is one short line without its heading. `\\n\\n` keeps a table row together with its heading, so the chunks make sense on their own. Use `\\n\\n` because it keeps rows with headings. Maximum chunk length 800: big enough to keep a table row together with its heading (for example \"4 Biaya/Tarif\" with the fee lines). Smaller chunks (300, in Session 2) cut rows away from their headings and score 1/5 to 2/5. Chunk overlap 100: the last 100 characters of one chunk repeat at the start of the next chunk. A sentence on the boundary is not lost this way. Size check: with Top K 5, one question sends about 1,700 tokens to Groq (poc/results.md), well below the 8K tokens per minute limit."
   },
   {
     "n": 12,
@@ -180,7 +180,7 @@
     "session": "S1",
     "slot": "35-55",
     "title": "Rename the Knowledge Base",
-    "instruction": "Open the new Knowledge Base (it is the only one in the list; Dify auto-names it after one of the PDFs, for example SPP-Pendaftaran-Wi..., Daftar-Legalisir-I... or STANDAR-PELAYANAN-...), go to Settings, set Name & Icon to Dokumen Akademik (800-100), scroll down and click Save.",
+    "instruction": "Open the new Knowledge Base. It is the only one in the list. Dify auto-names it after one of the PDFs (for example SPP-Pendaftaran-Wi..., Daftar-Legalisir-I... or STANDAR-PELAYANAN-...). Go to Settings. Set Name & Icon to Dokumen Akademik (800-100). Scroll down and click Save.",
     "screenshot": "screenshots/030-s1-3555-knowledge-auto-named.jpg",
     "extra_screenshots": [
       "screenshots/031-s1-3555-kb-open-documents-list.jpg",
@@ -210,7 +210,7 @@
     "session": "S1",
     "slot": "55-80",
     "title": "Create the chatbot app",
-    "instruction": "Open Studio > Create > Create from Blank, expand MORE BASIC APP TYPES, choose Chatbot, name it Asisten Layanan Akademik and click Create.",
+    "instruction": "Open Studio > Create > Create from Blank. Expand MORE BASIC APP TYPES and choose Chatbot. Name it Asisten Layanan Akademik and click Create.",
     "screenshot": "screenshots/038-s1-5580-studio-page.jpg",
     "extra_screenshots": [
       "screenshots/039-s1-5580-studio-create-menu.jpg",
@@ -239,7 +239,7 @@
     "session": "S1",
     "slot": "55-80",
     "title": "Paste the instructions (PROMPT_B)",
-    "instruction": "Click in Instructions and paste PROMPT_B (copy it from the Copy block below; paste, do not type). If a New variable popup shows, press Esc. Keep the {{#context#}} line.",
+    "instruction": "Click in Instructions and paste PROMPT_B (copy it below, paste, do not type). If a New variable popup shows, press Esc. Keep the {{#context#}} line.",
     "screenshot": "screenshots/046-s1-5580-prompt-b-pasted-popup.jpg",
     "extra_screenshots": [
       "screenshots/047-s1-5580-prompt-b-popup-dismissed.jpg"
@@ -279,8 +279,8 @@
     "n": 22,
     "session": "S1",
     "slot": "55-80",
-    "title": "Confirm citations are on",
-    "instruction": "Under the Debug & Preview chat box, click Manage next to Features Enabled: confirm Citations and Attributions is ON.",
+    "title": "Check that citations are on",
+    "instruction": "Under the Debug & Preview chat box, click Manage next to Features Enabled: check that Citations and Attributions is ON.",
     "screenshot": "screenshots/054-s1-5580-features-citations-on.jpg",
     "extra_screenshots": [],
     "check": "Citations and Attributions is ON.",
@@ -381,7 +381,7 @@
     "instruction": "Click Start New chat, then ask: Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif.",
     "screenshot": "screenshots/072-s1-80105-q4-answer.jpg",
     "extra_screenshots": [],
-    "check": "Known miss (summary)."
+    "check": "a summary of the document. A refusal or partial summary is a known miss. Count it as FAIL."
   },
   {
     "n": 31,
@@ -408,10 +408,10 @@
     "session": "S1",
     "slot": "80-105",
     "title": "Record the score",
-    "instruction": "Write PASS or FAIL for each of the 7 questions. Expect 2 or 3 of the 5 in-scope questions (Q1, Q2, Q2b, Q3, Q4) to PASS; a single run varies by one question. Q2b and Q4 are known misses, and Q3 sometimes answers \"Tidak ditemukan di dokumen\". O1 and O2 must be refused.",
+    "instruction": "Write PASS or FAIL for each of the 7 questions. Expect 2 or 3 of the 5 in-scope questions (Q1, Q2, Q2b, Q3, Q4) to PASS. A single run varies by one question. Q2b and Q4 are known misses, and Q3 sometimes answers \"Tidak ditemukan di dokumen\". The chatbot must refuse O1 and O2.",
     "screenshot": null,
     "extra_screenshots": [],
-    "check": "Expect 2 or 3 of 5 in-scope PASS (Q2b and Q4 known misses; Q3 sometimes \"Tidak ditemukan di dokumen\"); O1 and O2 refused.",
+    "check": "Expect 2 or 3 of the 5 in-scope questions (Q1, Q2, Q2b, Q3, Q4) to PASS. A single run varies by one question. Q2b and Q4 are known misses, and Q3 sometimes answers \"Tidak ditemukan di dokumen\". The chatbot must refuse O1 and O2.",
     "why": "You need your own score to compare in Session 2. 2 or 3 out of 5 is expected. The misses show the limits of keyword search."
   },
   {
@@ -429,18 +429,19 @@
     "n": 35,
     "session": "S2",
     "slot": "0-15",
-    "title": "Compare with the baseline scores",
-    "instruction": "Compare your Session 1 in-scope score (x/5) with the baseline in the \"Round 2\" table of poc/results.md (plain chatbot 800/100 = 3/5, 300/50 = 1/5, chatflow = 3/5). The \"RAG 2/5 vs control 0/5\" line near the top of that file is the first POC, not the baseline.",
+    "title": "Compare your score with the instructor's scores",
+    "instruction": "Look at your Session 1 score (x/5, in-scope questions only). Now compare it with the scores the instructor got in earlier tests. The chatbot with 800/100 chunks scored 2/5 to 3/5. The chatbot with 300/50 chunks scored 1/5 to 2/5. The chatflow scored 2/5 to 4/5. One run can change by one question, so a difference of one is normal. You can read the full table in poc/results.md, section \"Round 2\". This is optional. (No app to open.)",
     "screenshot": null,
     "extra_screenshots": [],
-    "check": "Every student has a Session 1 in-scope score out of 5 and has seen the Round 2 baseline scores."
+    "check": "You know your own score out of 5. You have seen the instructor's scores.",
+    "why": "You need a starting point. In the next steps you change one setting and see if the score goes up or down."
   },
   {
     "n": 36,
     "session": "S2",
     "slot": "15-40",
     "title": "Start a second Knowledge Base",
-    "instruction": "Click the back arrow at the top left (next to STUDIO) to leave the app, then click Knowledge in the left menu. Click Create > Create a ready-to-use knowledge base > Import from file. Upload the same 4 PDFs and click Next.",
+    "instruction": "Click the back arrow at the top left (next to STUDIO) to leave the app. Then click Knowledge in the left menu. Click Create > Create a ready-to-use knowledge base > Import from file. Upload the same 4 PDFs and click Next.",
     "screenshot": "screenshots/075-s2-1540-kb2-create-menu.jpg",
     "extra_screenshots": [
       "screenshots/076-s2-1540-kb2-pdfs-uploaded-next.jpg"
@@ -471,14 +472,14 @@
       "screenshots/080-s2-1540-kb2-embedding-completed.jpg"
     ],
     "check": null,
-    "why": "Each 300-character chunk holds less than half the text of an 800-character chunk. Raising Top K from 5 to 8 sends more chunks, so the LLM gets more chunks to make up for the smaller size (2,400 characters instead of 4,000: 8 x 300 vs 5 x 800). Even so, the score drops (from 3/5 to 1/5 or 2/5). Lesson: small chunks lose the link between a row and its heading."
+    "why": "Each 300-character chunk holds less than half the text of an 800-character chunk. Raising Top K from 5 to 8 sends more chunks. This offsets the smaller size (2,400 characters instead of 4,000: 8 x 300 vs 5 x 800). Even so, the score drops (from 3/5 to 1/5 or 2/5). Lesson: small chunks lose the link between a row and its heading."
   },
   {
     "n": 39,
     "session": "S2",
     "slot": "15-40",
     "title": "Rename the second Knowledge Base",
-    "instruction": "Open the new Knowledge Base (the one that is not named Dokumen Akademik (800-100). Dify auto-names it after one of the PDFs, for example Daftar-Legalisir-I..., SPP-Pendaftaran-Wi... or STANDAR-PELAYANAN-...), click Settings, set Name & Icon (the first field at the top) to Dokumen Akademik (300-50), scroll down and click Save.",
+    "instruction": "Open the new Knowledge Base (the one that is not named Dokumen Akademik (800-100)). Dify auto-names it after one of the PDFs (for example Daftar-Legalisir-I..., SPP-Pendaftaran-Wi... or STANDAR-PELAYANAN-...). Click Settings. Set Name & Icon (the first field at the top) to Dokumen Akademik (300-50). Scroll down and click Save.",
     "screenshot": "screenshots/081-s2-1540-kb2-auto-named.jpg",
     "extra_screenshots": [
       "screenshots/082-s2-1540-kb2-settings-name.jpg",
@@ -593,7 +594,7 @@
     "instruction": "Click Start New chat, then ask: Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif. With small chunks FAIL is expected. Record what you see.",
     "screenshot": "screenshots/103-s2-1540-copy-q4-answer.jpg",
     "extra_screenshots": [],
-    "check": "Known miss."
+    "check": "Known miss. Count it as FAIL."
   },
   {
     "n": 49,
@@ -620,7 +621,7 @@
     "session": "S2",
     "slot": "15-40",
     "title": "Retrieval Testing on the 800/100 Knowledge Base",
-    "instruction": "Open Dokumen Akademik (800-100) > Retrieval Testing, type the Q1 question (Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?), click Test. Look for a hit that holds \"Biaya/Tarif\".",
+    "instruction": "Open Dokumen Akademik (800-100) > Retrieval Testing. Type the Q1 question (Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?) and click Test. Look for a hit that holds \"Biaya/Tarif\".",
     "screenshot": "screenshots/106-s2-1540-kb800-retrieval-testing-menu.jpg",
     "extra_screenshots": [
       "screenshots/107-s2-1540-kb800-retrieval-testing-page.jpg",
@@ -635,21 +636,21 @@
     "session": "S2",
     "slot": "15-40",
     "title": "Retrieval Testing on the 300/50 Knowledge Base",
-    "instruction": "Open Dokumen Akademik (300-50) > Retrieval Testing, type the Q1 question (Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?), click Test and compare the hits.",
+    "instruction": "Open Dokumen Akademik (300-50) > Retrieval Testing. Type the Q1 question (Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah?), click Test. Compare the hits.",
     "screenshot": "screenshots/110-s2-1540-kb300-retrieval-testing-menu.jpg",
     "extra_screenshots": [
       "screenshots/111-s2-1540-kb300-retrieval-testing-type-q1.jpg",
       "screenshots/112-s2-1540-kb300-retrieval-testing-q1-hits.jpg"
     ],
     "check": "Smaller hits (up to 8, Top K 8, about 180 to 300 characters each). The chunk with \"Biaya/Tarif\" and the fee line is not among the hits.",
-    "why": "You compare the hits with step 51. You see smaller hits. The fee row is in its own small chunk, apart from its heading chunk, and the search does not return it, so the LLM has nothing to answer from."
+    "why": "You compare the hits with step 51. You see smaller hits. The fee row is in its own small chunk, apart from its heading chunk. The search does not return it, so the LLM has nothing to answer from."
   },
   {
     "n": 53,
     "session": "S2",
     "slot": "40-60",
     "title": "Add lowercase keywords to the title chunk",
-    "instruction": "Go to Knowledge > Dokumen Akademik (800-100) and click the document STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf > click Chunk-01 (the first chunk, with the document title). Under KEYWORDS click Add keyword, type surat, press Enter; repeat for keterangan, mahasiswa, aktif; then Save. You should see surat, keterangan, mahasiswa and aktif under KEYWORDS (4 new keywords).",
+    "instruction": "Go to Knowledge > Dokumen Akademik (800-100). Click the document STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf > click Chunk-01 (the first chunk, with the document title). Under KEYWORDS click Add keyword, type surat and press Enter. Repeat for keterangan, mahasiswa and aktif. Then click Save. You should see surat, keterangan, mahasiswa and aktif under KEYWORDS (4 new keywords).",
     "screenshot": "screenshots/113-s2-4060-kb800-open-standar-document.jpg",
     "extra_screenshots": [
       "screenshots/114-s2-4060-standar-chunks.jpg",
@@ -709,7 +710,7 @@
     "session": "S2",
     "slot": "40-60",
     "title": "Install the Gemini plugin",
-    "instruction": "If you are under 18 or have no Google key, pair with a classmate aged 18 or older, or watch the instructor do steps 57 to 63. Open Marketplace and type Gemini in the search box. Pick the card Gemini by langgenius with the tag MODEL (text: Google's Gemini model). Do not pick Gemini Image, Nano Banana Text2Image or Gemini Video: they are TOOL cards. Hover the card and click Install. In the dialog Install Integration click Install again. Wait about 15 seconds for Installation successful, then click Close. If the Gemini card is still under Install model providers, reload the page (F5).",
+    "instruction": "If you are under 18 or have no Google key, pair with a classmate aged 18 or older. You can also watch the instructor do steps 57 to 63. Open Marketplace and type Gemini in the search box. Pick the card Gemini by langgenius with the tag MODEL (text: Google's Gemini model). Do not pick Gemini Image, Nano Banana Text2Image or Gemini Video: they are TOOL cards. Hover the card and click Install. In the dialog Install Integration click Install again. Wait about 15 seconds for Installation successful, then click Close. If the Gemini card is still under Install model providers, reload the page (F5).",
     "screenshot": "screenshots/128a-s2-4060-marketplace-search-gemini.jpg",
     "extra_screenshots": [
       "screenshots/128b-s2-4060-gemini-install-hover.jpg",
@@ -724,7 +725,7 @@
     "session": "S2",
     "slot": "40-60",
     "title": "Add the Gemini API key",
-    "instruction": "Open Integrations > Model Provider. Under Configuration required, find the card Gemini and click Add API Key. A small popover opens: click Add API Key again inside it. In the dialog API Key Authorization Configuration set Authorization Name to gemini and paste your Google AI Studio key in API Key (see Before you start, card 6). Leave the other fields as they are and click Save.",
+    "instruction": "Open Integrations > Model Provider. Under Configuration required, find the card Gemini and click Add API Key. A small popover opens: click Add API Key again inside it. In the dialog API Key Authorization Configuration set Authorization Name to gemini. Paste your Google AI Studio key in API Key (see Before you start, card 6). Leave the other fields as they are and click Save.",
     "screenshot": "screenshots/128e-s2-4060-gemini-add-api-key-button.jpg",
     "extra_screenshots": [
       "screenshots/128f-s2-4060-gemini-add-api-key-popover.jpg",
@@ -733,7 +734,7 @@
       "screenshots/128i-s2-4060-gemini-provider-configured.jpg"
     ],
     "check": "The Gemini card shows a status dot named gemini and a Configure button. The heading Configuration required is gone.",
-    "why": "The key tells Google that the requests come from your account. Keep it private. Google states that free-tier content is used to improve its products, so use only public campus documents. The two clicks on Add API Key work like the Groq key in Session 1."
+    "why": "The key tells Google that the requests come from your account. Keep it private. Google states that it uses free-tier content to improve its products, so use only public campus documents. The two clicks on Add API Key work like the Groq key in Session 1."
   },
   {
     "n": 59,
@@ -757,10 +758,10 @@
     "session": "S2",
     "slot": "40-60",
     "title": "Rename the semantic Knowledge Base",
-    "instruction": "Open the new Knowledge Base (Dify names it after one of the PDFs, for example STANDAR-PELAYANAN-...), click Settings, set Name & Icon to Dokumen Akademik (Semantic) and click Save.",
+    "instruction": "Open the new Knowledge Base (Dify names it after one of the PDFs, for example STANDAR-PELAYANAN-...). Click Settings. Set Name & Icon to Dokumen Akademik (Semantic) and click Save.",
     "screenshot": "screenshots/128p-s2-4060-semantic-kb-renamed.jpg",
     "extra_screenshots": [],
-    "check": "The message Modified successfully shows. In the Knowledge list the card Dokumen Akademik (Semantic) has the tags GENERAL and HQ · VECTOR (a third tag MULTIMODAL may also show; ignore it).",
+    "check": "The message Modified successfully shows. In the Knowledge list the card Dokumen Akademik (Semantic) has the tags GENERAL and HQ · VECTOR. A third tag MULTIMODAL may also show. Ignore it.",
     "why": "A clear name tells the two Knowledge Bases apart when you attach one to an app. Inside the Knowledge Base the title is cut short, so check the name in the Knowledge list."
   },
   {
@@ -781,7 +782,7 @@
     "session": "S2",
     "slot": "40-60",
     "title": "Duplicate the chatbot and attach the semantic Knowledge Base",
-    "instruction": "Studio: click the home icon at the top left (next to KNOWLEDGE) to leave the Knowledge Base, click Studio, hover the card Asisten Layanan Akademik, click its ... (More actions) button > Duplicate. Name the copy Asisten Layanan Akademik (Semantic) and click Duplicate. Open the copy. In the Knowledge panel click Add, tick Dokumen Akademik (Semantic) (the old one is already ticked) and click Add. A Retrieval Setting dialog asks for a Rerank model: click Cancel. Hover the Dokumen Akademik (800-100) row and click its trash icon, so only Dokumen Akademik (Semantic) is left (tag HQ · VECTOR). Click Retrieval Setting, keep Weighted Score, check that Top K is 5 and click Save. Then click Publish > Publish Update. If the Publish menu still shows Publish Update and Current Draft, click Publish Update once more until it shows Published and Up to date. Then open the Publish menu again and click Open web app. The web app title stays Asisten Layanan Akademik (the copy keeps the title of the original). This is normal.",
+    "instruction": "Click the home icon at the top left (next to KNOWLEDGE) to leave the Knowledge Base. Click Studio. Hover the card Asisten Layanan Akademik. Click its ... (More actions) button > Duplicate. Name the copy Asisten Layanan Akademik (Semantic) and click Duplicate. Open the copy. In the Knowledge panel click Add, tick Dokumen Akademik (Semantic) (the old one is already ticked) and click Add. A Retrieval Setting dialog asks for a Rerank model: click Cancel. Hover the Dokumen Akademik (800-100) row and click its trash icon. Then only Dokumen Akademik (Semantic) remains (tag HQ · VECTOR). Click Retrieval Setting, keep Weighted Score, check that Top K is 5 and click Save. Then click Publish > Publish Update. If the Publish menu still shows Publish Update and Current Draft, click Publish Update once more. Do this until it shows Published and Up to date. Then open the Publish menu again and click Open web app. The web app title stays Asisten Layanan Akademik (the copy keeps the title of the original). This is normal.",
     "screenshot": "screenshots/128s-s2-4060-semantic-app-duplicate-dialog.jpg",
     "extra_screenshots": [
       "screenshots/128t-s2-4060-semantic-copy-retrieval-top-k-5.jpg",
@@ -796,7 +797,7 @@
     "session": "S2",
     "slot": "40-60",
     "title": "Ask the 7 questions on the semantic copy",
-    "instruction": "Open the web app of Asisten Layanan Akademik (Semantic). Ask the 7 questions in the same order as Session 1: Start New chat before each one, except Q2b (ask it in the same chat as Q2). Wait at least 25 seconds between questions. Record PASS or FAIL for each on your score sheet. If you paired or watched, score the answers you saw on your partner's screen, and write 'paired' next to the score.",
+    "instruction": "Open the web app of Asisten Layanan Akademik (Semantic). Ask the 7 questions in the same order as Session 1. Start New chat before each one, except Q2b. Ask Q2b in the same chat as Q2. Wait at least 25 seconds between questions. Record PASS or FAIL for each on your score sheet. If you paired or watched, score the answers you saw on your partner's screen. Write 'paired' next to the score.",
     "screenshot": "screenshots/128w-s2-4060-semantic-webapp-q2b-answer.jpg",
     "extra_screenshots": [
       "screenshots/128x-s2-4060-semantic-webapp-q4-answer.jpg"
@@ -809,7 +810,7 @@
     "session": "S2",
     "slot": "60-85",
     "title": "Import the chatflow",
-    "instruction": "Studio > Create > Import App > From file. In the file picker choose ~/workshop-asisten-layanan-akademik/poc/asisten-akademik-chatflow.yml (on Windows the picker can open \\\\wsl$\\Ubuntu\\home\\<you>\\...) (~ means your home folder; <you> is your Ubuntu user name, run `whoami`). A .yml file is a settings file that Dify can import. Click Create. The app is imported as Asisten Layanan Akademik (Chatflow).",
+    "instruction": "Studio > Create > Import App > From file. In the file picker choose ~/workshop-asisten-layanan-akademik/poc/asisten-akademik-chatflow.yml (on Windows the picker can open \\\\wsl$\\Ubuntu\\home\\<you>\\...). ~ means your home folder. <you> is your Ubuntu user name. To see it, run `whoami`. A .yml file is a settings file that Dify can import. Click Create. The app is imported as Asisten Layanan Akademik (Chatflow).",
     "screenshot": "screenshots/129-s2-6085-studio-create-import-app.jpg",
     "extra_screenshots": [
       "screenshots/130-s2-6085-import-dialog.jpg",
@@ -817,14 +818,14 @@
       "screenshots/132-s2-6085-imported-chatflow-canvas.jpg"
     ],
     "check": null,
-    "why": "The chatflow has 6 nodes in order: Start > Rewrite query > Knowledge Retrieval > Add source names > Answer (LLM) > Answer (output). 1. Rewrite query (LLM): turns the question into 4 to 8 Indonesian search keywords. It adds the document or service name (for example \"pendaftaran wisuda\"), uses the chat history for follow-ups such as \"tersebut\", and writes each keyword in lowercase, Capitalised and UPPERCASE. Why: the Economical index is keyword search and is case-sensitive. For Q2b, the keyword \"Pendaftaran\" has a capital P, and the rewrite step writes each keyword in lowercase, Capitalised and UPPERCASE, so one form matches the chunk keyword. 2. Knowledge Retrieval: searches Dokumen Akademik (800-100) with those keywords and returns up to 5 chunks (Top K 5). 3. Add source names (Template): writes \"[Sumber: file name]\" above each chunk. Why: the Answer step then sees which PDF each chunk came from and can name it in the answer. The plain chatbot only shows citation chips. Template: a node that formats text, without the LLM. 4. Answer (LLM): uses the same instructions as your chatbot: answer only from the chunks, name the source file, and reply \"Tidak ditemukan di dokumen\" if the chunks do not contain the answer. 5. Answer (output): shows the text in the chat. Answer (LLM) writes the reply; Answer (output) shows it in the chat. Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s) and uses more of your Groq tokens. The rewrite step can produce different keywords for the same question, so results vary from run to run."
+    "why": "The chatflow has 6 nodes in order: Start > Rewrite query > Knowledge Retrieval > Add source names > Answer (LLM) > Answer (output). 1. Rewrite query (LLM): turns the question into 4 to 8 Indonesian search keywords. It adds the document or service name (for example \"pendaftaran wisuda\") and uses the chat history for follow-ups such as \"tersebut\". It writes each keyword in lowercase, Capitalised and UPPERCASE. Why: the Economical index is keyword search and is case-sensitive. For Q2b, the keyword \"Pendaftaran\" has a capital P. The rewrite step writes each keyword in lowercase, Capitalised and UPPERCASE, so one form matches the chunk keyword. 2. Knowledge Retrieval: searches Dokumen Akademik (800-100) with those keywords and returns up to 5 chunks (Top K 5). 3. Add source names (Template): writes \"[Sumber: file name]\" above each chunk. Why: the Answer step then sees which PDF each chunk came from and can name it in the answer. The plain chatbot only shows citation chips. Template: a node that formats text, without the LLM. 4. Answer (LLM): uses the same instructions as your chatbot. It answers only from the chunks and names the source file. It replies \"Tidak ditemukan di dokumen\" if the chunks do not contain the answer. 5. Answer (output): shows the text in the chat. Answer (LLM) writes the reply. Answer (output) shows it in the chat. Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s) and uses more of your Groq tokens. The rewrite step can produce different keywords for the same question, so results vary from run to run."
   },
   {
     "n": 65,
     "session": "S2",
     "slot": "60-85",
     "title": "Open the Knowledge Retrieval node",
-    "instruction": "Click the title of the Knowledge Retrieval node. If the panel does not open, click again.",
+    "instruction": "Click the title of the Knowledge Retrieval node. If the panel does not open, click again. The settings panel opens.",
     "screenshot": "screenshots/133-s2-6085-click-kr-left-edge.jpg",
     "extra_screenshots": [
       "screenshots/134-s2-6085-kr-node-panel-opened.jpg"
@@ -837,7 +838,7 @@
     "session": "S2",
     "slot": "60-85",
     "title": "Add the Knowledge Base to the node",
-    "instruction": "Click +. The dialog Select reference Knowledge opens. Tick Dokumen Akademik (800-100), click Add.",
+    "instruction": "Its Knowledge Base list is empty after import. Click +. The dialog Select reference Knowledge opens. Tick Dokumen Akademik (800-100), click Add.",
     "screenshot": "screenshots/135-s2-6085-kr-plus-button.jpg",
     "extra_screenshots": [
       "screenshots/136-s2-6085-kr-select-reference-knowledge.jpg",
@@ -852,7 +853,7 @@
     "session": "S2",
     "slot": "60-85",
     "title": "Check both LLM nodes",
-    "instruction": "Check that both LLM nodes (REWRITE QUERY and ANSWER) use gpt-oss-120b. <think> text is the model's private reasoning. It must not show in the answer. If it shows, click the LLM node. In its panel, find the model box (pick gpt-oss-120b if empty). Scroll down to the switch Enable Reasoning Tag Separation at the bottom of the panel (it is already on after import).",
+    "instruction": "Check that both LLM nodes (REWRITE QUERY and ANSWER) use gpt-oss-120b. <think> text is the model's private reasoning. It must not show in the answer. If it shows, click the LLM node. In its panel, find the model box (pick gpt-oss-120b if empty). Scroll down to the switch Enable Reasoning Tag Separation at the bottom of the panel. It is already on after import.",
     "screenshot": "screenshots/139-s2-6085-both-llm-nodes-gpt-oss-120b.jpg",
     "extra_screenshots": [],
     "check": null,
@@ -871,7 +872,7 @@
       "screenshots/143-s2-6085-chatflow-open-web-app-menu.jpg"
     ],
     "check": null,
-    "why": "The web app uses the published version only. Here the button reads Publish (in the chatbot it read Publish Update). Both make your edits live. The web app opens in a new tab. The web app opens in a new tab."
+    "why": "The web app uses the published version only. Here the button reads Publish (in the chatbot it read Publish Update). Both make your edits live. The web app opens in a new tab."
   },
   {
     "n": 69,
@@ -894,7 +895,7 @@
     "screenshot": "screenshots/146-s2-6085-chatflow-q2-answer.jpg",
     "extra_screenshots": [],
     "check": "Rp. 650.000,- with the source named inline (Sumber: SPP-Pendaftaran-Wisuda.pdf).",
-    "why": "The chatflow can also reply \"Tidak ditemukan di dokumen (SPP-Pendaftaran-Wisuda.pdf)\". This is not a bug: the Rewrite query step chose different keywords this time, the keyword search did not return the chunk with the fee row, and the Answer step correctly refused instead of guessing. It names the PDF because every chunk carries a [Sumber] label. Click Start New chat and ask again. Record the first answer. The second try is only practice."
+    "why": "The chatflow can also reply \"Tidak ditemukan di dokumen (SPP-Pendaftaran-Wisuda.pdf)\". This is not a bug. The Rewrite query step chose different keywords this time. The keyword search did not return the chunk with the fee row. The Answer step correctly refused instead of guessing. It names the PDF because every chunk carries a [Sumber] label. Click Start New chat and ask again. Record the first answer. The second try is only practice."
   },
   {
     "n": 71,
@@ -924,18 +925,18 @@
     "instruction": "Click Start New chat, then ask: Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif.",
     "screenshot": "screenshots/149-s2-6085-chatflow-q4-answer.jpg",
     "extra_screenshots": [],
-    "check": "Q4 usually comes back partial."
+    "check": "Q4 usually comes back partial. That is the known miss."
   },
   {
     "n": 74,
     "session": "S2",
     "slot": "60-85",
     "title": "Check the chatflow result",
-    "instruction": "Count correct in-scope answers and check that the PDF is named inline and no <think> text shows.",
+    "instruction": "Count right in-scope answers and check that the PDF is named inline and no <think> text shows.",
     "screenshot": null,
     "extra_screenshots": [],
-    "check": "Answers name the source PDF inline (for example \"Berdasarkan Daftar-Legalisir-Ijazah.pdf\" or \"(Sumber: SPP-Pendaftaran-Wisuda.pdf)\"). Usually 2 to 4 of 5 in-scope answers are correct; Q4 stays partial. Results vary from run to run. O1 and O2 are refused, and no <think> text is shown.",
-    "why": "You count correct answers and look for the source file name in the answer. This is what the chatflow adds over the chatbot."
+    "check": "Answers name the source PDF inline (for example \"Berdasarkan Daftar-Legalisir-Ijazah.pdf\" or \"(Sumber: SPP-Pendaftaran-Wisuda.pdf)\"). Usually 2 to 4 of 5 in-scope answers are right. Q4 stays partial. Results vary from run to run. The chatflow refuses O1 and O2 and shows no <think> text.",
+    "why": "You count right answers and look for the source file name in the answer. This is what the chatflow adds over the chatbot."
   },
   {
     "n": 75,
@@ -967,7 +968,7 @@
     "extra_screenshots": [
       "screenshots/151-s2-6085-chatflow-o2-answer.jpg"
     ],
-    "check": "Each reply starts with \"Tidak ditemukan di dokumen\" or \"Not found in the documents\".",
+    "check": "Each reply starts with \"Tidak ditemukan di dokumen\".",
     "why": "A good RAG chatbot says \"I do not know\" when the PDFs have no answer. It must not invent one."
   },
   {
@@ -975,7 +976,7 @@
     "session": "S2",
     "slot": "85-105",
     "title": "Ask 2 off-topic questions of your own",
-    "instruction": "Ask 2 off-topic questions that you write yourself in Asisten Layanan Akademik (the plain chatbot app), for example Apa resep nasi goreng yang enak? and Siapa pemenang Piala Dunia FIFA 2018?",
+    "instruction": "Ask 2 off-topic questions that you write yourself in Asisten Layanan Akademik (the plain chatbot app). For example: Apa resep nasi goreng yang enak? and Siapa pemenang Piala Dunia FIFA 2018?",
     "screenshot": "screenshots/152-s2-85105-chatflow-own-offtopic-1-answer.jpg",
     "extra_screenshots": [
       "screenshots/153-s2-85105-chatflow-own-offtopic-2-answer.jpg"
@@ -988,7 +989,7 @@
     "session": "S2",
     "slot": "105-120",
     "title": "Demonstrate the 6 tasks and fill the checklist",
-    "instruction": "Do the 6 tasks below using the four apps in Studio. Write the 6 ticks and your 2 sentences (how you would use the same build for other PDFs) on your sheet. 1. Find the document about a procedure. In Asisten Layanan Akademik (Semantic) ask: Bagaimana prosedur pendaftaran wisuda? Show that the answer or its citation chip names SPP-Pendaftaran-Wisuda.pdf. The plain chatbot can reply \"Tidak ditemukan di dokumen.\" here; then use the Semantic copy. 2. Find a date in the academic calendar. Ask for the UAS date (Q3). Show 7 to 11 December 2026 and the source REVISI-KALENDER-AKADEMIK-2026-2027.pdf. This can fail sometimes, so ask again in a new chat. 3. Summarize a document. Ask for the summary of Surat Keterangan Mahasiswa Aktif (Q4). A refusal counts as FAIL. A summary counts as unverified until you check it against the PDF. Explain why this is hard for keyword search. Keyword search only finds chunks that share exact words with your question. A summary question has few such words, so the chunks with the content are not found. 4. Answer a question from the document content. Ask for the wisuda fee for non-reguler students (Q2). Show Rp 650.000. 5. Show the source. Click a citation chip and show the chunk. In the chatflow, show the file name written in the answer. 6. Handle a question with no document. Ask \"Siapa rektor universitas ini tahun 1990?\" or your own off-topic question. Show the reply \"Tidak ditemukan di dokumen\" with no invented content.",
+    "instruction": "Do the 6 tasks below using the four apps in Studio. Write the 6 ticks and your 2 sentences on your sheet. The 2 sentences say how you would use the same build for other PDFs. 1. Find the document about a procedure. In Asisten Layanan Akademik (Semantic) ask: Bagaimana prosedur pendaftaran wisuda? Show that the answer or its citation chip names SPP-Pendaftaran-Wisuda.pdf. The plain chatbot can reply \"Tidak ditemukan di dokumen.\" here. Then use the Semantic copy. 2. Find a date in the academic calendar. Ask for the UAS date (Q3). Show 7 to 11 December 2026 and the source REVISI-KALENDER-AKADEMIK-2026-2027.pdf. This can fail sometimes, so ask again in a new chat. 3. Summarize a document. Ask for the summary of Surat Keterangan Mahasiswa Aktif (Q4). A refusal counts as FAIL. A summary counts as unverified until you check it against the PDF. Explain why this is hard for keyword search. Keyword search only finds chunks that share exact words with your question. A summary question has few such words, so the chunks with the content are not found. 4. Answer a question from the document content. Ask for the wisuda fee for non-reguler students (Q2). Show Rp 650.000. 5. Show the source. Click a citation chip and show the chunk. In the chatflow, show the file name written in the answer. 6. Handle a question with no document. Ask \"Siapa rektor universitas ini tahun 1990?\" or your own off-topic question. Show the reply \"Tidak ditemukan di dokumen\" with no invented content.",
     "screenshot": "screenshots/154-s2-105120-studio-three-apps.jpg",
     "extra_screenshots": [],
     "check": "All 6 tasks are demonstrated: procedure document, calendar date, summary, answer from content, source, no invention on out-of-scope.",
