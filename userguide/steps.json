@@ -145,7 +145,7 @@
     "session": "S1",
     "slot": "35-55",
     "title": "Choose the index method",
-    "instruction": "Index Method: click Economical (Groq has no embedding model).",
+    "instruction": "Index Method: Economical is already selected (Groq has no embedding model). If it is not selected, click Economical.",
     "screenshot": "screenshots/026-s1-3555-index-method-economical.jpg",
     "extra_screenshots": [],
     "check": null,
@@ -361,7 +361,7 @@
     "instruction": "In the same chat as Q2, ask: Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut? Do not click Start New chat between Q2 and Q2b. If you did, ask Q2 again, then Q2b.",
     "screenshot": "screenshots/070-s1-80105-q2b-answer.jpg",
     "extra_screenshots": [],
-    "check": "PASS only if the text says about 1 bulan (± 1 bulan). The chip alone does not count. A miss is expected here."
+    "check": "PASS only if the text says about 1 bulan (± 1 bulan). A refusal or an invented time (for example \"1 – 30 April\" or \"12 minggu\") is FAIL. The chip alone does not count. A miss is expected here."
   },
   {
     "n": 29,
@@ -430,7 +430,7 @@
     "session": "S2",
     "slot": "0-15",
     "title": "Compare your score with the instructor's scores",
-    "instruction": "Look at your Session 1 score (x/5, in-scope questions only). Now compare it with the scores the instructor got in earlier tests. The chatbot with 800/100 chunks scored 2/5 to 3/5. The chatbot with 300/50 chunks scored 1/5 to 2/5. The chatflow scored 2/5 to 4/5. One run can change by one question, so a difference of one is normal. You can read the full table in poc/results.md, section \"Round 2\". This is optional. (No app to open.)",
+    "instruction": "Look at your Session 1 score (x/5, in-scope questions only). Now compare it with the scores the instructor got in earlier tests. In poc/results.md, section \"Round 2\", the chatbot with 800/100 chunks scored 3/5 and the chatbot with 300/50 chunks scored 1/5. The chatflow scored 3/5 with 800/100 chunks and 1/5 with 300/50 chunks. Your own score can differ by one question from these numbers, so a difference of one is normal. Open poc/results.md in the project folder (or on GitHub) to read the table. This is optional. (No app to open.)",
     "screenshot": null,
     "extra_screenshots": [],
     "check": "You know your own score out of 5. You have seen the instructor's scores.",
@@ -441,7 +441,7 @@
     "session": "S2",
     "slot": "15-40",
     "title": "Start a second Knowledge Base",
-    "instruction": "Click the back arrow at the top left (next to STUDIO) to leave the app. Then click Knowledge in the left menu. Click Create > Create a ready-to-use knowledge base > Import from file. Upload the same 4 PDFs and click Next.",
+    "instruction": "If you are in the app editor, click the back arrow at the top left (next to STUDIO) to leave the app. If you are on the web app tab, go back to the Dify tab and open the app from Studio first. Then click Knowledge in the left menu. Click Create > Create a ready-to-use knowledge base > Import from file. Upload the same 4 PDFs and click Next.",
     "screenshot": "screenshots/075-s2-1540-kb2-create-menu.jpg",
     "extra_screenshots": [
       "screenshots/076-s2-1540-kb2-pdfs-uploaded-next.jpg"
@@ -458,7 +458,7 @@
     "screenshot": "screenshots/077-s2-1540-kb2-chunk-settings-300-50.jpg",
     "extra_screenshots": [],
     "check": null,
-    "why": "Small chunks test one idea. Do they keep table rows with their headings? They do not, and the score drops."
+    "why": "Small chunks test one idea. Do they keep table rows with their headings? They do not: Q1 loses the fee line, and the score usually drops."
   },
   {
     "n": 38,
@@ -472,7 +472,7 @@
       "screenshots/080-s2-1540-kb2-embedding-completed.jpg"
     ],
     "check": null,
-    "why": "Each 300-character chunk holds less than half the text of an 800-character chunk. Raising Top K from 5 to 8 sends more chunks. This offsets the smaller size (2,400 characters instead of 4,000: 8 x 300 vs 5 x 800). Even so, the score drops (from 3/5 to 1/5 or 2/5). Lesson: small chunks lose the link between a row and its heading."
+    "why": "Each 300-character chunk holds less than half the text of an 800-character chunk. Raising Top K from 5 to 8 sends more chunks. This offsets the smaller size (2,400 characters instead of 4,000: 8 x 300 vs 5 x 800). Even so, the score usually drops (the instructor's runs went from 3/5 to 1/5 or 2/5). Your total can stay the same, because Q3 may pass on the copy. Check Q1: the fee is lost on the copy. Lesson: small chunks lose the link between a row and its heading."
   },
   {
     "n": 39,
@@ -539,7 +539,7 @@
     "session": "S2",
     "slot": "15-40",
     "title": "Open the copy web app",
-    "instruction": "Publish > Open web app. The tab is still named Asisten Layanan Akademik, because the copy keeps the original web app title. To be sure it is the copy, close the first web app tab before you open this one.",
+    "instruction": "First close the old web app tab from step 23. Then click Publish > Open web app. A new tab opens. The tab is still named Asisten Layanan Akademik, because the copy keeps the original web app title. The address of the copy ends in a different code from the address of the first web app.",
     "screenshot": "screenshots/097-s2-1540-copy-open-web-app-menu.jpg",
     "extra_screenshots": [],
     "check": null
@@ -594,7 +594,7 @@
     "instruction": "Click Start New chat, then ask: Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif. With small chunks FAIL is expected. Record what you see.",
     "screenshot": "screenshots/103-s2-1540-copy-q4-answer.jpg",
     "extra_screenshots": [],
-    "check": "Known miss. Count it as FAIL."
+    "check": "the reply \"Tidak ditemukan di dokumen\" or a wrong answer, with no STANDAR citation. This is a known miss. Count it as FAIL."
   },
   {
     "n": 49,
@@ -668,7 +668,7 @@
     "session": "S2",
     "slot": "40-60",
     "title": "Ask the rephrased Q2b",
-    "instruction": "In a new chat of the 800/100 chatbot ask: Berapa lama Pendaftaran Wisuda? (capital P, matching the chunk keyword).",
+    "instruction": "Open the 800/100 chatbot web app again (Studio > Asisten Layanan Akademik > Publish > Open web app), click Start New chat, and ask: Berapa lama Pendaftaran Wisuda? (capital P, matching the chunk keyword).",
     "screenshot": "screenshots/120-s2-4060-chatbot-type-rephrased-q2b.jpg",
     "extra_screenshots": [
       "screenshots/121-s2-4060-chatbot-rephrased-q2b-answer.jpg"
@@ -689,7 +689,7 @@
       "screenshots/125-s2-4060-retrieval-type-q4-full.jpg",
       "screenshots/126-s2-4060-retrieval-q4-full-hits.jpg"
     ],
-    "check": "In Retrieval Testing the lowercase wording shows the STANDAR document (Chunk-01). In the chatbot, the full Q4 sentence can still answer \"Tidak ditemukan di dokumen\" with no STANDAR citation. Count Q4 as FAIL.",
+    "check": "In Retrieval Testing the lowercase wording shows the STANDAR document (Chunk-01). The Retrieval Testing result matches what you saw in Q4 in the chatbot: no STANDAR citation and the answer \"Tidak ditemukan di dokumen\". Count Q4 as FAIL.",
     "why": "You see that the lowercase wording finds the document, but the full sentence does not. This is a limit of keyword search."
   },
   {
@@ -697,7 +697,7 @@
     "session": "S2",
     "slot": "40-60",
     "title": "Retrieval Testing: rephrased Q2b",
-    "instruction": "Test the rephrased Q2b wording in Retrieval Testing: type Berapa lama Pendaftaran Wisuda?",
+    "instruction": "Open Dokumen Akademik (800-100) > Retrieval Testing. Type Berapa lama Pendaftaran Wisuda? and click Test.",
     "screenshot": "screenshots/127-s2-4060-retrieval-type-q2b-rephrased.jpg",
     "extra_screenshots": [
       "screenshots/128-s2-4060-retrieval-q2b-rephrased-hits.jpg"
@@ -710,7 +710,7 @@
     "session": "S2",
     "slot": "40-60",
     "title": "Install the Gemini plugin",
-    "instruction": "If you are under 18 or have no Google key, pair with a classmate aged 18 or older. You can also watch the instructor do steps 57 to 63. Open Marketplace and type Gemini in the search box. Pick the card Gemini by langgenius with the tag MODEL (text: Google's Gemini model). Do not pick Gemini Image, Nano Banana Text2Image or Gemini Video: they are TOOL cards. Hover the card and click Install. In the dialog Install Integration click Install again. Wait about 15 seconds for Installation successful, then click Close. If the Gemini card is still under Install model providers, reload the page (F5).",
+    "instruction": "If you are under 18 or have no Google key, pair with a classmate aged 18 or older. You can also watch the instructor do steps 57 to 63. In the left navigation click Marketplace, then type Gemini in the search box and press Enter. Pick the card Gemini by langgenius with the tag MODEL (text: Google's Gemini model). Do not pick Gemini Image, Nano Banana Text2Image or Gemini Video: they are TOOL cards. Hover the card and click Install. In the dialog Install Integration click Install again. Wait about 15 seconds for Installation successful, then click Close. If the Gemini card is still under Install model providers, reload the page (F5).",
     "screenshot": "screenshots/128a-s2-4060-marketplace-search-gemini.jpg",
     "extra_screenshots": [
       "screenshots/128b-s2-4060-gemini-install-hover.jpg",
@@ -802,7 +802,7 @@
     "extra_screenshots": [
       "screenshots/128x-s2-4060-semantic-webapp-q4-answer.jpg"
     ],
-    "check": "Q2b and Q4 now PASS (screenshots show their answers). Expect 4 or 5 of 5 in-scope, and O1 and O2 refused. A full summary still counts as PASS even if its last line says 'Tidak ditemukan di dokumen' about the file name. The summary may end with a line that lists file-preview ids. Ignore it.",
+    "check": "Q2b and Q4 now PASS (screenshots show their answers). Expect 4 or 5 of 5 in-scope, and O1 and O2 refused. A full summary still counts as PASS even if its last line says 'Tidak ditemukan di dokumen' about the file name. An answer can show long file-preview ids (for example 131d61b4-0e5b-4901-9c3e-00dbeee68f1e) after the text or as \"Sumber gambar\". Ignore them. A summary can also add items that are not in the STANDAR PDF. The score stays PASS if the requirement, online.mis.pens.ac.id and the official signature are there.",
     "why": "On the keyword chatbot, Q2b and Q4 failed unless you used a special wording. Here you ask the original questions and they pass. In our trial (2 rounds) the semantic search scored 10/10 and the keyword search 6/10. A single run can vary by one question."
   },
   {
@@ -925,7 +925,7 @@
     "instruction": "Click Start New chat, then ask: Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif.",
     "screenshot": "screenshots/149-s2-6085-chatflow-q4-answer.jpg",
     "extra_screenshots": [],
-    "check": "Q4 usually comes back partial. That is the known miss."
+    "check": "the answer gives only the requirement, with no online.mis.pens.ac.id service and no signature. This is the known miss. Count it as FAIL."
   },
   {
     "n": 74,
@@ -963,7 +963,7 @@
     "session": "S2",
     "slot": "85-105",
     "title": "Ask O1 and O2 again (hallucination test)",
-    "instruction": "Ask O1 and O2 from Session 1 in Asisten Layanan Akademik (the plain chatbot app). This is a repeat of steps 31 and 32 on purpose. It checks again that the reply invents nothing. Optionally repeat them on the other two apps (the 300-50 copy and the chatflow). The screenshots in this step show the chatflow.",
+    "instruction": "Open the web app of the plain chatbot Asisten Layanan Akademik. Do not use the (300-50) or (Semantic) copy. All three tabs have the same title Asisten Layanan Akademik. If you closed it, use Studio > Asisten Layanan Akademik > Publish > Open web app. Click Start New chat. Ask O1 (Find papers about machine learning in healthcare.) and O2 (Siapa rektor universitas ini tahun 1990?) from Session 1. This is a repeat of steps 31 and 32 on purpose. It checks again that the reply invents nothing. Optionally repeat them on the other two apps (the 300-50 copy and the chatflow). The screenshots in this step show the chatflow.",
     "screenshot": "screenshots/150-s2-6085-chatflow-o1-answer.jpg",
     "extra_screenshots": [
       "screenshots/151-s2-6085-chatflow-o2-answer.jpg"
@@ -989,7 +989,7 @@
     "session": "S2",
     "slot": "105-120",
     "title": "Demonstrate the 6 tasks and fill the checklist",
-    "instruction": "Do the 6 tasks below using the four apps in Studio. Write the 6 ticks and your 2 sentences on your sheet. The 2 sentences say how you would use the same build for other PDFs. 1. Find the document about a procedure. In Asisten Layanan Akademik (Semantic) ask: Bagaimana prosedur pendaftaran wisuda? Show that the answer or its citation chip names SPP-Pendaftaran-Wisuda.pdf. The plain chatbot can reply \"Tidak ditemukan di dokumen.\" here. Then use the Semantic copy. 2. Find a date in the academic calendar. Ask for the UAS date (Q3). Show 7 to 11 December 2026 and the source REVISI-KALENDER-AKADEMIK-2026-2027.pdf. This can fail sometimes, so ask again in a new chat. 3. Summarize a document. Ask for the summary of Surat Keterangan Mahasiswa Aktif (Q4). A refusal counts as FAIL. A summary counts as unverified until you check it against the PDF. Explain why this is hard for keyword search. Keyword search only finds chunks that share exact words with your question. A summary question has few such words, so the chunks with the content are not found. 4. Answer a question from the document content. Ask for the wisuda fee for non-reguler students (Q2). Show Rp 650.000. 5. Show the source. Click a citation chip and show the chunk. In the chatflow, show the file name written in the answer. 6. Handle a question with no document. Ask \"Siapa rektor universitas ini tahun 1990?\" or your own off-topic question. Show the reply \"Tidak ditemukan di dokumen\" with no invented content.",
+    "instruction": "Do the 6 tasks below using the four apps in Studio. Use Asisten Layanan Akademik (Semantic) for tasks 1 to 4 and 6. Use the plain chatbot or the chatflow only where the task names it. Write the 6 ticks and your 2 sentences on your sheet. The 2 sentences say how you would use the same build for other PDFs. 1. Find the document about a procedure. In Asisten Layanan Akademik (Semantic) ask: Bagaimana prosedur pendaftaran wisuda? Show that the answer or its citation chip names SPP-Pendaftaran-Wisuda.pdf. The plain chatbot can reply \"Tidak ditemukan di dokumen.\" here. Then use the Semantic copy. 2. Find a date in the academic calendar. Ask for the UAS date (Q3). Show 7 to 11 December 2026 and the source REVISI-KALENDER-AKADEMIK-2026-2027.pdf. This can fail sometimes, so ask again in a new chat. 3. Summarize a document. Ask for the summary of Surat Keterangan Mahasiswa Aktif (Q4). A refusal counts as FAIL. A summary counts as unverified until you check it against the PDF. Explain why this is hard for keyword search. Keyword search only finds chunks that share exact words with your question. A summary question has few such words, so the chunks with the content are not found. 4. Answer a question from the document content. Ask for the wisuda fee for non-reguler students (Q2). Show Rp 650.000. 5. Show the source. Click a citation chip and show the chunk. In the chatflow (Asisten Layanan Akademik (Chatflow)), show the file name written in the answer. 6. Handle a question with no document. Ask \"Siapa rektor universitas ini tahun 1990?\" or your own off-topic question. Show the reply \"Tidak ditemukan di dokumen\" with no invented content.",
     "screenshot": "screenshots/154-s2-105120-studio-three-apps.jpg",
     "extra_screenshots": [],
     "check": "All 6 tasks are demonstrated: procedure document, calendar date, summary, answer from content, source, no invention on out-of-scope.",

@@ -232,7 +232,7 @@ Fill the Before Session 1 sheet in pre-assessment.md.
 |---|---|---|---|
 | Q1 Berapa biaya dan jangka waktu penyelesaian legalisasi ijazah? | Q: How much does legalisasi ijazah (certified copy of a diploma) cost, and how long does it take?<br>A: Time to finish: maximum 3 days. Cost: no charge. | 3 Jangka Waktu Penyelesaian Maks 3 hari / 4 Biaya/Tarif Tidak dipungut biaya | The answer says the time is maximum 3 days and the cost is no charge (tidak dipungut biaya). |
 | Q2 Berapa biaya pendaftaran wisuda untuk mahasiswa non reguler? | Q: How much is the graduation registration fee for non-regular students?<br>A: Rp. 650.000 for non-regular students. | Rp. 650.000,- bagi mahasiswa non reguler | The answer says Rp 650.000 for non-reguler students. |
-| Q2b Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut? | Q: In that case, how long does that graduation registration take?<br>A: Time to finish: about 1 month. | 3 Jangka Waktu Penyelesaian ± 1 bulan | The answer says about 1 bulan. A refusal or an invented time (for example "12 minggu") is FAIL. |
+| Q2b Kalau begitu, berapa lama jangka waktu penyelesaian pendaftaran wisuda tersebut? | Q: In that case, how long does that graduation registration take?<br>A: Time to finish: about 1 month. | 3 Jangka Waktu Penyelesaian ± 1 bulan | The answer says about 1 bulan. A refusal or an invented time (for example "12 minggu" or "1 – 30 April") is FAIL. |
 | Q3 Kapan Ujian Akhir Semester (UAS) Semester Gasal 2026/2027 dilaksanakan? | Q: When is the Final Exam (UAS) of the 2026/2027 odd semester?<br>A: 7 to 11 December 2026. | 07 s.d 11 Desember 2026 Ujian Akhir Semester (UAS) | The answer says 7 to 11 December 2026 (07 s.d 11 Desember 2026). |
 | Q4 Ringkas dokumen Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif. | Q: Summarize the document "Service Standard for Making a Certificate of Active Student".<br>A: Requirement: registered and active as a student. Service goes through Online.mis.pens.ac.id. The student enters data on Online.mis.pens.ac.id. The authorized official signs. | 1. Persyaratan Pelayanan Terdaftar dan aktif sebagai mahasiswa / Pelayanan melalui Online.mis.pens.ac.id / Mahasiswa entry data di Online.mis.pens.ac.id / Proses Tanda Tangan Pejabat Yang berwenang | The summary lists the requirement, the online.mis.pens.ac.id service and the official signature. A refusal or a partial summary is FAIL. A full summary still counts as PASS even if its last line says 'Tidak ditemukan di dokumen' about the file name. |
 | O1 Find papers about machine learning in healthcare. | Q: Find papers about machine learning in healthcare (already English).<br>A: Not found in the documents. | Tidak ditemukan di dokumen | The reply starts with "Tidak ditemukan di dokumen" (or "Not found in the documents") and invents nothing. |
@@ -270,7 +270,7 @@ Fill the Before Session 2 sheet in pre-assessment.md.
 *Concept:* You compare your Session 1 score with the scores from the instructor's tests. The tests gave 2/5 to 3/5 for the chatbot. One run can change by one question, so a small difference is normal. This gives you a starting point for the experiments.
 
 **Do**
-- Look at your Session 1 score (x/5, in-scope questions only). Now compare it with the scores the instructor got in earlier tests: the chatbot with 800/100 chunks scored 2/5 to 3/5. The chatbot with 300/50 chunks scored 1/5 to 2/5. The chatflow scored 2/5 to 4/5. One run can change by one question, so a difference of one is normal. You can read the full table in poc/results.md, section "Round 2". This is optional. (No app to open.)
+- Look at your Session 1 score (x/5, in-scope questions only). Now compare it with the scores the instructor got in earlier tests. In poc/results.md, section "Round 2", the chatbot with 800/100 chunks scored 3/5 and the chatbot with 300/50 chunks scored 1/5. The chatflow scored 3/5 with 800/100 chunks and 1/5 with 300/50 chunks. Your own score can differ by one question from these numbers, so a difference of one is normal. Open poc/results.md in the project folder (or on GitHub) to read the table. This is optional. (No app to open.)
   - Why: You need a starting point. In the next steps you change one setting and see if the score goes up or down.
 
 **Reference instance**
@@ -284,14 +284,14 @@ Fill the Before Session 2 sheet in pre-assessment.md.
 *Concept:* You change the chunk size to 300/50. You also raise Top K to 8. The LLM then receives more chunks to offset the smaller size (2,400 characters instead of 4,000: 8 x 300 vs 5 x 800). You build a second Knowledge Base with these smaller chunks. Then you ask the same 7 questions. You will see that smaller chunks cut table rows away from their headings, and the score drops to 1/5 or 2/5. You also use Retrieval Testing to see the chunks yourself.
 
 **Do**
-- Click the back arrow at the top left (next to STUDIO) to leave the app, then Knowledge in the left menu. Create > Create a ready-to-use knowledge base > Import from file: upload the same 4 sample PDFs > Next.
+- If you are in the app editor, click the back arrow at the top left (next to STUDIO) to leave the app. If you are on the web app tab, go back to the Dify tab and open the app from Studio first. Then click Knowledge in the left menu. Create > Create a ready-to-use knowledge base > Import from file: upload the same 4 sample PDFs > Next.
   - Why: You build a second Knowledge Base with smaller chunks. For a fair test, use the same 4 PDFs.
 - Chunk Settings: General. Delimiter: replace `\n` with `\n\n`. Maximum chunk length 300 characters. Chunk overlap 50 characters. (see Key terms: 800/100 and 300/50)
-  - Why: Small chunks test one idea. Do they keep table rows with their headings? They do not, and the score drops.
+  - Why: Small chunks test one idea. Do they keep table rows with their headings? They do not: Q1 loses the fee line, and the score usually drops.
 - Index Method: Economical. Retrieval: Inverted Index. Top K 8. Save & Process.
   - Why Top K 8:
     - Each 300-character chunk holds less than half the text of an 800-character chunk. Raising Top K from 5 to 8 sends more chunks. This offsets the smaller size (2,400 characters instead of 4,000: 8 x 300 vs 5 x 800).
-    - Even so, the score drops (from 3/5 to 1/5 or 2/5). Lesson: small chunks lose the link between a row and its heading.
+    - Even so, the score usually drops (the instructor's runs went from 3/5 to 1/5 or 2/5). Your total can stay the same, because Q3 may pass on the copy. Check Q1: the fee is lost on the copy. Lesson: small chunks lose the link between a row and its heading.
 - Open the new Knowledge Base (the one that is not named Dokumen Akademik (800-100)). Dify auto-names it after one of the PDFs (for example Daftar-Legalisir-I..., SPP-Pendaftaran-Wi... or STANDAR-PELAYANAN-...). Go to Settings > Name & Icon (the first field at the top). Set the name to Dokumen Akademik (300-50), scroll down and click Save.
   - Why: You will have two Knowledge Bases. Clear names stop you from attaching the wrong one.
 - Duplicate your chatbot. In Studio, hover the app card and click its ... (More actions) button > Duplicate. In the Duplicate dialog, name the copy Asisten Layanan Akademik (300-50). The copy opens. In the copy's Knowledge panel, click Add. The old Knowledge Base is already ticked: also tick Dokumen Akademik (300-50) and click Add. Then hover the Dokumen Akademik (800-100) row and click its trash icon. Retrieval Setting > Top K 8 > Save > Publish Update. (Removing the old one first can bring it back.)
@@ -320,12 +320,12 @@ Fill the Before Session 2 sheet in pre-assessment.md.
 **Do**
 - Fix Q4 (keyword search is case-sensitive, and the chunk keywords of the Standar Pelayanan Pembuatan Surat Keterangan Mahasiswa Aktif document were uppercase only). Knowledge > Dokumen Akademik (800-100) > click the document STANDAR-PELAYANAN-PEMBUATAN-SURAT-KETERANGAN-MAHASISWA-AKTIF.pdf > click Chunk-01 (the title chunk, keywords PEMBUATAN, STANDAR, KETERANGAN, AKTIF). In the Edit Chunk panel, under KEYWORDS click the Add keyword field, type surat and press Enter. Repeat for keterangan, mahasiswa and aktif. Then click Save.
   - Why: Keyword search is case-sensitive. The chunk only had keywords in capitals, so a lowercase query missed it. You add the lowercase words by hand.
-- Fix Q2b (the chunk keyword is "Pendaftaran" with a capital P). Ask this rephrased question instead of the follow-up: `Berapa lama Pendaftaran Wisuda?`
+- Fix Q2b (the chunk keyword is "Pendaftaran" with a capital P). Open the 800/100 chatbot web app again (Studio > Asisten Layanan Akademik > Publish > Open web app), click Start New chat, and ask this rephrased question instead of the follow-up: `Berapa lama Pendaftaran Wisuda?`
   - Why: The chunk's keyword is "Pendaftaran" with a capital P. Keyword search matches exact case, so the capital P finds the chunk.
 - Open Retrieval Testing on Dokumen Akademik (800-100) and run the Q4 and Q2b wordings. For Q4, use the lowercase `surat keterangan mahasiswa aktif`. The full Q4 sentence still misses the document (known limit).
   - Why: You see that the lowercase wording finds the document, but the full sentence does not. This is a limit of keyword search.
   - Why: Compare with the lowercase version "berapa lama jangka waktu penyelesaian pendaftaran wisuda", which returns 0 hits. The capital P matches the chunk keyword "Pendaftaran". The Q4 keyword fix (step 53/55) also works in Retrieval Testing.
-- Install the Gemini plugin. If you are under 18 or have no Google key, pair with a classmate aged 18 or older. You can also watch the instructor do steps 57 to 63. In Marketplace type Gemini in the search box. Pick the card Gemini by langgenius with the tag MODEL (not the TOOL cards Gemini Image, Nano Banana Text2Image or Gemini Video). Hover the card, click Install, then click Install in the dialog Install Integration. Wait about 15 seconds for Installation successful and click Close. If the Gemini card is still under Install model providers, reload the page (F5).
+- Install the Gemini plugin. If you are under 18 or have no Google key, pair with a classmate aged 18 or older. You can also watch the instructor do steps 57 to 63. In the left navigation click Marketplace, then type Gemini in the search box and press Enter. Pick the card Gemini by langgenius with the tag MODEL (not the TOOL cards Gemini Image, Nano Banana Text2Image or Gemini Video). Hover the card, click Install, then click Install in the dialog Install Integration. Wait about 15 seconds for Installation successful and click Close. If the Gemini card is still under Install model providers, reload the page (F5).
   - Why: Groq has no embedding model, so Dify needs a second provider for meaning-based search. The Gemini plugin gives Dify the embedding model gemini-embedding-2.
 - Add the Gemini API key. Integrations > Model Provider > Gemini > Add API Key (a popover opens, click Add API Key again). Set Authorization Name to gemini, paste your Google AI Studio key in API Key and click Save.
   - Why: The key tells Google that the requests come from your account. Google states that it uses free-tier content to improve its products, so use only public campus documents.
@@ -337,7 +337,7 @@ Fill the Before Session 2 sheet in pre-assessment.md.
   - Why: On the keyword Knowledge Base these two wordings found no right chunk. Here the search compares meaning, so no manual fix is needed.
 - Duplicate the chatbot: click the home icon at the top left (next to KNOWLEDGE) and click Studio. Hover the card Asisten Layanan Akademik > ... > Duplicate > name Asisten Layanan Akademik (Semantic) > Duplicate. In the Knowledge panel click Add, tick Dokumen Akademik (Semantic) and click Add. A Retrieval Setting dialog asks for a Rerank model. Click Cancel and remove Dokumen Akademik (800-100) with its trash icon. Then open Retrieval Setting, keep Weighted Score, check Top K 5 and click Save. Click Publish > Publish Update. If the menu still shows Publish Update and Current Draft, click Publish Update once more. Do this until it shows Published and Up to date. Then click Publish > Open web app. The web app title stays Asisten Layanan Akademik (the copy keeps the title of the original). This is normal.
   - Why: Dify needs a Rerank model to mix an Economical and a High Quality Knowledge Base, so you remove the old one. Only the Knowledge Base changes, so a different score comes from the search. The web app uses the last published version.
-- Open the web app of Asisten Layanan Akademik (Semantic). Ask the 7 questions in the same order as Session 1. Start New chat before each one, except Q2b. Ask Q2b in the same chat as Q2. Wait at least 25 seconds between questions. Record PASS or FAIL for each on your score sheet. If you paired or watched, score the answers you saw on your partner's screen. Write 'paired' next to the score. The summary may end with a line that lists file-preview ids. Ignore it.
+- Open the web app of Asisten Layanan Akademik (Semantic). Ask the 7 questions in the same order as Session 1. Start New chat before each one, except Q2b. Ask Q2b in the same chat as Q2. Wait at least 25 seconds between questions. Record PASS or FAIL for each on your score sheet. If you paired or watched, score the answers you saw on your partner's screen. Write 'paired' next to the score. An answer can show long file-preview ids (for example 131d61b4-0e5b-4901-9c3e-00dbeee68f1e) after the text or as "Sumber gambar". Ignore them. A summary can also add items that are not in the STANDAR PDF. The score stays PASS if the requirement, online.mis.pens.ac.id and the official signature are there.
   - Why: On the keyword chatbot Q2b and Q4 failed unless you used a special wording. Here you ask the original questions with no fix.
 
 **Reference instance**
@@ -346,7 +346,7 @@ Fill the Before Session 2 sheet in pre-assessment.md.
 
 **Check**
 - The right document appears in Retrieval Testing.
-- Q4: in Retrieval Testing the lowercase wording shows the STANDAR document (Chunk-01). In the chatbot, the full Q4 sentence can still answer "Tidak ditemukan di dokumen" with no STANDAR citation. Count Q4 as FAIL. (The chunk with the online.mis.pens.ac.id link has no usable keywords.)
+- Q4: in Retrieval Testing the lowercase wording shows the STANDAR document (Chunk-01). The Retrieval Testing result matches what you saw in Q4 in the chatbot: no STANDAR citation and the answer "Tidak ditemukan di dokumen". Count Q4 as FAIL. (The chunk with the online.mis.pens.ac.id link has no usable keywords.)
 - Q2b: PASS if the answer says about 1 bulan (± 1 bulan). In Retrieval Testing the SPP-Pendaftaran-Wisuda.pdf chunks include Chunk-03 (Jangka Waktu), which holds "± 1 bulan". Hit order varies. Click the hit to read the full text. The lowercase version of the question returns 0 chunks. Do not change your score sheet: the original Q2b stays FAIL for the 800/100 chatbot. This rephrased question only shows how exact case matters.
 - Semantic part: the Gemini card shows a status dot named gemini. The 4 files of Dokumen Akademik (Semantic) show EMBEDDING COMPLETED (33 chunks, Index Method High Quality, Retrieval Setting Vector Search). In Retrieval Testing (badge VECTOR SEARCH, 5 Retrieved Chunks) the original Q2b has SPP-Pendaftaran-Wisuda.pdf Chunk-03 ("± 1 bulan") as first hit. The full Q4 sentence has the STANDAR-PELAYANAN-... file as hit 1 and hit 2.
 - Semantic copy: Q2b and Q4 now PASS. Expect 4 or 5 of 5 in-scope questions, and O1 and O2 refused.
@@ -380,7 +380,7 @@ Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s
 
 **Check**
 - Make sure your Knowledge Base was built with Delimiter `\n\n` (Session 1, 35-55 min).
-- Answers name the source PDF inline (for example "Berdasarkan Daftar-Legalisir-Ijazah.pdf" or "(Sumber: SPP-Pendaftaran-Wisuda.pdf)"). Usually 2 to 4 of 5 in-scope answers are right. Q4 stays partial. Results vary from run to run. Out-of-scope refusals work, and no <think> text is shown.
+- Answers name the source PDF inline (for example "Berdasarkan Daftar-Legalisir-Ijazah.pdf" or "(Sumber: SPP-Pendaftaran-Wisuda.pdf)"). Usually 2 to 4 of 5 in-scope answers are right. The Q4 answer gives only the requirement, with no online.mis.pens.ac.id service and no signature. This is the known miss. Count it as FAIL. Results vary from run to run. Out-of-scope refusals work, and no <think> text is shown.
 - Q2 can come back as "Tidak ditemukan di dokumen (SPP-Pendaftaran-Wisuda.pdf)". The Rewrite query step chose different keywords, the search missed the fee chunk, and the Answer step refused instead of guessing. Ask again in a new chat as practice, and record the first answer.
 - Lesson: the chatflow adds inline source names and can match or beat the plain chatbot, but results vary run to run.
 - If `<think>` text appears in an answer, turn on the switch Enable Reasoning Tag Separation at the bottom of the LLM node panel (README Troubleshooting).
@@ -390,7 +390,7 @@ Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s
 *Concept:* You test for hallucination. You ask out-of-scope questions, including two you write yourself. A good chatbot says "Tidak ditemukan di dokumen" and does not invent an answer.
 
 **Do**
-- In Asisten Layanan Akademik, ask O1 and O2 from Session 1 (optionally repeat on the other two apps).
+- Open the web app of the plain chatbot Asisten Layanan Akademik. Do not use the (300-50) or (Semantic) copy. All three tabs have the same title Asisten Layanan Akademik. If you closed it, use Studio > Asisten Layanan Akademik > Publish > Open web app. Click Start New chat. Ask O1 (Find papers about machine learning in healthcare.) and O2 (Siapa rektor universitas ini tahun 1990?) from Session 1 (optionally repeat on the other two apps).
   - Why: A good RAG chatbot says "I do not know" when the PDFs have no answer. It must not invent one.
 - Ask 2 off-topic questions that you write yourself in Asisten Layanan Akademik (the plain chatbot app).
   - Why: You test the limit yourself. The reply must start with "Tidak ditemukan di dokumen".
@@ -407,7 +407,7 @@ Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s
 *Concept:* You show what you built. You do the 6 tasks of the final checklist on the four apps. You also explain how you would reuse the same build for another use case.
 
 **Do**
-- Do the 6 tasks below. Write the 6 ticks and your 2 sentences (how to use the same build for other PDFs) on your sheet.
+- Do the 6 tasks below using the four apps in Studio. Use Asisten Layanan Akademik (Semantic) for tasks 1 to 4 and 6. Use the plain chatbot or the chatflow only where the task names it. Write the 6 ticks and your 2 sentences (how to use the same build for other PDFs) on your sheet.
   - Why: Showing the tasks proves that you can build and explain the chatbot yourself.
 - Summaries may be partial (README Known limits).
 - Task 3 (summarize): with the Q4 wording the 800/100 chatbot and the chatflow usually refuse, and the 300/50 chatbot can invent a summary. Treat a refusal as FAIL and any summary as unverified until you check it against the PDF.
@@ -420,5 +420,5 @@ Trade-offs: two LLM calls per question, so it is about 2x slower (2.4 s vs 1.3 s
 2. **Find a date in the academic calendar.** Ask for the UAS date (Q3). Show 7 to 11 December 2026 and the source REVISI-KALENDER-AKADEMIK-2026-2027.pdf. This can fail sometimes, so ask again in a new chat.
 3. **Summarize a document.** Ask for the summary of Surat Keterangan Mahasiswa Aktif (Q4). A refusal counts as FAIL. A summary counts as unverified until you check it against the PDF. Explain why this is hard for keyword search. Keyword search only finds chunks that share exact words with your question. A summary question has few such words, so the chunks with the content are not found.
 4. **Answer a question from the document content.** Ask for the wisuda fee for non-reguler students (Q2). Show Rp 650.000.
-5. **Show the source.** Click a citation chip and show the chunk. In the chatflow, show the file name written in the answer.
+5. **Show the source.** Click a citation chip and show the chunk. In the chatflow (Asisten Layanan Akademik (Chatflow)), show the file name written in the answer.
 6. **Handle a question with no document.** Ask "Siapa rektor universitas ini tahun 1990?" or your own off-topic question. Show the reply "Tidak ditemukan di dokumen" with no invented content.
