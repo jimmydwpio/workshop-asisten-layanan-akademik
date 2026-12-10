@@ -96,8 +96,6 @@ Session 1 uses keyword search. Session 2 adds meaning-based search (vector searc
 
 ## Instructor: reference instance inventory
 
-Students fill the Before Session 1 sheet in pre-assessment.md before Session 1, and the Before Session 2 sheet before Session 2.
-
 Age rule for the workshop: Groq and Google require account holders to be 18 or older. Check ages at registration and form pairs for under-18 participants before Session 1. Age rule for Session 2 40-60: Google's Gemini API terms require 18+. Check ages at registration. Prepare a projected demo of steps 57 to 63 for participants under 18 or without a Google key. These participants pair with a classmate aged 18 or older, or watch the demo.
 
 | App | Mode | Knowledge Base | Tutorial slot | In-scope score |
@@ -115,8 +113,6 @@ Knowledge Bases:
 - Dokumen Akademik (Semantic) (S2 40-60, High Quality, gemini-embedding-2, Vector Search, Top K 5)
 
 ## Session 1: Build (120 min)
-
-Fill the Before Session 1 sheet in pre-assessment.md.
 
 ### 0-20 min
 
@@ -262,8 +258,6 @@ Fill the Before Session 1 sheet in pre-assessment.md.
 - Every student has a PASS/FAIL sheet for the 7 questions.
 
 ## Session 2: Improve (120 min)
-
-Fill the Before Session 2 sheet in pre-assessment.md.
 
 ### 0-15 min
 
