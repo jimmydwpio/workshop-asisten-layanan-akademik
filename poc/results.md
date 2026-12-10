@@ -111,7 +111,30 @@ Diagnosis:
 - SKMA segment keyword edit, before -> after (PATCH /datasets/<id>/documents/<id>/segments/<id>): seg 1 `[PEMBUATAN, Persyaratan, Uraian, AKTIF, STANDAR, MAHASISWA, KETERANGAN, PELAYANAN, Komponen, SURAT]` gained lower and Title case forms; seg 2 `[127.0, pens, mis, 127, preview, image, file, http, 0.1, files, 5001]` (junk from an image URL; no content keywords at all, which is why "online.mis.pens.ac.id" content is unreachable by keyword). Full before/after lists are in results_C-gpt-oss-120b-k5-r1.json (`kw_changes`).
 - Inline source naming: A and B answers never name the file (0/5). C with the Template node names it in 4-5 of 5 in-scope turns.
 
-Verdict: in-scope accuracy tops out at 3/5 for economy keyword retrieval with Groq only. Chatflow C did not beat tuned chat B on accuracy (3/5 vs 3/5); it adds inline source names and a rewrite step, at about 2x latency (2.4s vs 1.3s) and no follow-up gain here. Out-of-scope is 2/2 everywhere with no invented content. Falsifier for the rundown: the two non-passing in-scope questions (follow-up and summarize) are retrieval failures that only semantic retrieval, which needs an embedding model, would be expected to fix. That was not tested.
+Verdict: in-scope accuracy tops out at 3/5 for economy keyword retrieval with Groq only. Chatflow C did not beat tuned chat B on accuracy (3/5 vs 3/5); it adds inline source names and a rewrite step, at about 2x latency (2.4s vs 1.3s) and no follow-up gain here. Out-of-scope is 2/2 everywhere with no invented content. Falsifier for the rundown: the two non-passing in-scope questions (follow-up and summarize) are retrieval failures that only semantic retrieval, which needs an embedding model, would be expected to fix. That was not tested in Round 2. It was tested later. See Round 3.
 Chatflow DSL: poc/digital-library-chatflow.yml (exported from the r2 app via GET /console/api/apps/<id>/export?format=yaml; contains no API key).
 Extra routes used in round 2: POST /console/api/apps/<id>/workflows/draft, POST .../workflows/publish, GET .../export, GET .../chat-messages and .../workflow-runs/<id>/node-executions (diagnosis), PATCH /console/api/datasets/<id>/documents/<id>/segments/<id>.
 Round 2 problems: `/apps/<id>/workflows/draft` initial GET returns 404 until first sync; SyncDraftWorkflowPayload rejects `environment_variables` (extra=forbid); a Template-node output used as the LLM context loses `retriever_resources`, so the template output is injected via the prompt instead; gpt-oss `<think>` text leaked into chatflow answers until `reasoning_format: separated` was set on the LLM nodes (script also strips `<think>` blocks).
+
+## Round 3 (semantic retrieval with Gemini embeddings, added 2026-12-10)
+
+Rounds 1 and 2 above are the record of the 2026-11-16 runs. They are not re-run here. Each score is from a single run, and single runs vary by about 1 of 5.
+
+Embedding trial, 2026-11-30 (poc/verify/embedding-trial-2026-11-30/grades.md). Chunks 800/100, top_k 5, 2 rounds of the same 7 questions. The semantic KB uses langgenius/gemini/google gemini-embedding-2 with semantic_search.
+
+| arm | in-scope PASS /10 | out-of-scope refused /4 | invented facts | mean latency |
+|---|---|---|---|---|
+| keyword (economy) | 6 | 4 | 0 | 1.43 s |
+| semantic (Gemini) | 10 | 4 | 0 | 1.99 s |
+| chatflow (keyword) | 7 | 4 | 0 | 3.11 s |
+
+Semantic retrieval fixed the follow-up Q2b (0/2 to 2/2) and the summary Q4 (0/2 to 2/2). This confirms the Round 2 diagnosis: those misses were retrieval failures.
+
+Walkthrough-7, 2026-12-09 (poc/verify/walkthrough-7.md). The guide was followed in a browser, one run per app:
+
+| app | in-scope PASS /5 | out-of-scope refused /2 |
+|---|---|---|
+| plain chatbot (800/100) | 2 | 2 |
+| copy with 300/50 | 2 | 2 |
+| Semantic copy (Gemini) | 5 | 2 |
+| chatflow | 4 | 2 |
