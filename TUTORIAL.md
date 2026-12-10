@@ -267,7 +267,7 @@ Fill the Before Session 2 sheet in pre-assessment.md.
 
 ### 0-15 min
 
-*Concept:* You compare your Session 1 score with the scores from the instructor's tests. The tests gave 2/5 to 3/5 for the chatbot. One run can change by one question, so a small difference is normal. This gives you a starting point for the experiments.
+*Concept:* You compare your Session 1 score with the scores from the instructor's tests. The tests gave 2/5 to 3/5 for the chatbot (3/5 in poc/results.md, 2/5 in a browser run). One run can change by one question, so a small difference is normal. This gives you a starting point for the experiments.
 
 **Do**
 - Look at your Session 1 score (x/5, in-scope questions only). Now compare it with the scores the instructor got in earlier tests. In poc/results.md, section "Round 2", the chatbot with 800/100 chunks scored 3/5 and the chatbot with 300/50 chunks scored 1/5. The chatflow scored 3/5 with 800/100 chunks and 1/5 with 300/50 chunks. Your own score can differ by one question from these numbers, so a difference of one is normal. Open poc/results.md in the project folder (or on GitHub) to read the table. This is optional. (No app to open.)
@@ -281,7 +281,7 @@ Fill the Before Session 2 sheet in pre-assessment.md.
 
 ### 15-40 min
 
-*Concept:* You change the chunk size to 300/50. You also raise Top K to 8. The LLM then receives more chunks to offset the smaller size (2,400 characters instead of 4,000: 8 x 300 vs 5 x 800). You build a second Knowledge Base with these smaller chunks. Then you ask the same 7 questions. You will see that smaller chunks cut table rows away from their headings, and the score drops to 1/5 or 2/5. You also use Retrieval Testing to see the chunks yourself.
+*Concept:* You change the chunk size to 300/50. You also raise Top K to 8. The LLM then receives more chunks to offset the smaller size (2,400 characters instead of 4,000: 8 x 300 vs 5 x 800). You build a second Knowledge Base with these smaller chunks. Then you ask the same 7 questions. You will see that smaller chunks cut table rows away from their headings, and the score usually drops (the instructor's runs went from 3/5 to 1/5 or 2/5). You also use Retrieval Testing to see the chunks yourself.
 
 **Do**
 - If you are in the app editor, click the back arrow at the top left (next to STUDIO) to leave the app. If you are on the web app tab, go back to the Dify tab and open the app from Studio first. Then click Knowledge in the left menu. Create > Create a ready-to-use knowledge base > Import from file: upload the same 4 sample PDFs > Next.
