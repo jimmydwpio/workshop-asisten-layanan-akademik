@@ -332,3 +332,28 @@ Final verdict per step, from Parts A to E. PASS = guide text worked as written. 
   - 75 PASS, 76 PASS, 77 FIX, 78 PASS, 79 FIX
 - Totals over steps 1 to 79: PASS 64, FIX 15 (steps 12, 28, 35, 36, 38, 43, 48, 54, 55, 56, 57, 63, 73, 77, 79; steps 36 and 38 were corrected from PASS to FIX in Part C), BLOCKER 0, MISMATCH none recorded (Part E: only steps 59, 62, 65 were compared with the guide screenshots). Steps 29 and 30 count as PASS because the guide predicted the FAIL answer.
 - Scores, one run each: plain chatbot 800/100 in-scope 2/5, out-of-scope 2/2 (Part B). 300-50 copy in-scope 2/5, out 2/2 (Part C). Semantic copy in-scope 5/5, out 2/2 (Part E). Chatflow in-scope 4/5, out 2/2 (Part E). Final checklist 6/6. Single runs vary by +-1 of 5.
+
+## Steps 6 and 58 with real keys (2026-12-10)
+
+Instance http://localhost:18080, login poc2@example.com (poc@example.com returns 401; poc/e2e.py still has the old email). Keys came from .env through a one-shot loopback server (127.0.0.1, random port, random token path, each key served once, CORS limited to http://localhost:18080) and `page.evaluate(fetch)` in code mode. The key went into a password-type field and was never printed. Code mode has no `require` or `import('fs')`, so a file read was not possible. All three servers exited by themselves. No file in the scratchpad or screenshots folder contains a key value (byte search).
+
+Start state: Groq active with credential "Groq" (id 01a24e8a-914e-7282-b29a-696496ea3191). Gemini plugin not installed. I deleted the Groq credential by API (DELETE returned 204, status then `no-configure`) so the Add API Key card showed. The default LLM stayed openai/gpt-oss-120b.
+
+| Step | Verdict | What I saw | Screenshot |
+|------|---------|------------|------------|
+| 57 (install Gemini plugin, precondition) | PASS with note | Marketplace > search Gemini > card Gemini by langgenius (MODEL) > hover > Install > dialog Install Integration (langgenius/gemini 0.9.17) > Install. The dialog closed on its own and I did not capture "Installation successful" (the screenshot 18 s later shows the plain Marketplace page). The API then listed langgenius/gemini/google as `no-configure`, and the Model Provider page showed Gemini under Configuration required with no reload. The "Installation successful" line is unconfirmed: check it once by hand. | /home/jimmy/apps/asisten-layanan-akademik/.claude/browser/screenshots/wt7-step57-dialog.png, /home/jimmy/apps/asisten-layanan-akademik/.claude/browser/screenshots/wt7-step57-result.png |
+| 6 (Groq key, real key, Save) | PASS (plus FIX for the missing "You should see") | Add API Key (popover) > Add API Key > dialog with Authorization Name, API Key (password field), Attach Dify app_id as request headers = Disabled. I set the name to groq, filled the real key, clicked Save. Toast "Modified successfully". The GroqCloud card moved to the top with a green dot named groq, a Configure button and Show Models. Matches guide screenshot 013-s1-2035-groq-provider-configured.jpg. | /home/jimmy/apps/asisten-layanan-akademik/.claude/browser/screenshots/wt7-step6-d-filled.png (key masked), /home/jimmy/apps/asisten-layanan-akademik/.claude/browser/screenshots/wt7-step6-e-saved.png |
+| 58 (Gemini key, real key, Save) | PASS | Gemini card under Configuration required: Add API Key (popover) > Add API Key > dialog with Authorization Name, API Key, Base URL, Files URL, Enable request metadata = Disabled. I set the name to gemini, filled the real key, left the rest, clicked Save. The Gemini card shows a green dot named gemini and a Configure button. The heading Configuration required is gone. Matches the guide "You should see" and 128i-s2-4060-gemini-provider-configured.jpg. | /home/jimmy/apps/asisten-layanan-akademik/.claude/browser/screenshots/wt7-step58-b-filled.png (key masked), /home/jimmy/apps/asisten-layanan-akademik/.claude/browser/screenshots/wt7-step58-c-saved.png |
+
+API checks after both Saves (console API, statuses and model ids only):
+- model-providers: langgenius/groq/groq active (credential name groq). langgenius/gemini/google active (credential name gemini).
+- LLM list for groq contains openai/gpt-oss-120b (also openai/gpt-oss-20b, qwen/qwen3-32b and others).
+- text-embedding list for gemini: gemini-embedding-001, gemini-embedding-2-preview, gemini-embedding-2. Exact id gemini-embedding-2 is present.
+- Default System Reasoning Model still openai/gpt-oss-120b.
+
+FIX for step 6 (guide has no "You should see" block; the one after it belongs to step 8). Exact text to add after the Why paragraph of step 6, checked against the real UI after Save:
+"You should see: The message Modified successfully. The GroqCloud card moves to the top of the page. It shows a green dot named groq, a Configure button and Show Models."
+
+Other notes for the guide:
+- Step 57 and 58 text matches the UI. The reload hint (F5) was not needed in this run.
+- Step 6 says "A small menu opens". Observed: the popover reads "No API keys configured yet" with an Add API Key button. This matches the guide.

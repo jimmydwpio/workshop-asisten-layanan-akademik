@@ -71,7 +71,7 @@
       "screenshots/012-s1-2035-api-key-filled-masked.jpg",
       "screenshots/013-s1-2035-groq-provider-configured.jpg"
     ],
-    "check": null,
+    "check": "The message Modified successfully. The GroqCloud card moves to the top of the page. It shows a green dot named groq, a Configure button and Show Models.",
     "why": "Groq only answers requests that carry a valid key. The key links Dify to your account and your token limits."
   },
   {
